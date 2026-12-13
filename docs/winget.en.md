@@ -10,6 +10,8 @@
 | License | `MIT` |
 | DefaultLocale | `pt-BR` |
 | Additional locale | `en-US` |
+| PrivacyUrl pt-BR | `https://github.com/machado-jean/chrono-project/blob/main/PRIVACY.md` |
+| PrivacyUrl en-US | `https://github.com/machado-jean/chrono-project/blob/main/PRIVACY.en.md` |
 | Architecture | `x64` |
 | InstallerType | `nullsoft` |
 | Scope | `user` |
@@ -131,8 +133,15 @@ Without `--token`, WingetCreate requested secure GitHub authentication and
 opened [microsoft/winget-pkgs#450697](https://github.com/microsoft/winget-pkgs/pull/450697).
 Local manifest validation and Microsoft CLA were approved. The ten technical
 catalogue stages, including installer scan, installation, and metadata, also
-passed. The PR remains open and merge-ready, awaiting mandatory review by a
-volunteer maintainer before publication.
+passed. After about 48 days in the queue, a moderator reviewed the PR on 13 December
+2026 and required `PrivacyUrl` in each locale manifest, according to
+[policy 1.5.1](https://learn.microsoft.com/windows/package-manager/package/windows-package-manager-policies#151),
+because the application persists project, task, schedule, and assignee data.
+The change was applied to the PR and to the manifests in this directory;
+catalogue validation passed again and the PR awaits final moderator approval.
+
+Every future submission must keep `PrivacyUrl` in all locales: `PRIVACY.md` in
+pt-BR and `PRIVACY.en.md` in en-US.
 
 ## Expected installer fields
 
@@ -162,3 +171,15 @@ Never reuse mutable `releases/latest` URL, replace a published asset, or move a
 tag. Each version has its own `winget-pkgs` directory, new hash, corresponding
 release notes, and complete validation. Manifest update happens only after
 `main` CI, tag, and GitHub Release are consistent.
+
+### Version 0.3.0
+
+The 0.3.0 manifests are prepared in
+`packaging/winget/manifests/c/ChronoProject/ChronoProject/0.3.0/`, with the
+versioned v0.3.0 asset, SHA-256
+`0F804AA499F83843B8EF614998C7430DA6502AA5BB0FC1255446FB150ECC7189`, release date
+2026-11-07, release notes in both languages, and `PrivacyUrl`. They were
+validated against the 1.12.0 JSON schemas. Before submission,
+`winget validate --manifest` and `winget install --manifest` still need to run
+on Windows. Submission happens in a separate PR, only after 0.2.7 is merged
+into the catalogue, so the new-package review is not restarted.
