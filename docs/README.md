@@ -110,6 +110,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-DocumentationIndex.ps
 | [`docs/environment.en.md`](environment.en.md) | English reproducible toolchain and technical environment record. | In the same change as its PT-BR counterpart. |
 | [`docs/roadmap.md`](roadmap.md) | Estado atual, fases e registro cronológico de evolução. | Toda entrega, adiamento, marco ou nova pendência. |
 | [`docs/roadmap.en.md`](roadmap.en.md) | English roadmap, phase state, future scope, and evolution-record guide. | In the same change as its PT-BR counterpart. |
+| [`docs/post-v0.3.0-improvement-plan.md`](post-v0.3.0-improvement-plan.md) | Plano priorizado pós-v0.3.0 para UX, atualização WinGet e desempenho baseado em uso real. | Abertura, conclusão ou repriorização de qualquer uma das três frentes. |
+| [`docs/post-v0.3.0-improvement-plan.en.md`](post-v0.3.0-improvement-plan.en.md) | English post-v0.3.0 plan for UX, WinGet currency, and evidence-based performance work. | In the same change as its PT-BR counterpart. |
 
 ## Operação, distribuição e release
 

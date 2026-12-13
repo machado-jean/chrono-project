@@ -59,6 +59,7 @@ second requires English pairs for all applicable PT-BR documents. See
 | [Branding](branding.md) / [English](branding.en.md) | Mark, assets, symbol composition, interface use. | Logo, icon, colour, visual-integration change. |
 | [Environment](environment.md) / [English](environment.en.md) | Reproducible toolchain and technical record. | Node/npm/Rust/Tauri/main dependency update. |
 | [Roadmap](roadmap.md) / English counterpart | Current state, phases, chronological evolution. | Delivery, deferral, milestone, pending work. |
+| [Post-v0.3.0 improvement plan](post-v0.3.0-improvement-plan.md) / [English](post-v0.3.0-improvement-plan.en.md) | Prioritised UX, WinGet-currency, and evidence-based performance plan. | Opening, completing, or reprioritising any of the three workstreams. |
 
 ## Operation, distribution, and release
 
