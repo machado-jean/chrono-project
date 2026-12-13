@@ -10,6 +10,8 @@
 | License | `MIT` |
 | DefaultLocale | `pt-BR` |
 | Locale adicional | `en-US` |
+| PrivacyUrl pt-BR | `https://github.com/machado-jean/chrono-project/blob/main/PRIVACY.md` |
+| PrivacyUrl en-US | `https://github.com/machado-jean/chrono-project/blob/main/PRIVACY.en.md` |
 | Architecture | `x64` |
 | InstallerType | `nullsoft` |
 | Scope | `user` |
@@ -137,9 +139,16 @@ Sem `--token`, o WingetCreate solicitou autenticação segura no GitHub e abriu 
 [PR microsoft/winget-pkgs#450697](https://github.com/microsoft/winget-pkgs/pull/450697).
 A validação local do manifesto foi aprovada e o CLA da Microsoft foi aceito
 com sucesso. As dez etapas técnicas do catálogo também foram aprovadas,
-incluindo varredura do instalador, instalação e metadados. O PR permanece
-aberto e apto a merge, aguardando somente a aprovação obrigatória de um
-moderador voluntário antes da publicação.
+incluindo varredura do instalador, instalação e metadados. Após cerca de 48 dias na fila, o moderador revisou o PR em 13 de dezembro de
+2026 e exigiu `PrivacyUrl` em cada manifesto de locale, conforme a
+[política 1.5.1](https://learn.microsoft.com/windows/package-manager/package/windows-package-manager-policies#151),
+porque o aplicativo persiste dados de projetos, tarefas, cronograma e
+responsáveis. A alteração foi aplicada ao PR e aos manifests deste diretório;
+a validação do catálogo foi aprovada novamente e o PR aguarda a aprovação final
+do moderador.
+
+Toda submissão futura deve manter `PrivacyUrl` em todos os locales:
+`PRIVACY.md` no pt-BR e `PRIVACY.en.md` no en-US.
 
 ## Campos previstos do instalador
 
@@ -170,4 +179,16 @@ mover uma tag. Cada versão recebe diretório próprio no `winget-pkgs`, hash no
 release notes correspondentes e validação completa. A atualização do manifesto
 ocorre somente depois que o CI de `main`, a tag e o GitHub Release estiverem
 coerentes entre si.
+
+### Versão 0.3.0
+
+Os manifests da 0.3.0 estão preparados em
+`packaging/winget/manifests/c/ChronoProject/ChronoProject/0.3.0/`, com o asset
+versionado da v0.3.0, SHA-256
+`0F804AA499F83843B8EF614998C7430DA6502AA5BB0FC1255446FB150ECC7189`, data de
+release 2026-11-07, notas da versão nos dois idiomas e `PrivacyUrl`. Eles foram
+validados contra os schemas JSON 1.12.0. Antes do envio, ainda é preciso
+executar `winget validate --manifest` e `winget install --manifest` no Windows.
+O envio ocorre em PR separado, somente depois do merge da 0.2.7 no catálogo,
+para não reiniciar a revisão do pacote novo.
 
