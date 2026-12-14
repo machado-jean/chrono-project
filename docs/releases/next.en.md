@@ -34,6 +34,9 @@ The prioritisation, criteria, and limits are in the
 - The interface now uses `chrono-mark-app.png` (256 px, 87 KB) instead of the
   1254 px brand master (1.5 MB), shrinking the frontend embedded in the
   executable with no visual change.
+- The interface stylesheet was trimmed: 568 declarations that never took
+  effect were removed and the 639 hard-coded colours now come from 161
+  role-based tokens, the foundation for dark mode. The look is unchanged.
 
 ## Expected compatibility
 

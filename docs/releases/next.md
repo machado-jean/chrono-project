@@ -35,6 +35,9 @@ O plano de priorização, critérios e limites está em
 - A interface passa a usar `chrono-mark-app.png` (256 px, 87 KB) em vez da
   matriz da marca de 1254 px (1,5 MB), reduzindo o frontend embutido no
   executável sem mudança visual.
+- A folha de estilos da interface foi enxugada: 568 declarações que nunca
+  chegavam a ter efeito foram removidas e as 639 cores fixas passaram a vir de
+  161 tokens por função, base do modo escuro. A aparência permanece a mesma.
 
 ## Compatibilidade prevista
 
