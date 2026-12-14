@@ -4,7 +4,7 @@ Este é o registro vivo de execução do Chrono Project. Ele traduz o roadmap de
 
 `AGENTS.md` continua sendo a fonte de verdade para produto, arquitetura e regras operacionais. Este documento não substitui a especificação e não deve introduzir escopo incompatível com ela.
 
-Última atualização: **29 de outubro de 2026**.
+Última atualização: **7 de novembro de 2026**.
 
 ## Como manter este documento
 
@@ -31,14 +31,14 @@ Não usar percentuais subjetivos. O progresso deve ser demonstrado por entregáv
 
 | Item | Estado |
 | --- | --- |
-| Etapa do produto | candidato v0.3.0 preparado; submissão ao WinGet segue aguardando moderador |
-| Fase ativa | Hardening e distribuição Windows |
-| Próxima fase | Aprovação do moderador do WinGet e definição do próximo incremento |
+| Etapa do produto | v0.3.0 publicada; WinGet ainda reflete a submissão 0.2.7 em revisão externa |
+| Fase ativa | Evolução pós-v0.3.0: UX, distribuição e medição de desempenho |
+| Próxima fase | Inventário de atritos UX com dados reais, sem antecipar redesign amplo |
 | Versão da aplicação | `0.3.0` |
 | Versão do schema SQLite | `9` |
-| Último commit de referência | `90630f5` — toolchain de frontend conciliado e importação estabilizada |
-| Branch de trabalho | `release/v0.3.0`; candidato local em preparação |
-| Checkpoints obrigatórios | A, B, C e D concluídos; E preparado localmente |
+| Último commit de referência | `fd409bb` — release v0.3.0 bilíngue e hardening de feriados |
+| Branch de trabalho | `main`, sincronizada após a publicação |
+| Checkpoints obrigatórios | release v0.3.0 concluído; próximo incremento seguirá o fluxo de PR e quality gate |
 | Funcionalidades de negócio | Core, scheduler, views, reutilização e portabilidade implementados |
 
 ## Visão geral das fases
@@ -59,6 +59,14 @@ Não usar percentuais subjetivos. O progresso deve ser demonstrado por entregáv
 | 11 — Progresso e marcos | Marcos e consolidação automática de progresso | Planejada | 12 | Progresso e eventos-chave são coerentes na hierarquia e nas views |
 | 12 — Produtividade | Visões salvas, edição em massa e histórico global | Planejada | 13 | Operações frequentes são rápidas, reversíveis e acessíveis |
 | 13 — Interoperabilidade | Importação e exportação CSV/XLSX | Planejada | 14 | Dados tabulares transitam com prévia, validação e relatório de erros |
+
+## Ciclo pós-v0.3.0
+
+O próximo ciclo deliberadamente não abre uma fase funcional ampla. Ele prioriza
+UX com observação de uso real, a atualização do catálogo WinGet depois da fila
+externa e desempenho baseado em medições de máquinas e projetos diversos. O
+escopo, critérios e ordem estão em
+[post-v0.3.0-improvement-plan.md](post-v0.3.0-improvement-plan.md).
 
 ## Fase 0 — Ambiente
 

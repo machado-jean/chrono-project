@@ -14,8 +14,10 @@ Chrono Project is a Windows local-first application with SQLite, task hierarchy,
 FS scheduling, calendars, Table/Kanban/Gantt projections, duplication/templates,
 selective portability/backup, signed updater flow, PDF reports, baseline/deadline
 controls, critical-path analysis, bilingual interface, and internal Brazilian
-holiday catalogue. Current release preparation is v0.3.0; see its PT-BR/English
-release notes and next-release draft for the authoritative candidate checklist.
+holiday catalogue. Version v0.3.0 is published. The next cycle starts with the
+prioritised [post-v0.3.0 improvement plan](post-v0.3.0-improvement-plan.en.md):
+UX based on real workflows, WinGet currency after external review, and
+evidence-based performance work.
 
 ## Phase overview
 
