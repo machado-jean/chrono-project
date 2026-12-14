@@ -24,6 +24,12 @@ O plano de priorização, critérios e limites está em
   `@vitejs/plugin-react` 6.3.1, `@types/react` 19.3.3, `playwright-core`
   1.65.1 e demais ferramentas de lint (#47). Sem mudança funcional.
 
+## Distribuição
+
+- `ChronoProject.ChronoProject` publicado no catálogo WinGet em 14/12/2026
+  (0.2.7); README com badge da versão no WinGet e comandos de instalação e
+  atualização. Manifests 0.3.0 validados e instalados localmente.
+
 ## Compatibilidade prevista
 
 Ainda não há mudança de schema SQLite, formato `.chronoproject`, diretório de

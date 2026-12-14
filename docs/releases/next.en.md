@@ -23,6 +23,12 @@ The prioritisation, criteria, and limits are in the
   `@vitejs/plugin-react` 6.3.1, `@types/react` 19.3.3, `playwright-core`
   1.65.1, and the remaining lint tooling (#47). No functional change.
 
+## Distribution
+
+- `ChronoProject.ChronoProject` published to the WinGet catalogue on 14 December
+  2026 (0.2.7); README with WinGet version badge and install/upgrade commands.
+  The 0.3.0 manifests were validated and installed locally.
+
 ## Expected compatibility
 
 No SQLite schema change, `.chronoproject` format change, data-directory change,

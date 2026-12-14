@@ -138,7 +138,20 @@ passed. After about 48 days in the queue, a moderator reviewed the PR on 13 Dece
 [policy 1.5.1](https://learn.microsoft.com/windows/package-manager/package/windows-package-manager-policies#151),
 because the application persists project, task, schedule, and assignee data.
 The change was applied to the PR and to the manifests in this directory;
-catalogue validation passed again and the PR awaits final moderator approval.
+catalogue validation passed again and the PR was merged on 14 December 2026.
+Since then, `winget show --id ChronoProject.ChronoProject --exact` shows 0.2.7
+with the v0.2.7 release installer and the `PrivacyUrl`.
+
+## Update to 0.3.0
+
+The manifests in `packaging\winget\manifests\c\ChronoProject\ChronoProject\0.3.0`
+were validated on 14 December 2026 with `winget validate --manifest`. The
+`InstallerSha256` matches the digest of the v0.3.0 release asset
+`Chrono-Project-Windows-x64-Setup.exe`. A silent installation through
+`winget install --manifest ... --silent --force` succeeded and registered
+`Chrono Project` 0.3.0, publisher `Jean Machado`, which `winget list` correlates
+with `ChronoProject.ChronoProject`. Submitting the update PR to
+`microsoft/winget-pkgs` is the next step.
 
 Every future submission must keep `PrivacyUrl` in all locales: `PRIVACY.md` in
 pt-BR and `PRIVACY.en.md` in en-US.

@@ -17,7 +17,9 @@ controls, critical-path analysis, bilingual interface, and internal Brazilian
 holiday catalogue. Version v0.3.0 is published. The next cycle starts with the
 prioritised [post-v0.3.0 improvement plan](post-v0.3.0-improvement-plan.en.md):
 UX based on real workflows, WinGet currency after external review, and
-evidence-based performance work.
+evidence-based performance work. The `ChronoProject.ChronoProject` package was
+published to WinGet on 14 December 2026 (0.2.7); the 0.3.0 update manifests are
+validated locally and ready for submission.
 
 ## Phase overview
 

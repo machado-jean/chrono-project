@@ -31,7 +31,7 @@ Não usar percentuais subjetivos. O progresso deve ser demonstrado por entregáv
 
 | Item | Estado |
 | --- | --- |
-| Etapa do produto | v0.3.0 publicada; WinGet ainda reflete a submissão 0.2.7 em revisão externa |
+| Etapa do produto | v0.3.0 publicada; pacote 0.2.7 publicado no WinGet em 14/12/2026, atualização 0.3.0 validada localmente e pronta para submissão |
 | Fase ativa | Evolução pós-v0.3.0: UX, distribuição e medição de desempenho |
 | Próxima fase | Inventário de atritos UX com dados reais, sem antecipar redesign amplo |
 | Versão da aplicação | `0.3.0` |
@@ -1917,6 +1917,17 @@ matriz no host, na VM limpa e no CI Windows.
 - A aprovação humana mínima permanece em zero enquanto houver apenas um
   mantenedor; PR e CI continuam obrigatórios e a regra pode ser endurecida
   quando existir um segundo revisor com permissão de escrita.
+
+### 14 de dezembro de 2026 — Pacote publicado no WinGet
+
+- O moderador exigiu `PrivacyUrl` em 13 de dezembro; após a correção, o
+  [PR microsoft/winget-pkgs#450697](https://github.com/microsoft/winget-pkgs/pull/450697)
+  foi integrado e `ChronoProject.ChronoProject` 0.2.7 passou a ser instalável
+  por `winget install`.
+- Os manifests 0.3.0 foram validados e instalados localmente pelo manifesto; a
+  submissão da atualização é o próximo passo de distribuição.
+- README PT-BR/English passou a exibir o badge da versão no WinGet e os
+  comandos de instalação e atualização.
 
 ## Regras permanentes de acompanhamento
 
