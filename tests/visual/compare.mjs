@@ -55,12 +55,14 @@ try {
       const dataB = read(imageB);
       const out = new ImageData(width, height);
       let changed = 0;
+      let maxDelta = 0;
       for (let index = 0; index < dataA.length; index += 4) {
         const delta = Math.max(
           Math.abs(dataA[index] - dataB.data[index]),
           Math.abs(dataA[index + 1] - dataB.data[index + 1]),
           Math.abs(dataA[index + 2] - dataB.data[index + 2]),
         );
+        if (delta > maxDelta) maxDelta = delta;
         if (delta > tolerance) {
           changed += 1;
           out.data.set([230, 0, 0, 255], index);
@@ -76,7 +78,7 @@ try {
       const bytes = new Uint8Array(await blob.arrayBuffer());
       let binary = "";
       for (const byte of bytes) binary += String.fromCharCode(byte);
-      return { changed, total: width * height, diff: btoa(binary) };
+      return { changed, maxDelta, total: width * height, diff: btoa(binary) };
     }, { a: a.toString("base64"), b: b.toString("base64"), tolerance: TOLERANCE });
 
     if (result.sizeMismatch) { console.log(`≠ ${file}: dimensões diferentes`); changedScenes += 1; continue; }
@@ -85,7 +87,7 @@ try {
       changedScenes += 1;
       await writeFile(resolve(diffDir, file), Buffer.from(result.diff, "base64"));
     }
-    console.log(`${result.changed === 0 ? "=" : "≠"} ${file}: ${result.changed} px (${percent}%)`);
+    console.log(`${result.changed === 0 ? "=" : "≠"} ${file}: ${result.changed} px (${percent}%), máx. Δ canal ${result.maxDelta}`);
   }
 } finally {
   await browser.close();

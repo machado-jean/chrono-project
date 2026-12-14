@@ -138,6 +138,26 @@ content, and editable panels. Headers, sidebars, and view backgrounds share the
 frame; white is reserved for tables, cards, menus, and dialogs. Do not create a
 new colour band for each command group.
 
+#### Colour tokens
+
+Every colour in `src/app/App.css` comes from a token declared in the `:root`
+block at the top of the file. Names follow `--<role>-<family>-<lightness>`:
+
+- **role:** `bg` (backgrounds), `line` (borders and dividers), `text` (text
+  and icons) or `graphic` (SVG `fill`/`stroke`);
+- **family:** `neutral`, `slate` (cool greys), `stone` (warm greys) or the hue
+  (`teal`, `blue`, `green`, `amber`, `orange`, `red`, `violet`);
+- **lightness:** rounded CIELAB L*; a `-2`, `-3` suffix separates tones with
+  the same lightness.
+
+Role comes before colour because the dark theme overrides each token by its
+role: the same white may be a panel background or text on an action button. Do
+not use literal colours in new rules; reuse the closest token of the same role
+or add a new one to the block. The v0.4.0 consolidation merged practically
+identical tones (ΔE00 ≤ 1 for backgrounds, ≤ 1.5 for borders and ≤ 2 for text)
+and was checked with the visual harness (`npm run visual:capture` /
+`npm run visual:compare`).
+
 ## Official files
 
 | Use | File |

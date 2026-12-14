@@ -146,6 +146,26 @@ conteúdo e painéis editáveis. Cabeçalho, laterais e fundo das visualizaçõe
 compartilham a mesma moldura; branco fica reservado a tabelas, cartões, menus e
 diálogos. Não criar uma nova faixa de cor para cada grupo de comandos.
 
+#### Tokens cromáticos
+
+Toda cor de `src/app/App.css` vem de um token declarado no bloco `:root` do
+início do arquivo. O nome segue `--<função>-<família>-<luminosidade>`:
+
+- **função:** `bg` (fundos), `line` (bordas e divisores), `text` (texto e
+  ícones) ou `graphic` (`fill`/`stroke` de SVG);
+- **família:** `neutral`, `slate` (cinzas frios), `stone` (cinzas quentes) ou o
+  matiz (`teal`, `blue`, `green`, `amber`, `orange`, `red`, `violet`);
+- **luminosidade:** L* CIELAB arredondado; um sufixo `-2`, `-3` diferencia tons
+  com a mesma luminosidade.
+
+A função vem antes da cor porque o tema escuro sobrescreve cada token conforme o
+papel: o mesmo branco pode ser fundo de painel ou texto sobre botão de ação. Não
+usar cor literal em regras novas; reutilizar o token mais próximo da mesma
+função ou criar um token novo no bloco. A consolidação da v0.4.0 agrupou tons
+praticamente idênticos (ΔE00 ≤ 1 em fundos, ≤ 1,5 em bordas e ≤ 2 em texto) e
+foi verificada pelo harness visual (`npm run visual:capture` /
+`npm run visual:compare`).
+
 ## Arquivos oficiais
 
 | Uso | Arquivo |
