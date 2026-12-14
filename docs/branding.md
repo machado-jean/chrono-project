@@ -151,13 +151,19 @@ diálogos. Não criar uma nova faixa de cor para cada grupo de comandos.
 | Uso | Arquivo |
 | --- | --- |
 | fonte raster transparente | `src/assets/chrono-mark.png` |
+| marca na interface do app | `src/assets/chrono-mark-app.png` (256 px) |
 | ícone mestre Tauri | `src-tauri/icons/icon.png` |
 | executável Windows | `src-tauri/icons/icon.ico` |
 | bundle Apple mantido pelo Tauri | `src-tauri/icons/icon.icns` |
 | tamanhos comuns | `src-tauri/icons/32x32.png`, `128x128.png`, `128x128@2x.png` |
 | tiles Windows | `src-tauri/icons/StoreLogo.png` e `Square*Logo.png` |
 
-Os derivados são gerados pelo Tauri CLI a partir da fonte aprovada. Não editar
+A interface importa somente `chrono-mark-app.png`, uma redução de 256 px da
+fonte que cobre o maior uso (72 px) até 300% de escala sem embutir a matriz de
+1254 px no aplicativo. Ao alterar a fonte, regenerar essa cópia com
+redimensionamento bicúbico e transparência preservada.
+
+Os derivados de ícone são gerados pelo Tauri CLI a partir da fonte aprovada. Não editar
 os tamanhos individualmente, pois isso cria divergência entre instalador,
 executável e interface.
 

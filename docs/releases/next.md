@@ -30,6 +30,12 @@ O plano de priorização, critérios e limites está em
   (0.2.7); README com badge da versão no WinGet e comandos de instalação e
   atualização. Manifests 0.3.0 validados e instalados localmente.
 
+## Otimização
+
+- A interface passa a usar `chrono-mark-app.png` (256 px, 87 KB) em vez da
+  matriz da marca de 1254 px (1,5 MB), reduzindo o frontend embutido no
+  executável sem mudança visual.
+
 ## Compatibilidade prevista
 
 Ainda não há mudança de schema SQLite, formato `.chronoproject`, diretório de

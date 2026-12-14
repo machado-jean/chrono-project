@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import chronoMark from "../assets/chrono-mark.png";
+import chronoMark from "../assets/chrono-mark-app.png";
 import { ProjectHeader } from "../features/projects/ProjectHeader";
 import { ProjectBaselineControl } from "../features/planning/ProjectBaselineControl";
 import { CriticalPathControl } from "../features/planning/CriticalPathControl";
