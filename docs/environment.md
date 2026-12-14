@@ -210,6 +210,29 @@ Instalação global:
 - Rust: `rustup-init.exe -y --default-host x86_64-pc-windows-msvc --default-toolchain stable --profile default`.
 - Build Tools: bootstrapper Stable com `--add Microsoft.VisualStudio.Workload.VCTools --includeRecommended`.
 
+## Harness visual
+
+Para revisar mudanças de CSS, tema ou layout sem compilar o Rust, o harness em
+`tests/visual/` abre a interface React real no Microsoft Edge via
+`playwright-core`, com um workspace fictício e determinístico em memória
+(`tests/visual/fixture-workspace.ts`) e os comandos Tauri simulados pelo módulo
+oficial `@tauri-apps/api/mocks`. Nada desse harness entra no executável.
+
+```powershell
+npm run visual:capture -- antes
+# ... alteração ...
+npm run visual:capture -- depois
+npm run visual:compare -- antes depois
+```
+
+As capturas ficam em `.local/visual/<rótulo>/` e as diferenças, com pixels
+alterados em vermelho, em `.local/visual/diff-<base>-vs-<candidato>/`. A data é
+fixada em 15/09/2026, animações e transições são desativadas e o viewport é
+1600×1000 em escala 1. Duas execuções seguidas sem alteração produzem capturas
+idênticas. A tolerância por canal é 6 e pode ser ajustada com
+`VISUAL_TOLERANCE`. O repositório em memória é compartilhado com a jornada
+`test:e2e:application` em `tests/fixtures/memory-workspace-repository.ts`.
+
 ## Observações operacionais
 
 - O host do Codex foi aberto antes das instalações e manteve um `PATH` antigo em alguns subprocessos. O `PATH` persistente do usuário contém `C:\Users\jeanm\.cargo\bin`; abrir um novo terminal elimina essa particularidade.

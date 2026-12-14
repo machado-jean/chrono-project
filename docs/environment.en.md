@@ -112,6 +112,29 @@ React, hierarchy, dependencies, accessibility, and bundle; see
 `chronoproject`; the former `io.github.machadojean.chronoproject` remains only
 in history through 0.2.2.
 
+## Visual harness
+
+To review CSS, theme or layout changes without compiling Rust, the harness in
+`tests/visual/` opens the real React interface in Microsoft Edge through
+`playwright-core`, with a fictional, deterministic in-memory workspace
+(`tests/visual/fixture-workspace.ts`) and Tauri commands mocked by the official
+`@tauri-apps/api/mocks` module. Nothing in this harness ships in the executable.
+
+```powershell
+npm run visual:capture -- before
+# ... change ...
+npm run visual:capture -- after
+npm run visual:compare -- before after
+```
+
+Captures go to `.local/visual/<label>/` and differences, with changed pixels in
+red, to `.local/visual/diff-<base>-vs-<candidate>/`. The date is fixed at
+15 September 2026, animations and transitions are disabled, and the viewport is
+1600×1000 at scale 1. Two consecutive runs without changes produce identical
+captures. Per-channel tolerance is 6 and can be adjusted with
+`VISUAL_TOLERANCE`. The in-memory repository is shared with the
+`test:e2e:application` journey in `tests/fixtures/memory-workspace-repository.ts`.
+
 ## Operating notes and reproducible validation
 
 - Codex was opened before installation and some subprocesses retained old

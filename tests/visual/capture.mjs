@@ -1,0 +1,110 @@
+// Captures deterministic screenshots of the real interface for visual review.
+//
+//   npm run visual:capture -- <label>
+//
+// Starts Vite in-process, opens tests/visual/index.html in Microsoft Edge via
+// playwright-core and writes PNG files to .local/visual/<label>/. The fixture
+// is fictional and in-memory; no Tauri runtime, database or network is used.
+import { mkdir, rm } from "node:fs/promises";
+import { relative, resolve } from "node:path";
+
+import { chromium } from "playwright-core";
+import { createServer } from "vite";
+
+const PROJECT_ROOT = resolve(import.meta.dirname, "..", "..");
+const label = process.argv[2] ?? "current";
+if (!/^[\w.-]+$/.test(label)) throw new Error(`Rótulo inválido: ${label}`);
+const OUTPUT = resolve(PROJECT_ROOT, ".local", "visual", label);
+if (!relative(resolve(PROJECT_ROOT, ".local", "visual"), OUTPUT).match(/^[\w.-]+$/)) {
+  throw new Error(`Destino inesperado: ${OUTPUT}`);
+}
+
+const FIXED_TIME = new Date("2026-09-15T12:00:00");
+const VIEWPORT = { width: 1600, height: 1000 };
+const STILL_CSS = `*, *::before, *::after {
+  animation: none !important; transition: none !important; caret-color: transparent !important;
+}`;
+
+const openMenu = (title) => async (page) => {
+  await page.locator("summary", { hasText: new RegExp(`^${title}`) }).click();
+};
+
+/** @type {{ name: string, query?: string, steps: (page: import("playwright-core").Page) => Promise<void> }[]} */
+const SCENES = [
+  { name: "01-empty", query: "fixture=empty", steps: async () => {} },
+  { name: "02-table", steps: async () => {} },
+  {
+    name: "03-table-expanded",
+    steps: async (page) => {
+      const collapsed = page.getByRole("button", { name: "Expandir subtarefas" });
+      while ((await collapsed.count()) > 0) await collapsed.first().click();
+    },
+  },
+  { name: "04-kanban", steps: async (page) => { await page.getByRole("tab", { name: "Kanban" }).click(); } },
+  {
+    name: "05-gantt",
+    steps: async (page) => {
+      await page.getByRole("tab", { name: "Gantt" }).click();
+      await page.locator(".wx-bar, .wx-gantt").first().waitFor({ state: "visible", timeout: 15_000 });
+    },
+  },
+  {
+    name: "05b-gantt-scrolled",
+    steps: async (page) => {
+      await page.getByRole("tab", { name: "Gantt" }).click();
+      const chart = page.locator(".wx-chart").first();
+      await chart.waitFor({ state: "visible", timeout: 15_000 });
+      await chart.evaluate((element) => { element.scrollLeft = 300; });
+    },
+  },
+  { name: "06-menu-file", steps: openMenu("Arquivo") },
+  { name: "07-menu-view", steps: openMenu("Exibir") },
+  { name: "08-menu-calendar", steps: openMenu("Calendário") },
+  { name: "09-menu-templates", steps: openMenu("Templates") },
+  { name: "10-menu-help", steps: openMenu("Ajuda") },
+  { name: "11-task-details", steps: async (page) => { await page.getByRole("button", { name: "Detalhes" }).first().click(); } },
+  { name: "12-critical-path-help", steps: async (page) => { await page.getByRole("button", { name: "Entender caminho crítico" }).click(); } },
+  { name: "13-second-project", steps: async (page) => { await page.getByRole("button", { name: /Lançamento do relatório anual/ }).first().click(); } },
+  { name: "14-table-english", query: "lang=en", steps: async () => {} },
+];
+
+const server = await createServer({
+  root: PROJECT_ROOT,
+  logLevel: "error",
+  server: { port: 5199, strictPort: false, hmr: false },
+});
+await server.listen();
+const baseUrl = `${server.resolvedUrls.local[0]}tests/visual/index.html`;
+const browser = await chromium.launch({ channel: "msedge" });
+const failures = [];
+
+try {
+  await rm(OUTPUT, { recursive: true, force: true });
+  await mkdir(OUTPUT, { recursive: true });
+  for (const scene of SCENES) {
+    const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, reducedMotion: "reduce", locale: "pt-BR" });
+    const page = await context.newPage();
+    await page.clock.setFixedTime(FIXED_TIME);
+    try {
+      await page.goto(scene.query === undefined ? baseUrl : `${baseUrl}?${scene.query}`);
+      await page.addStyleTag({ content: STILL_CSS });
+      await page.locator("#root *").first().waitFor({ timeout: 15_000 });
+      await page.waitForLoadState("networkidle");
+      await scene.steps(page);
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: resolve(OUTPUT, `${scene.name}.png`) });
+      console.log(`✓ ${scene.name}`);
+    } catch (error) {
+      failures.push(scene.name);
+      console.error(`× ${scene.name}: ${error instanceof Error ? error.message.split("\n")[0] : String(error)}`);
+    } finally {
+      await context.close();
+    }
+  }
+} finally {
+  await browser.close();
+  await server.close();
+}
+
+console.log(`Capturas em ${relative(PROJECT_ROOT, OUTPUT)}`);
+if (failures.length > 0) process.exitCode = 1;
