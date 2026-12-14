@@ -29,6 +29,12 @@ The prioritisation, criteria, and limits are in the
   2026 (0.2.7); README with WinGet version badge and install/upgrade commands.
   The 0.3.0 manifests were validated and installed locally.
 
+## Optimisation
+
+- The interface now uses `chrono-mark-app.png` (256 px, 87 KB) instead of the
+  1254 px brand master (1.5 MB), shrinking the frontend embedded in the
+  executable with no visual change.
+
 ## Expected compatibility
 
 No SQLite schema change, `.chronoproject` format change, data-directory change,
