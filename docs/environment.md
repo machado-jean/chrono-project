@@ -310,6 +310,17 @@ reproduzir localmente o passo de distribuição do CI, executar novamente
 troca apenas o destino compilado do banco; não copia, apaga ou mistura os dois
 arquivos SQLite.
 
+Em um worktree Git vinculado (por exemplo `.local/worktrees/<nome>`), o modo de
+desenvolvimento usa o banco e os backups do checkout principal
+(`<checkout principal>/.local/data` e `.local/backups`). Assim
+`npm run tauri dev`, `npm run audit:build` e os seeds abrem os mesmos
+projetos e tarefas em qualquer worktree. A raiz é lida do arquivo `.git` do
+worktree (`gitdir: <principal>/.git/worktrees/<nome>`). Em uma branch que
+acrescenta migration, isolar o banco com
+`$env:CHRONO_PROJECT_DEV_DATA = "worktree"` antes do comando, para não aplicar
+a migration no banco compartilhado antes do merge. Os bancos de E2E continuam
+isolados por worktree.
+
 `npm run audit:build` copia esse resultado para um único caminho estável,
 `.local/inspection/Chrono-Project-Inspection.exe`, sobrescrevendo a inspeção
 anterior. Não criar cópias datadas ou identificadas pela quantidade de tarefas.

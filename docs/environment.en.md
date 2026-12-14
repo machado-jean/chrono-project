@@ -153,6 +153,13 @@ captures. Per-channel tolerance is 6 and can be adjusted with
   audit project with five levels, multiple predecessors, lags, criticality,
   manual task, and assignee coverage.
 
+- In a linked Git worktree (for example `.local/worktrees/<name>`), development
+  mode uses the database and backups of the main checkout, so `tauri dev`,
+  `audit:build` and the seeds open the same projects in every worktree. On a
+  branch that adds a migration, set `$env:CHRONO_PROJECT_DEV_DATA = "worktree"`
+  first to keep an isolated database until the merge. E2E databases stay per
+  worktree.
+
 ## Historical build record
 
 This source record retains release-candidate evidence from v0.1.4 through
