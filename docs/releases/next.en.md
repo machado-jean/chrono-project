@@ -14,6 +14,15 @@ items; the historical note is [v0.3.0.en.md](v0.3.0.en.md).
 The prioritisation, criteria, and limits are in the
 [post-v0.3.0 improvement plan](../post-v0.3.0-improvement-plan.en.md).
 
+## Maintenance already integrated
+
+- npm advisories fixed in development tooling: `cross-spawn` 7.1.2,
+  `minimatch` 11.0.13, and `typescript-eslint` 8.75.0 (#46); and
+- consolidated Dependabot updates: `tokio` 1.54.1, `uuid` 1.29.0, and `zip`
+  9.4.1 in the native layer; `vite` 8.4.2, `eslint` 10.16.0,
+  `@vitejs/plugin-react` 6.3.1, `@types/react` 19.3.3, `playwright-core`
+  1.65.1, and the remaining lint tooling (#47). No functional change.
+
 ## Expected compatibility
 
 No SQLite schema change, `.chronoproject` format change, data-directory change,
