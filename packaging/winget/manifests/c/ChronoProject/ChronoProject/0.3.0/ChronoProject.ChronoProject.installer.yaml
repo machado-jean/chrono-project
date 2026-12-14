@@ -1,0 +1,28 @@
+# Created using wingetcreate 1.12.13.0
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.12.0.schema.json
+
+PackageIdentifier: ChronoProject.ChronoProject
+PackageVersion: 0.3.0
+Platform:
+- Windows.Desktop
+MinimumOSVersion: 10.0.22000.0
+InstallerType: nullsoft
+Scope: user
+InstallModes:
+- interactive
+- silent
+UpgradeBehavior: install
+ProductCode: Chrono Project
+AppsAndFeaturesEntries:
+- DisplayName: Chrono Project
+  Publisher: Jean Machado
+  ProductCode: Chrono Project
+InstallationMetadata:
+  DefaultInstallLocation: '%LocalAppData%\Chrono Project'
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/machado-jean/chrono-project/releases/download/v0.3.0/Chrono-Project-Windows-x64-Setup.exe
+  InstallerSha256: 0F804AA499F83843B8EF614998C7430DA6502AA5BB0FC1255446FB150ECC7189
+ManifestType: installer
+ManifestVersion: 1.12.0
+ReleaseDate: 2026-11-07
