@@ -2,8 +2,8 @@
 
 ## Where to get help
 
-1. Read the [README](README.en.md), [user guide](docs/user-guide.md), and
-   [troubleshooting guide](docs/troubleshooting.md).
+1. Read the [README](../README.en.md), [user guide](../docs/user-guide.en.md), and
+   [troubleshooting guide](../docs/troubleshooting.en.md).
 2. Search for an existing Issue or Discussion.
 3. For usage questions, open a Discussion in **Q&A**.
 4. For a reproducible error, use the **Report a bug** form.

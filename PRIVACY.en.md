@@ -53,7 +53,7 @@ not merged automatically with the current profile.
 Do not send real databases, backups, exports, or logs in public Issues. Use
 artificial data and remove names, paths, credentials, and customer information.
 Report vulnerabilities or possible data exposure through the private channel
-described in [SECURITY.md](SECURITY.en.md).
+described in [SECURITY.md](.github/SECURITY.en.md).
 
 ## Changes to this policy
 

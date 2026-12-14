@@ -61,14 +61,14 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-DocumentationIndex.ps
 
 | Documento | Para que serve | Revisar quando |
 | --- | --- | --- |
-| [`CONTRIBUTING.md`](../CONTRIBUTING.md) | Fluxo de contribuição, branches, verificações e Pull Requests. | Mudança de CI, proteção, ferramentas ou processo de contribuição. |
-| [`CONTRIBUTING.en.md`](../CONTRIBUTING.en.md) | English contribution guide. | In the same change as its PT-BR counterpart. |
-| [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) | Regras de convivência e moderação da comunidade. | Mudança de governança ou canal de contato. |
-| [`CODE_OF_CONDUCT.en.md`](../CODE_OF_CONDUCT.en.md) | English version of the community code of conduct. | In the same change as its PT-BR counterpart. |
-| [`SECURITY.md`](../SECURITY.md) | Política de versões suportadas e relato privado de vulnerabilidades. | Mudança de suporte, risco, updater, importação ou canal de segurança. |
-| [`SECURITY.en.md`](../SECURITY.en.md) | English version of the security policy. | In the same change as its PT-BR counterpart. |
-| [`SUPPORT.md`](../SUPPORT.md) | Canais e limites do suporte comunitário. | Mudança de Issues, Discussions ou política de atendimento. |
-| [`SUPPORT.en.md`](../SUPPORT.en.md) | English version of community support channels and limits. | In the same change as its PT-BR counterpart. |
+| [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md) | Fluxo de contribuição, branches, verificações e Pull Requests. | Mudança de CI, proteção, ferramentas ou processo de contribuição. |
+| [`CONTRIBUTING.en.md`](../.github/CONTRIBUTING.en.md) | English contribution guide. | In the same change as its PT-BR counterpart. |
+| [`CODE_OF_CONDUCT.md`](../.github/CODE_OF_CONDUCT.md) | Regras de convivência e moderação da comunidade. | Mudança de governança ou canal de contato. |
+| [`CODE_OF_CONDUCT.en.md`](../.github/CODE_OF_CONDUCT.en.md) | English version of the community code of conduct. | In the same change as its PT-BR counterpart. |
+| [`SECURITY.md`](../.github/SECURITY.md) | Política de versões suportadas e relato privado de vulnerabilidades. | Mudança de suporte, risco, updater, importação ou canal de segurança. |
+| [`SECURITY.en.md`](../.github/SECURITY.en.md) | English version of the security policy. | In the same change as its PT-BR counterpart. |
+| [`SUPPORT.md`](../.github/SUPPORT.md) | Canais e limites do suporte comunitário. | Mudança de Issues, Discussions ou política de atendimento. |
+| [`SUPPORT.en.md`](../.github/SUPPORT.en.md) | English version of community support channels and limits. | In the same change as its PT-BR counterpart. |
 | [`PRIVACY.md`](../PRIVACY.md) | Política bilíngue de privacidade, armazenamento local e acessos de rede. | Mudança de telemetria, dados locais, rede, atualização ou desinstalação. |
 | [`PRIVACY.en.md`](../PRIVACY.en.md) | English version of the privacy policy. | In the same change as its PT-BR counterpart. |
 | [`LICENSE`](../LICENSE) | Termos MIT canônicos do código autoral. | Somente por decisão explícita do mantenedor e ADR correspondente. |

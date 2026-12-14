@@ -108,4 +108,4 @@ Use o formulário de problema e informe:
 
 Nunca publique banco, backup, `.chronoproject`, caminhos pessoais, credenciais
 ou informações de clientes. Vulnerabilidades devem seguir
-[SECURITY.md](../SECURITY.md).
+[SECURITY.md](../.github/SECURITY.md).

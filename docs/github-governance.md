@@ -40,7 +40,7 @@ ao menos uma aprovação externa e a regra de último autor diferente.
 
 ## Ciclo de vida de uma alteração
 
-O fluxo canônico está detalhado em [`CONTRIBUTING.md`](../CONTRIBUTING.md) e vale
+O fluxo canônico está detalhado em [`CONTRIBUTING.md`](../.github/CONTRIBUTING.md) e vale
 também para alterações feitas pelo mantenedor:
 
 ```text

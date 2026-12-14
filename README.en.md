@@ -10,6 +10,7 @@
   <p>
     <a href="https://github.com/machado-jean/chrono-project/releases/latest"><img src="https://img.shields.io/github/v/release/machado-jean/chrono-project?display_name=tag&sort=semver&label=release&color=087f8c" alt="Latest release" /></a>
     <a href="https://github.com/machado-jean/chrono-project/releases"><img src="https://img.shields.io/github/downloads/machado-jean/chrono-project/total?label=downloads&color=087f8c" alt="Total GitHub release downloads" /></a>
+    <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/c/ChronoProject/ChronoProject"><img src="https://img.shields.io/winget/v/ChronoProject.ChronoProject?label=winget&color=087f8c" alt="Version available on WinGet" /></a>
     <a href="https://github.com/machado-jean/chrono-project/actions/workflows/ci.yml"><img src="https://github.com/machado-jean/chrono-project/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
     <img src="https://img.shields.io/badge/Windows-11%20x64-2563eb" alt="Windows 11 x64" />
     <img src="https://img.shields.io/badge/operation-offline-087a52" alt="Offline operation" />
@@ -22,6 +23,8 @@
     <a href="https://github.com/machado-jean/chrono-project/releases/latest/download/Chrono-Project-Windows-x64-Offline-Setup.exe">Offline installer</a>
     ·
     <a href="https://github.com/machado-jean/chrono-project/releases/latest">Release notes</a>
+    ·
+    <a href="#installation">WinGet</a>
   </p>
 </div>
 
@@ -64,6 +67,17 @@ The current target is **Windows 11 x64**.
   Windows and downloads Microsoft's official bootstrapper only when needed.
 - **Offline installer:** embeds the WebView2 redistributable for installation
   without internet access.
+- **WinGet:** the `ChronoProject.ChronoProject` package is in the official
+  Windows Package Manager catalogue. It uses the same standard installer from
+  the GitHub Release, with its hash verified by WinGet:
+
+```powershell
+winget install --id ChronoProject.ChronoProject --exact
+winget upgrade --id ChronoProject.ChronoProject --exact
+```
+
+The catalogue may lag behind the latest release while an update awaits
+Microsoft review; the **winget** badge above shows the available version.
 
 The application is installed for the current Windows user under:
 
@@ -146,11 +160,12 @@ The detailed documentation is currently maintained in Brazilian Portuguese:
 
 ## Project status
 
-The version currently being prepared is
+The current version is
 [v0.3.0](https://github.com/machado-jean/chrono-project/releases/tag/v0.3.0).
-The first WinGet catalog submission passed the CLA and every technical stage;
-[PR #450697](https://github.com/microsoft/winget-pkgs/pull/450697) is awaiting a
-moderator review.
+The `ChronoProject.ChronoProject` package was published to the WinGet catalogue
+on 14 December 2026, starting with 0.2.7
+([PR #450697](https://github.com/microsoft/winget-pkgs/pull/450697)); the update
+to the current version will be submitted next.
 The main local planning workflow is implemented. Validation on a clean, fully
 offline Windows machine remains the primary distribution gate. Planned next
 increments include milestones, consolidated progress, saved views, bulk editing,
@@ -163,9 +178,9 @@ Bug reports and proposals are welcome through the structured
 Before proposing a structural change, read `AGENTS.md` and the decisions in
 `docs/decisions/`.
 
-See also [contribution guidelines](CONTRIBUTING.md), the
-[code of conduct](CODE_OF_CONDUCT.md), [support options](SUPPORT.md), the
-[privacy policy](PRIVACY.md), and the [security policy](SECURITY.md).
+See also [contribution guidelines](.github/CONTRIBUTING.en.md), the
+[code of conduct](.github/CODE_OF_CONDUCT.en.md), [support options](.github/SUPPORT.en.md), the
+[privacy policy](PRIVACY.en.md), and the [security policy](.github/SECURITY.en.md).
 
 Chrono Project is distributed under the [MIT License](LICENSE). By contributing,
 you agree that your contribution will be made available under the same license.

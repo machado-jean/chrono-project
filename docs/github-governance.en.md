@@ -38,7 +38,7 @@ enable at least one external approval and the different-last-author rule.
 
 ## Change lifecycle
 
-The canonical flow in [`CONTRIBUTING.md`](../CONTRIBUTING.en.md) also applies to
+The canonical flow in [`CONTRIBUTING.md`](../.github/CONTRIBUTING.en.md) also applies to
 maintainer changes:
 
 ```text
