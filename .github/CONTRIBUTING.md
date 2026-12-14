@@ -13,7 +13,7 @@ propostas, documentação, testes e código sob os termos da licença MIT.
   sem sanitização;
 - mudanças estruturais devem respeitar `AGENTS.md` e os ADRs em
   `docs/decisions/`;
-- o catálogo [`docs/README.md`](docs/README.md) indica a finalidade e o gatilho
+- o catálogo [`docs/README.md`](../docs/README.md) indica a finalidade e o gatilho
   de revisão de toda documentação versionada;
 - combine antecipadamente mudanças amplas de arquitetura, schema, formato de
   exportação ou identidade visual.
@@ -145,7 +145,7 @@ Uma Pull Request deve:
 - passar pelo CI da `main` antes do merge.
 
 Ao enviar uma contribuição, você concorda que ela seja distribuída sob a mesma
-[licença MIT](LICENSE) do projeto.
+[licença MIT](../LICENSE) do projeto.
 
 ## English summary
 
@@ -154,5 +154,5 @@ structured Issue forms, and never attach real databases, backups, secrets, or
 personal data. Set up the project with `npm ci`, run the relevant quality gates,
 keep changes focused, document schema and behavior changes, and follow
 `AGENTS.md` plus the ADRs under `docs/decisions/`. Contributions accepted into
-the repository are distributed under the [MIT License](LICENSE).
+the repository are distributed under the [MIT License](../LICENSE).
 

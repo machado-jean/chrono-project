@@ -10,7 +10,7 @@ reports, proposals, documentation, tests, and code under the MIT licence.
 - Do not publish databases, backups, real projects, personal data, secrets, or
   unsanitised logs.
 - Structural changes must follow `AGENTS.md` and ADRs in `docs/decisions/`.
-- [`docs/README.md`](docs/README.md) catalogs the purpose and review trigger of
+- [`docs/README.md`](../docs/README.en.md) catalogs the purpose and review trigger of
   every versioned document.
 - Agree major architecture, schema, export-format, or visual-identity changes
   in advance.
@@ -139,4 +139,4 @@ A Pull Request must:
 - pass `main` CI before merge.
 
 By submitting a contribution, you agree that it is distributed under the
-project’s [MIT licence](LICENSE).
+project’s [MIT licence](../LICENSE).

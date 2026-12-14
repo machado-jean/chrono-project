@@ -55,7 +55,7 @@ mesclados automaticamente com o perfil atual.
 Não envie bancos, backups, exports ou logs reais em Issues públicas. Use dados
 artificiais e remova nomes, caminhos, credenciais e informações de clientes.
 Vulnerabilidades ou possível exposição de dados devem ser relatadas pelo canal
-privado descrito em [SECURITY.md](SECURITY.md).
+privado descrito em [SECURITY.md](.github/SECURITY.md).
 
 ## Alterações desta política
 

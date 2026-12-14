@@ -176,9 +176,9 @@ Relatos de problemas e propostas podem ser enviados pelas
 possuem formulários próprios para bugs e melhorias. Antes de uma mudança
 estrutural, consulte `AGENTS.md` e as decisões em `docs/decisions/`.
 
-Consulte também [como contribuir](CONTRIBUTING.md), o
-[código de conduta](CODE_OF_CONDUCT.md), as opções de [suporte](SUPPORT.md), a
-[política de privacidade](PRIVACY.md) e a [política de segurança](SECURITY.md).
+Consulte também [como contribuir](.github/CONTRIBUTING.md), o
+[código de conduta](.github/CODE_OF_CONDUCT.md), as opções de [suporte](.github/SUPPORT.md), a
+[política de privacidade](PRIVACY.md) e a [política de segurança](.github/SECURITY.md).
 
 O Chrono Project é distribuído sob a [licença MIT](LICENSE). Ao contribuir, você
 concorda que sua contribuição seja disponibilizada sob a mesma licença.

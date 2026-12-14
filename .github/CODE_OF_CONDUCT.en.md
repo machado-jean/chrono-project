@@ -24,4 +24,4 @@ technical work.
 
 To report a situation privately, contact the maintainer through the address
 available on the public GitHub profile. Software vulnerabilities must use the
-process described in [SECURITY.md](SECURITY.md).
+process described in [SECURITY.md](SECURITY.en.md).

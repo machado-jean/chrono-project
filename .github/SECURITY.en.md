@@ -1,7 +1,7 @@
 # Security policy
 
 Questions about data handling and storage are also covered by
-[`PRIVACY.md`](PRIVACY.en.md).
+[`PRIVACY.md`](../PRIVACY.en.md).
 
 ## Supported versions
 

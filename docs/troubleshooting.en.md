@@ -66,4 +66,4 @@ Restoration requires sound SQLite backup and replaces all workspace only after
 confirmation. A useful bug report includes versions, installer type, minimum
 artificial-data steps, error/log excerpt, and restart result. Never publish
 real databases, backups, paths, credentials, or customer data. Vulnerabilities
-follow [SECURITY.md](../SECURITY.en.md).
+follow [SECURITY.md](../.github/SECURITY.en.md).

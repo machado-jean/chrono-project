@@ -178,9 +178,9 @@ Bug reports and proposals are welcome through the structured
 Before proposing a structural change, read `AGENTS.md` and the decisions in
 `docs/decisions/`.
 
-See also [contribution guidelines](CONTRIBUTING.md), the
-[code of conduct](CODE_OF_CONDUCT.md), [support options](SUPPORT.md), the
-[privacy policy](PRIVACY.md), and the [security policy](SECURITY.md).
+See also [contribution guidelines](.github/CONTRIBUTING.en.md), the
+[code of conduct](.github/CODE_OF_CONDUCT.en.md), [support options](.github/SUPPORT.en.md), the
+[privacy policy](PRIVACY.en.md), and the [security policy](.github/SECURITY.en.md).
 
 Chrono Project is distributed under the [MIT License](LICENSE). By contributing,
 you agree that your contribution will be made available under the same license.
