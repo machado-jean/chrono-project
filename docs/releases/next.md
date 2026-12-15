@@ -26,6 +26,31 @@ O plano de priorização, critérios e limites está em
 - política de privacidade, ADR 020, arquitetura e solução de problemas
   passam a descrever a consulta ao abrir.
 
+## Interface e acessibilidade
+
+- o menu **Exibir** foi removido: Tabela, Kanban e Gantt são alternados pelo
+  trilho lateral, que já fazia a mesma função;
+- o botão **Ajuda > Atalhos de teclado** segue o mesmo padrão dos demais
+  botões do menu, com o atalho `Ctrl + /` em destaque discreto;
+- contraste revisado no tema claro, verificado por auditoria automática em
+  todas as telas de referência:
+  - textos secundários (descrições, contadores, rótulos de filtro, "Datas
+    derivadas", estados vazios) passam a ter contraste mínimo de 4,5:1;
+  - bordas e divisórias finas (menus, tabela, histórico, barra superior e
+    grade do Gantt) ficaram mais visíveis;
+  - itens desativados (desfazer/refazer, setas de navegação, cadeado,
+    progresso calculado) ficaram mais legíveis sem perder o aspecto de
+    desativados;
+  - no Gantt, a barra de tarefa ficou um pouco mais escura para o rótulo
+    branco, e o rótulo da barra-resumo dourada passou a ser escuro;
+  - o rótulo "OFF" do caminho crítico desligado passou a ser escuro sobre o
+    trilho cinza;
+- **modo escuro**: novo menu **Preferências** (substitui o menu Idioma) com as
+  seções Idioma e Tema; o tema pode ser **Sistema** (padrão, acompanha o
+  Windows), **Claro** ou **Escuro**, com troca imediata e escolha salva só
+  neste computador. O Gantt usa a variante escura da biblioteca SVAR; o PDF
+  continua claro. Decisão registrada no ADR 034.
+
 ## Manutenção já integrada
 
 - correção de advisories npm em ferramentas de desenvolvimento: `cross-spawn`

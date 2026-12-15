@@ -3,6 +3,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 
 import App from "../../src/app/App";
+import { initThemePreference } from "../../src/app/theme-preference";
 import { createVisualFixtureRepository } from "./fixture-workspace";
 
 // Development-only harness: renders the real App against a deterministic
@@ -24,6 +25,9 @@ mockIPC((command) => {
 });
 
 const variant = params.get("fixture") === "empty" ? "empty" : "full";
+// ?theme=dark grava a preferência Escuro; sem o parâmetro, Claro (determinístico).
+window.localStorage.setItem("chrono-project.theme", params.get("theme") === "dark" ? "dark" : "light");
+initThemePreference();
 window.localStorage.setItem("chrono-project.language", params.get("lang") === "en" ? "en" : "pt-BR");
 
 const root = document.getElementById("root");

@@ -24,6 +24,30 @@ The prioritisation, criteria, and limits are in the
 - the privacy policy, ADR 020, architecture, and troubleshooting now describe
   the startup query.
 
+## Interface and accessibility
+
+- the **View** menu was removed: Table, Kanban, and Gantt are switched from
+  the side rail, which already did the same job;
+- the **Help > Keyboard shortcuts** button follows the same style as the other
+  menu buttons, with a subtle `Ctrl + /` hint;
+- light-theme contrast reviewed and verified by an automated audit across all
+  reference screens:
+  - secondary text (descriptions, counters, filter labels, "Derived dates",
+    empty states) now reaches at least 4.5:1;
+  - thin borders and dividers (menus, table, history, top bar, and Gantt grid)
+    are more visible;
+  - disabled items (undo/redo, navigation arrows, lock, calculated progress)
+    are easier to read while still looking disabled;
+  - in the Gantt, the task bar is slightly darker for its white label, and the
+    golden summary bar now uses a dark label;
+  - the "OFF" label of the disabled critical-path switch is now dark on the
+    grey track;
+- **dark mode**: new **Preferences** menu (replacing the Language menu) with
+  Language and Theme sections; the theme can be **System** (default, follows
+  Windows), **Light**, or **Dark**, switching immediately and saved only on
+  this computer. The Gantt uses the SVAR dark variant; the PDF stays light.
+  Decision recorded in ADR 034.
+
 ## Maintenance already integrated
 
 - npm advisories fixed in development tooling: `cross-spawn` 7.1.2,

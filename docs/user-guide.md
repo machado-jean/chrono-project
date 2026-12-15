@@ -16,9 +16,9 @@ Os caminhos, o modo silencioso e os cuidados para versões antigas estão em
 
 A janela possui:
 
-- barra de título integrada e menus **Arquivo**, **Editar**, **Exibir**,
-  **Calendário**, **Templates** e **Ajuda**;
-- seletor compacto de visualização;
+- barra de título integrada e menus **Arquivo**, **Editar**,
+  **Calendário**, **Templates**, **Preferências** e **Ajuda**;
+- trilho lateral que alterna Tabela, Kanban e Gantt;
 - barra de projetos, que pode ser recolhida;
 - cabeçalho do projeto com status, plano de referência, caminho crítico e PDF;
 - filtros compartilhados;
@@ -161,12 +161,20 @@ Campos de texto preservam o desfazer próprio do editor.
 - consulte [Solução de problemas](troubleshooting.md) antes de remover dados.
 ## Idioma da interface
 
-Na barra de menus, abra **Idioma** e selecione **Português (Brasil)** ou
-**English**. A alteração é imediata e fica salva somente neste computador. Ela
+Na barra de menus, abra **Preferências** e, em **Idioma**, selecione
+**Português (Brasil)** ou **English**. A alteração é imediata e fica salva somente neste computador. Ela
 traduz controles, menus, janelas, mensagens e rótulos do aplicativo; os dados
 que você escreveu no projeto, como nomes de tarefas e tags, não são alterados.
 Na primeira abertura, sem uma escolha anterior, o Chrono Project usa Português
 (Brasil) ou English conforme o idioma do Windows/WebView2; outros idiomas usam
 Português (Brasil) até uma seleção manual.
+
+## Tema claro ou escuro
+
+Em **Preferências > Tema**, escolha **Sistema**, **Claro** ou **Escuro**. Sistema
+é o padrão e acompanha o modo claro/escuro do Windows, inclusive se ele mudar
+com o aplicativo aberto. A troca é imediata e fica salva somente neste
+computador. O relatório PDF continua claro em qualquer tema, pensado para
+impressão.
 Os relatórios PDF acompanham o idioma selecionado no momento da geração, sem
 traduzir os dados inseridos no projeto.

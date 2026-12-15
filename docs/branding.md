@@ -118,7 +118,7 @@ precisa. Kanban, Gantt e diálogos devem adotar os mesmos tokens em etapas
 posteriores, depois da inspeção do piloto com dados densos.
 
 A navegação estrutural segue a lógica de uma aplicação desktop: uma barra de
-menu compacta reúne navegação, Arquivo, Editar e Exibir; um trilho estreito troca
+menu compacta reúne navegação, Arquivo e Editar; um trilho estreito troca
 Tabela, Kanban e Gantt; e um painel adjacente mantém os projetos. As duas laterais
 usam a mesma superfície e hierarquia, sem numeração decorativa, descrições
 redundantes ou ícones nos menus textuais do Windows.
@@ -165,6 +165,15 @@ função ou criar um token novo no bloco. A consolidação da v0.4.0 agrupou ton
 praticamente idênticos (ΔE00 ≤ 1 em fundos, ≤ 1,5 em bordas e ≤ 2 em texto) e
 foi verificada pelo harness visual (`npm run visual:capture` /
 `npm run visual:compare`).
+
+O tema escuro ([ADR 034](decisions/034-dark-theme.md)) fica em
+`src/app/theme-dark.css` e redefine os mesmos tokens sob
+`:root[data-theme="dark"]`. Os tokens `--chrono-*` da identidade têm aliases por
+função (`--bg-chrono-*`, `--text-chrono-*`…) para que cada uso receba o valor
+certo no escuro. Todo token novo precisa de valor nos dois temas, respeitando
+os mínimos de contraste: texto 4,5:1, itens desativados 3:1 e bordas
+perceptíveis sobre a superfície em que aparecem. Para capturar o escuro no
+harness, usar `VISUAL_QUERY=theme=dark`.
 
 ## Arquivos oficiais
 

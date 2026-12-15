@@ -1,6 +1,7 @@
 // Captures deterministic screenshots of the real interface for visual review.
 //
 //   npm run visual:capture -- <label>
+//   VISUAL_QUERY=theme=dark npm run visual:capture -- <label>   (tema escuro)
 //
 // Starts Vite in-process, opens tests/visual/index.html in Microsoft Edge via
 // playwright-core and writes PNG files to .local/visual/<label>/. The fixture
@@ -58,10 +59,10 @@ const SCENES = [
     },
   },
   { name: "06-menu-file", steps: openMenu("Arquivo") },
-  { name: "07-menu-view", steps: openMenu("Exibir") },
   { name: "08-menu-calendar", steps: openMenu("Calendário") },
   { name: "09-menu-templates", steps: openMenu("Templates") },
   { name: "10-menu-help", steps: openMenu("Ajuda") },
+  { name: "10b-menu-preferences", steps: openMenu("Preferências") },
   { name: "11-task-details", steps: async (page) => { await page.getByRole("button", { name: "Detalhes" }).first().click(); } },
   { name: "12-critical-path-help", steps: async (page) => { await page.getByRole("button", { name: "Entender caminho crítico" }).click(); } },
   { name: "13-second-project", steps: async (page) => { await page.getByRole("button", { name: /Lançamento do relatório anual/ }).first().click(); } },
@@ -99,7 +100,8 @@ try {
     const page = await context.newPage();
     await page.clock.setFixedTime(FIXED_TIME);
     try {
-      await page.goto(scene.query === undefined ? baseUrl : `${baseUrl}?${scene.query}`);
+      const query = [scene.query, process.env.VISUAL_QUERY].filter(Boolean).join("&");
+      await page.goto(query === "" ? baseUrl : `${baseUrl}?${query}`);
       await page.addStyleTag({ content: STILL_CSS });
       await page.locator("#root *").first().waitFor({ timeout: 15_000 });
       await page.waitForLoadState("networkidle");

@@ -50,5 +50,6 @@ histórico.
 | [031](031-winget-distribution.md) | Distribuição WinGet | Implementado; submissão em revisão |
 | [032](032-interface-localization.md) | Localização da interface | Aceito |
 | [033](033-internal-brazilian-holiday-catalog.md) | Catálogo brasileiro interno de feriados | Aceito |
+| [034](034-dark-theme.md) | Tema escuro e preferência de aparência | Aceito |
 
-O próximo número disponível é **034**.
+O próximo número disponível é **035**.
