@@ -24,8 +24,10 @@ The prioritisation, criteria, and limits are in the
   1.65.1, and the remaining lint tooling (#47). No functional change;
 - Vitest 5.1.2 (major, replacing 4.1.12 and Dependabot PR #37): only the test
   runner changes, with no test adjustments and no effect on the application;
-  and
-- `playwright-core` 1.66.0 (Dependabot #52), used by the desktop E2E.
+- `playwright-core` 1.66.0 (Dependabot #52), used by the desktop E2E; and
+- development: Git worktrees now open the main checkout development database
+  (`CHRONO_PROJECT_DEV_DATA=worktree` keeps an isolated one). No effect on the
+  installed application.
 
 ## Distribution
 
