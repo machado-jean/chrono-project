@@ -46,7 +46,7 @@ portanto o recurso não foi habilitado nem alterado.
 | tauri-build | 2.6.3 | MIT/Apache-2.0 | build nativo |
 | React / React DOM | 19.3.1 | MIT | apresentação |
 | TypeScript | 6.0.3 | Apache-2.0 | linguagem e typecheck |
-| Vite | 8.3.5 | MIT | servidor e build frontend |
+| Vite | 8.4.4 | MIT | servidor e build frontend |
 | @vitejs/plugin-react | 6.2.1 | MIT | integração React/Vite |
 | ESLint / typescript-eslint | 10.14.0 / 8.72.1 | MIT | lint estrito e type-aware |
 | Vitest | 5.1.2 | MIT | testes TypeScript |
@@ -54,12 +54,12 @@ portanto o recurso não foi habilitado nem alterado.
 | SQLx | 0.8.6 | MIT/Apache-2.0 | teste nativo da migration |
 | SQLite runtime | 3.46.0 | domínio público | persistência embarcada |
 | Tauri Log plugin | 2.9.0 | MIT/Apache-2.0 | logs locais |
-| SVAR React Gantt | 2.8.2 | MIT | renderer local do Gantt, carregado sob demanda |
+| SVAR React Gantt | 2.8.5 | MIT | renderer local do Gantt, carregado sob demanda |
 | Catálogo brasileiro interno | — | código autoral | feriados nacionais, estaduais e móveis, calculados localmente sob demanda |
 | Tauri Dialog plugin | 2.7.2 | MIT/Apache-2.0 | seletores nativos de exportação/importação |
 | Tauri Opener plugin | 2.5.4 | MIT/Apache-2.0 | abertura restrita dos instaladores publicados no navegador padrão |
 | Playwright Core | 1.64.1 | Apache-2.0 | diagnóstico CDP local da janela Tauri; sem navegador incorporado |
-| pdfmake / @types/pdfmake | 0.3.13 / 0.3.3 | MIT | relatórios PDF locais com tabelas e gráficos vetoriais, carregados sob demanda |
+| pdfmake / @types/pdfmake | 0.3.16 / 0.3.6 | MIT | relatórios PDF locais com tabelas e gráficos vetoriais, carregados sob demanda |
 | zip (crate) | 9.1.0 | MIT | leitura e escrita estrita de `.chronoproject` |
 | sha2 (crate) | 0.11.0 | MIT/Apache-2.0 | integridade SHA-256 dos pacotes |
 | uuid (crate) | 1.28.0 | MIT/Apache-2.0 | remapeamento na importação como cópia |

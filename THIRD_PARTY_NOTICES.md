@@ -10,11 +10,13 @@ projeto. A capability nativa restringe os endereços permitidos.
 - projeto: <https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/opener>;
 - documentação: <https://v2.tauri.app/plugin/opener/>.
 
-## Playwright Core 1.64.1
+## Playwright Core 1.66.0
 
-O Chrono Project usa `playwright-core` somente no diagnóstico local da automação da
-janela Tauri. O pacote não incorpora navegador, não é necessário no gate E2E em
-camadas e não é incluído no executável ou nos instaladores de produção.
+O Chrono Project usa `playwright-core` somente em ferramentas locais de
+desenvolvimento: o diagnóstico da automação da janela Tauri e o harness visual
+(`npm run visual:capture`), que abre o Microsoft Edge já instalado. O pacote
+não incorpora navegador, não é necessário no gate E2E em camadas e não é
+incluído no executável ou nos instaladores de produção.
 
 - licença: Apache-2.0;
 - projeto: <https://github.com/microsoft/playwright>;
