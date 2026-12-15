@@ -50,6 +50,10 @@ O plano de priorização, critérios e limites está em
   Windows), **Claro** ou **Escuro**, com troca imediata e escolha salva só
   neste computador. O Gantt usa a variante escura da biblioteca SVAR; o PDF
   continua claro. Decisão registrada no ADR 034.
+- **idioma pelo sistema**: **Preferências > Idioma** ganhou a opção **Sistema**
+  (padrão), que acompanha o idioma do Windows; se ele não for português nem
+  inglês, a interface usa English (antes era Português). Quem já escolheu um
+  idioma mantém a escolha. ADR 032 revisado.
 
 ## Manutenção já integrada
 

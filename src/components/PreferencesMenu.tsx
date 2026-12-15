@@ -1,4 +1,4 @@
-import { SUPPORTED_LANGUAGES, useLanguage } from "../i18n/language";
+import { LANGUAGE_PREFERENCES, useLanguage, type LanguagePreference, type TranslationKey } from "../i18n/language";
 import {
   setThemePreference,
   THEME_PREFERENCES,
@@ -6,14 +6,20 @@ import {
   type ThemePreference,
 } from "../app/theme-preference";
 
+const LANGUAGE_LABELS: Record<LanguagePreference, (t: (key: TranslationKey) => string) => string> = {
+  system: (t) => t("preferences.system"),
+  "pt-BR": (t) => t("language.ptBR"),
+  en: (t) => t("language.en"),
+};
+
 const THEME_LABEL_KEYS = {
-  system: "theme.system",
+  system: "preferences.system",
   light: "theme.light",
   dark: "theme.dark",
 } as const satisfies Record<ThemePreference, string>;
 
 export function PreferencesMenu() {
-  const { language, setLanguage, t } = useLanguage();
+  const { languagePreference, setLanguagePreference, t } = useLanguage();
   const theme = useThemePreference();
 
   return (
@@ -22,23 +28,23 @@ export function PreferencesMenu() {
       <div className="workspace-menu-popover language-menu-popover preferences-menu-popover">
         <span className="preferences-section-title" id="preferences-language-title">{t("preferences.language")}</span>
         <div role="radiogroup" aria-labelledby="preferences-language-title">
-          {SUPPORTED_LANGUAGES.map((candidate) => (
+          {LANGUAGE_PREFERENCES.map((candidate) => (
             <button
-              className={language === candidate ? "selected" : ""}
+              className={languagePreference === candidate ? "selected" : ""}
               key={candidate}
               type="button"
               role="radio"
-              aria-checked={language === candidate}
+              aria-checked={languagePreference === candidate}
               onClick={(event) => {
-                setLanguage(candidate);
+                setLanguagePreference(candidate);
                 event.currentTarget.closest("details")?.removeAttribute("open");
               }}
             >
               <span className="language-option-copy">
-                <strong>{candidate === "pt-BR" ? t("language.ptBR") : t("language.en")}</strong>
-                <small>{candidate === "pt-BR" ? "PT-BR" : "EN"}</small>
+                <strong>{LANGUAGE_LABELS[candidate](t)}</strong>
+                <small>{candidate === "system" ? t("preferences.systemHint") : candidate === "pt-BR" ? "PT-BR" : "EN"}</small>
               </span>
-              <span className="language-option-indicator" aria-hidden="true">{language === candidate ? "✓" : ""}</span>
+              <span className="language-option-indicator" aria-hidden="true">{languagePreference === candidate ? "✓" : ""}</span>
             </button>
           ))}
         </div>
@@ -58,7 +64,7 @@ export function PreferencesMenu() {
             >
               <span className="language-option-copy">
                 <strong>{t(THEME_LABEL_KEYS[candidate])}</strong>
-                {candidate === "system" ? <small>{t("theme.systemHint")}</small> : null}
+                {candidate === "system" ? <small>{t("preferences.systemHint")}</small> : null}
               </span>
               <span className="language-option-indicator" aria-hidden="true">{theme === candidate ? "✓" : ""}</span>
             </button>

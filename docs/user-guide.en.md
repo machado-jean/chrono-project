@@ -133,11 +133,11 @@ Text fields retain editor-specific undo.
 ## Interface language
 
 In the menu bar, open **Preferences** and, under **Language**, choose
-**Português (Brasil)** or **English**. Change is immediate and saved only on this computer. It translates
+**System**, **Português (Brasil)**, or **English**. Change is immediate and saved only on this computer. It translates
 controls, menus, windows, messages, and labels; data you entered, such as task
-names and tags, remains unchanged. On first opening without an earlier choice,
-Chrono Project uses Portuguese (Brazil) or English according to Windows/WebView2
-language; other languages fall back to Portuguese (Brazil) until manual choice.
+names and tags, remains unchanged. **System** is the default:
+Chrono Project uses Portuguese (Brazil) or English according to the
+Windows/WebView2 language and falls back to English for any other language.
 
 ## Light or dark theme
 
