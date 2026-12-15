@@ -31,6 +31,8 @@
     "test:e2e:desktop": "npm run e2e:build && vitest run --config vitest.desktop-e2e.config.ts --reporter=verbose",
     "test:performance": "vitest run --config vitest.performance.config.ts --reporter=verbose",
     "test:watch": "vitest",
+    "visual:capture": "node tests/visual/capture.mjs",
+    "visual:compare": "node tests/visual/compare.mjs",
     "check": "npm run lint && npm run typecheck && npm run test",
     "preview": "vite preview",
     "tauri": "tauri",
