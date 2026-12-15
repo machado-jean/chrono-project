@@ -91,7 +91,9 @@ Events drag or **Status** selector. Both call Table’s `onSave`, so change is
 validated, persisted, and immediately reflected everywhere.
 
 Cards show hierarchy path, priority, dates, progress, predecessors, assignee,
-and tags when available. Summary remains the same derived `Task`. Right click
+and tags when available. Summary tasks carry a **Summary** badge next to the
+priority and remain the same derived `Task`. Each column scrolls its own tasks
+with its status heading always visible; the board scrolls only horizontally. Right click
 or **More actions** exposes status, duplicate, and delete; menu shares Table
 pattern, closes with Escape, and the selector remains permanent alternative.
 
@@ -117,7 +119,17 @@ Options reveals scrolling guidance and dependency focus only when needed. Table,
 Kanban, and Gantt have independent scrollable areas: Table column headers,
 Kanban status headings, and Gantt headings stay visible while tasks scroll.
 Project header scrolls away initially; filter bar becomes fixed below app menu,
-preserving essential context on small screens.
+preserving essential context on small screens. Scroll distance is measured from
+the real header height, which grows when its actions wrap in narrow windows; in
+the Table, scrolling continues until column headings meet the filters. Table and
+Gantt heights subtract the spacing and notes below them, and screen-reader-only
+text stays inside the scroll area, so content never stretches the page. The
+filter grid and the Gantt adapt to the real workspace width, not just the
+window: filters drop to four and then three columns without page-level
+horizontal scrolling, the **Inspect task** panel moves below the chart when the
+section is narrow, and below 650 px, where SVAR Gantt shows a single panel,
+Chrono shows the timeline because the task list already lives in the Table.
+The horizontal bar follows the real timeline position and width in both cases.
 
 ### Scroll regression
 

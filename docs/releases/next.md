@@ -28,6 +28,19 @@ O plano de priorização, critérios e limites está em
 
 ## Interface e acessibilidade
 
+- rolagem corrigida em janelas estreitas ou baixas: os filtros voltam a ficar
+  fixos abaixo do menu e, na Tabela, os títulos de colunas ficam logo abaixo
+  deles. O espaço de rolagem passa a acompanhar a altura real do cabeçalho do
+  projeto, e textos ocultos para leitores de tela deixaram de alongar a página;
+- no Gantt, o painel **Inspecionar tarefa** desce para baixo do gráfico quando
+  a área fica estreita e cabe na parte visível, sem esconder os títulos; em
+  áreas muito estreitas, o Gantt mostra a linha do tempo em vez de só a lista,
+  e a barra horizontal acompanha a largura real da linha do tempo;
+- a grade de filtros se ajusta à largura real da área, sem cortar campos nem
+  criar rolagem horizontal na página;
+- no Kanban, cada coluna rola as próprias tarefas e o quadro rola apenas na
+  horizontal, sem colunas curtas sumindo; o selo **Resumo** foi para o lado da
+  prioridade e não corta mais o título em colunas estreitas;
 - o menu **Exibir** foi removido: Tabela, Kanban e Gantt são alternados pelo
   trilho lateral, que já fazia a mesma função;
 - o botão **Ajuda > Atalhos de teclado** segue o mesmo padrão dos demais

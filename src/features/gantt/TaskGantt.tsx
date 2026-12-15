@@ -28,6 +28,12 @@ import { applyScheduleEdit } from "../../domain/scheduling/schedule-edit";
 import { applyGanttDateEdit, planGanttFsMove, type GanttDateEditMode } from "../../domain/scheduling/gantt-edit";
 import type { TaskDependency } from "../../domain/scheduling/dependency";
 import type { TaskCriticality } from "../../domain/scheduling/critical-path";
+import { measureViewportHeight } from "../views/scroll-layout";
+
+/** Faixa da barra de rolagem horizontal abaixo do gráfico. */
+const GANTT_SCROLLBAR_ROW_HEIGHT = 24;
+/** Largura em que o SVAR Gantt passa a exibir um único painel. */
+const GANTT_COMPACT_WIDTH = 650;
 import {
   TASK_STATUSES,
   type Task,
@@ -223,7 +229,9 @@ export function TaskGantt({
   const [verticalOffset, setVerticalOffset] = useState(0);
   const [verticalMaximum, setVerticalMaximum] = useState(0);
   const [timelineScrollWidth, setTimelineScrollWidth] = useState(0);
+  const [timelineInset, setTimelineInset] = useState<{ readonly left: number; readonly right: number } | null>(null);
   const [chartHeight, setChartHeight] = useState(590);
+  const [compactChart, setCompactChart] = useState(false);
   const [contextMenu, setContextMenu] = useState<GanttContextMenuState | null>(null);
   const [contextPredecessorId, setContextPredecessorId] = useState("");
   const projection = useMemo(
@@ -297,18 +305,42 @@ export function TaskGantt({
   }, [ganttApi, verticalMaximum]);
 
   useEffect(() => {
+    const shell = chartShellRef.current;
+    if (shell === null) return;
+    // Até 650 px o SVAR Gantt exibe um painel só e, por padrão, escolheria a
+    // lista de tarefas, que já existe na Tabela. Aqui a linha do tempo é a
+    // informação que importa.
+    const syncCompact = (): void => {
+      const next = shell.getBoundingClientRect().width <= GANTT_COMPACT_WIDTH;
+      setCompactChart((current) => current === next ? current : next);
+    };
+    syncCompact();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(syncCompact);
+    observer?.observe(shell);
+    return () => { observer?.disconnect(); };
+  }, []);
+
+  useEffect(() => {
     const layout = ganttLayoutRef.current;
     if (layout === null) return;
+    const inspector = layout.querySelector<HTMLElement>(".gantt-inspector");
     const syncHeight = (): void => {
-      const available = Math.floor(window.innerHeight - layout.getBoundingClientRect().top - 24);
-      const nextHeight = Math.max(280, Math.min(900, available));
+      // Em janelas estreitas o painel Inspecionar tarefa desce para baixo do
+      // gráfico; sua altura precisa caber no mesmo espaço.
+      const stackedInspector = inspector !== null && getComputedStyle(inspector).gridRowStart === "3"
+        ? inspector.getBoundingClientRect().height
+        : 0;
+      const nextHeight = measureViewportHeight(layout, GANTT_SCROLLBAR_ROW_HEIGHT + stackedInspector);
       setChartHeight((current) => current === nextHeight ? current : nextHeight);
     };
     const workspace = layout.closest<HTMLElement>(".workspace-main");
     syncHeight();
+    const inspectorObserver = inspector === null || typeof ResizeObserver === "undefined" ? null : new ResizeObserver(syncHeight);
+    if (inspector !== null) inspectorObserver?.observe(inspector);
     window.addEventListener("resize", syncHeight);
     workspace?.addEventListener("scroll", syncHeight, { passive: true });
     return () => {
+      inspectorObserver?.disconnect();
       window.removeEventListener("resize", syncHeight);
       workspace?.removeEventListener("scroll", syncHeight);
     };
@@ -381,6 +413,15 @@ export function TaskGantt({
       }
       if (timeline !== null) {
         setTimelineScrollWidth(Math.max(timeline.clientWidth, timeline.scrollWidth));
+        // A barra acompanha a área real da linha do tempo, com ou sem a lista
+        // de tarefas ao lado (modo compacto do SVAR).
+        const shellBox = shell.getBoundingClientRect();
+        const timelineBox = timeline.getBoundingClientRect();
+        const nextInset = {
+          left: Math.max(0, Math.round(timelineBox.left - shellBox.left)),
+          right: Math.max(0, Math.round(shellBox.right - timelineBox.left - timeline.clientWidth)),
+        };
+        setTimelineInset((current) => current !== null && current.left === nextInset.left && current.right === nextInset.right ? current : nextInset);
         syncFromTimeline();
       }
       if (verticalScroller !== null) {
@@ -918,6 +959,7 @@ export function TaskGantt({
                 cellWidth={scaleConfig.cellWidth}
                 cellHeight={GANTT_CELL_HEIGHT}
                 gridWidth={454}
+                displayMode={compactChart ? "chart" : "all"}
                 readonly={disabled || savingVisualEdit}
                 zoom
                 baselines={baselineTasks.length > 0}
@@ -962,6 +1004,7 @@ export function TaskGantt({
             tabIndex={0}
             title={english ? "Scroll horizontally to browse schedule dates" : "Role horizontalmente para navegar pelas datas do cronograma"}
             onScroll={scrollTimeline}
+            style={timelineInset === null ? undefined : { marginLeft: `${String(timelineInset.left)}px`, marginRight: `${String(timelineInset.right)}px` }}
           >
             <div style={{ width: `${String(timelineScrollWidth)}px` }} />
           </div>

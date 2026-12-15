@@ -258,7 +258,6 @@ export function TaskKanban({
                             <strong>{titleWithoutMatchingOutline(task.title, outlineNumber)}</strong>
                           </div>
                           <div className="kanban-card-actions">
-                            {summaryIds.has(task.id) ? <span>{t("kanban.summary")}</span> : null}
                             <button
                               ref={contextMenu?.task.id === task.id ? contextMenuButtonRef : undefined}
                               type="button"
@@ -274,8 +273,11 @@ export function TaskKanban({
                           </div>
                         </div>
                         <div className="kanban-meta">
-                          <span className={`priority priority-${task.priority.toLocaleLowerCase()}`}>
-                            {priorityLabel(task.priority)}
+                          <span className="kanban-meta-badges">
+                            <span className={`priority priority-${task.priority.toLocaleLowerCase()}`}>
+                              {priorityLabel(task.priority)}
+                            </span>
+                            {summaryIds.has(task.id) ? <span className="kanban-summary-badge">{t("kanban.summary")}</span> : null}
                           </span>
                           <span>{taskDates(task, english)}</span>
                         </div>

@@ -119,7 +119,9 @@ validada, persistida e refletida imediatamente em todas as views.
 
 Cada cartão informa caminho hierárquico, prioridade, datas, progresso,
 predecessoras, responsável e tags quando disponíveis. Tarefas-resumo aparecem
-identificadas, mas continuam sendo a mesma `Task` derivada pelo scheduler.
+identificadas pelo selo **Resumo** ao lado da prioridade, mas continuam sendo a
+mesma `Task` derivada pelo scheduler. Cada coluna rola as próprias tarefas,
+com o título de status sempre visível; o quadro rola apenas na horizontal.
 O clique direito ou o botão **Mais ações** abre comandos contextuais para mudar
 de status, duplicar e excluir. O menu reutiliza o padrão da Tabela, fecha com
 `Esc` e mantém o seletor **Status** como alternativa permanente.
@@ -160,6 +162,21 @@ permanecem visíveis enquanto suas tarefas são percorridas.
 O cabeçalho do projeto acompanha a rolagem inicial e a barra de filtros se torna
 a referência fixa logo abaixo do menu. Isso conserva o contexto essencial em
 janelas pequenas sem reservar permanentemente o espaço do cabeçalho.
+
+O quanto a página rola é medido a partir do tamanho real do cabeçalho, que
+cresce quando suas ações quebram linha em janelas estreitas. Na Tabela, a
+rolagem segue até os títulos de colunas encostarem nos filtros. As alturas da
+Tabela e do Gantt descontam o espaçamento e as notas abaixo deles, e os textos
+ocultos para leitores de tela ficam contidos na área rolável, para que o
+conteúdo nunca alongue a página.
+
+A grade de filtros e o Gantt se ajustam à largura real da área de trabalho,
+não apenas à da janela. Os filtros passam para quatro e depois três colunas,
+sem criar rolagem horizontal. No Gantt, o painel **Inspecionar tarefa** desce
+para baixo do gráfico quando a seção fica estreita. Abaixo de 650 px, o SVAR
+Gantt mostra um painel só, e o Chrono escolhe a linha do tempo, já que a lista
+de tarefas está na Tabela. A barra horizontal acompanha a posição e a largura
+reais da linha do tempo nos dois casos.
 
 ### Regressão de rolagem
 

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, type KeyboardEvent, type ReactNode } from "react";
+import { lazy, Suspense, useMemo, useRef, type KeyboardEvent, type ReactNode } from "react";
 
 import type { Calendar } from "../../domain/calendars/calendar";
 import type { Project } from "../../domain/projects/project";
@@ -16,6 +16,7 @@ import { ViewErrorBoundary } from "./ViewErrorBoundary";
 import { PROJECT_VIEW_LABELS, type ProjectView } from "./project-view";
 import type { TaskFilters } from "./task-filters";
 import { useLanguage } from "../../i18n/language";
+import { useProjectScrollSpace } from "./scroll-layout";
 
 const TaskGantt = lazy(async () => {
   const module = await import("../gantt/TaskGantt");
@@ -183,6 +184,8 @@ export function ProjectViews({
       .sort((left, right) => left.localeCompare(right, "pt-BR")),
     [tasks],
   );
+  const viewWorkspaceRef = useRef<HTMLDivElement>(null);
+  useProjectScrollSpace(viewWorkspaceRef, activeView);
   const criticalityByTaskId = useMemo(
     () => new Map(criticalPath.tasks.map((entry) => [entry.taskId, entry])),
     [criticalPath],
@@ -190,7 +193,7 @@ export function ProjectViews({
 
   return (
     <div className="project-views">
-      <div className="view-workspace">
+      <div ref={viewWorkspaceRef} className="view-workspace">
       <TaskFilterBar
         filters={filters}
         resultCount={matchingTasks.length}
