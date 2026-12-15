@@ -26,6 +26,10 @@ The prioritisation, criteria, and limits are in the
 
 ## Interface and accessibility
 
+- scrolling fixed in narrow or short windows: filters stay pinned below the menu again and, in the Table, column headings sit right below them. Scroll space now follows the real project header height, and screen-reader-only text no longer stretches the page;
+- in the Gantt, the **Inspect task** panel moves below the chart when the area is narrow and fits in the visible part without hiding the headings; in very narrow areas the Gantt shows the timeline instead of only the list;
+- the filter grid adapts to the real area width, without cutting fields or creating page-level horizontal scrolling;
+- in the Kanban, each column scrolls its own tasks and the board scrolls only horizontally, so short columns no longer vanish; the **Summary** badge moved next to the priority and no longer clips titles in narrow columns;
 - the **View** menu was removed: Table, Kanban, and Gantt are switched from
   the side rail, which already did the same job;
 - the **Help > Keyboard shortcuts** button follows the same style as the other

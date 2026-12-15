@@ -48,6 +48,10 @@ import {
   type TaskStatus,
   validateTask,
 } from "../../domain/tasks/task";
+import { measureViewportHeight } from "../views/scroll-layout";
+
+/** Faixa da barra de rolagem horizontal abaixo da área de dados. */
+const TABLE_SCROLLBAR_ROW_HEIGHT = 18;
 import { taskSaveWasCancelled, type TaskSaveResult } from "../../domain/tasks/task-save";
 import { ModalDialog } from "../../components/ModalDialog";
 import { useLanguage } from "../../i18n/language";
@@ -1469,8 +1473,7 @@ export function TaskTable({
     const syncHeight = (): void => {
       // Igual ao Gantt: a altura é do painel de dados; a barra horizontal tem
       // uma faixa própria dentro do mesmo contêiner, sempre visível no rodapé.
-      const available = Math.floor(window.innerHeight - tableShell.getBoundingClientRect().top - 24);
-      const nextHeight = Math.max(280, Math.min(900, available));
+      const nextHeight = measureViewportHeight(tableShell, TABLE_SCROLLBAR_ROW_HEIGHT);
       setTableViewportHeight((current) => current === nextHeight ? current : nextHeight);
     };
     const workspace = tableShell.closest<HTMLElement>(".workspace-main");
@@ -1640,7 +1643,7 @@ export function TaskTable({
         </form>
       </div>
       {conflicts.length > 0 ? <div className="schedule-conflict-summary" role="status"><strong>{conflicts.length} {language === "en" ? `scheduling conflict${conflicts.length === 1 ? "" : "s"}` : conflicts.length === 1 ? "conflito de agendamento" : "conflitos de agendamento"}</strong><span>{language === "en" ? "Manual tasks were preserved. Open the corresponding row to review the indicated minimum date." : "Tarefas manuais foram preservadas. Abra a linha correspondente para revisar a data mínima indicada."}</span></div> : null}
-      <div ref={tableShellRef} className="table-scroll-shell" style={{ "--table-viewport-height": `${String(tableViewportHeight)}px` } as CSSProperties}>
+      <div ref={tableShellRef} className="table-scroll-shell" data-scroll-anchor style={{ "--table-viewport-height": `${String(tableViewportHeight)}px` } as CSSProperties}>
       <div ref={tableScrollRef} className="table-scroll" onScroll={(event) => { if (horizontalScrollRef.current !== null) horizontalScrollRef.current.scrollLeft = event.currentTarget.scrollLeft; }} onWheel={handleTableWheel}>
         <table
           className="task-table"

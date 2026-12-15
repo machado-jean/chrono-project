@@ -28,6 +28,12 @@ import { applyScheduleEdit } from "../../domain/scheduling/schedule-edit";
 import { applyGanttDateEdit, planGanttFsMove, type GanttDateEditMode } from "../../domain/scheduling/gantt-edit";
 import type { TaskDependency } from "../../domain/scheduling/dependency";
 import type { TaskCriticality } from "../../domain/scheduling/critical-path";
+import { measureViewportHeight } from "../views/scroll-layout";
+
+/** Faixa da barra de rolagem horizontal abaixo do gráfico. */
+const GANTT_SCROLLBAR_ROW_HEIGHT = 24;
+/** Largura em que o SVAR Gantt passa a exibir um único painel. */
+const GANTT_COMPACT_WIDTH = 650;
 import {
   TASK_STATUSES,
   type Task,
@@ -224,6 +230,7 @@ export function TaskGantt({
   const [verticalMaximum, setVerticalMaximum] = useState(0);
   const [timelineScrollWidth, setTimelineScrollWidth] = useState(0);
   const [chartHeight, setChartHeight] = useState(590);
+  const [compactChart, setCompactChart] = useState(false);
   const [contextMenu, setContextMenu] = useState<GanttContextMenuState | null>(null);
   const [contextPredecessorId, setContextPredecessorId] = useState("");
   const projection = useMemo(
@@ -297,18 +304,42 @@ export function TaskGantt({
   }, [ganttApi, verticalMaximum]);
 
   useEffect(() => {
+    const shell = chartShellRef.current;
+    if (shell === null) return;
+    // Até 650 px o SVAR Gantt exibe um painel só e, por padrão, escolheria a
+    // lista de tarefas, que já existe na Tabela. Aqui a linha do tempo é a
+    // informação que importa.
+    const syncCompact = (): void => {
+      const next = shell.getBoundingClientRect().width <= GANTT_COMPACT_WIDTH;
+      setCompactChart((current) => current === next ? current : next);
+    };
+    syncCompact();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(syncCompact);
+    observer?.observe(shell);
+    return () => { observer?.disconnect(); };
+  }, []);
+
+  useEffect(() => {
     const layout = ganttLayoutRef.current;
     if (layout === null) return;
+    const inspector = layout.querySelector<HTMLElement>(".gantt-inspector");
     const syncHeight = (): void => {
-      const available = Math.floor(window.innerHeight - layout.getBoundingClientRect().top - 24);
-      const nextHeight = Math.max(280, Math.min(900, available));
+      // Em janelas estreitas o painel Inspecionar tarefa desce para baixo do
+      // gráfico; sua altura precisa caber no mesmo espaço.
+      const stackedInspector = inspector !== null && getComputedStyle(inspector).gridRowStart === "3"
+        ? inspector.getBoundingClientRect().height
+        : 0;
+      const nextHeight = measureViewportHeight(layout, GANTT_SCROLLBAR_ROW_HEIGHT + stackedInspector);
       setChartHeight((current) => current === nextHeight ? current : nextHeight);
     };
     const workspace = layout.closest<HTMLElement>(".workspace-main");
     syncHeight();
+    const inspectorObserver = inspector === null || typeof ResizeObserver === "undefined" ? null : new ResizeObserver(syncHeight);
+    if (inspector !== null) inspectorObserver?.observe(inspector);
     window.addEventListener("resize", syncHeight);
     workspace?.addEventListener("scroll", syncHeight, { passive: true });
     return () => {
+      inspectorObserver?.disconnect();
       window.removeEventListener("resize", syncHeight);
       workspace?.removeEventListener("scroll", syncHeight);
     };
@@ -918,6 +949,7 @@ export function TaskGantt({
                 cellWidth={scaleConfig.cellWidth}
                 cellHeight={GANTT_CELL_HEIGHT}
                 gridWidth={454}
+                displayMode={compactChart ? "chart" : "all"}
                 readonly={disabled || savingVisualEdit}
                 zoom
                 baselines={baselineTasks.length > 0}
