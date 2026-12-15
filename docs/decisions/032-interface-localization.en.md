@@ -1,6 +1,6 @@
 # ADR 032 — Interface localisation
 
-- **Status:** Accepted
+- **Status:** Accepted; revised on 2026-12-15 (System option and English fallback)
 - **Date:** 2026-10-29
 
 ## Context
@@ -17,10 +17,18 @@ storage (`chrono-project.language`), applies immediately, and updates the
 document `lang` attribute. No project data is translated: titles, descriptions,
 assignees, tags, and other data entered by users remain unchanged.
 
-On first opening, with no persisted preference, the application uses the system
-language exposed by WebView2 when it is Portuguese or English; unsupported
-languages use `pt-BR` as fallback. After the first manual choice, the local
-preference always wins.
+The preference has three values, chosen in **Preferences > Language**:
+**System** (default), **Português (Brasil)**, or **English**. On System, the
+application uses the first language in the Windows/WebView2 list that is
+Portuguese (any region, shown as `pt-BR`) or English, and follows changes to
+that list while open; with neither Portuguese nor English, it uses `en`. The
+preference lives in `localStorage` (`chrono-project.language`); a missing or
+invalid value means System.
+
+**Revision of 2026-12-15 (v0.4.0):** previously, the first opening saved the
+detected language as a fixed choice and unsupported languages used `pt-BR`.
+Existing installations keep the language already saved; System can be chosen
+at any time.
 
 There is no remote service, telemetry, or translation download. New UI text
 must enter the typed catalog; statuses, priorities, project states, and view

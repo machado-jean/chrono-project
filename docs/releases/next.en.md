@@ -47,6 +47,10 @@ The prioritisation, criteria, and limits are in the
   Windows), **Light**, or **Dark**, switching immediately and saved only on
   this computer. The Gantt uses the SVAR dark variant; the PDF stays light.
   Decision recorded in ADR 034.
+- **system language**: **Preferences > Language** gained a **System** option
+  (default) that follows the Windows language; when it is neither Portuguese
+  nor English, the interface uses English (previously Portuguese). People who
+  already chose a language keep their choice. ADR 032 revised.
 
 ## Maintenance already integrated
 

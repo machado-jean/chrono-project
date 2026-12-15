@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { PreferencesMenu } from "../../../src/components/PreferencesMenu";
@@ -44,7 +44,8 @@ describe("PreferencesMenu", () => {
   it("maps the supported system language on the first opening", () => {
     expect(detectSystemLanguage(["en-US", "pt-BR"])).toBe("en");
     expect(detectSystemLanguage(["pt-PT", "en-US"])).toBe("pt-BR");
-    expect(detectSystemLanguage(["de-DE"])).toBe("pt-BR");
+    expect(detectSystemLanguage(["de-DE"])).toBe("en");
+    expect(detectSystemLanguage(["de-DE", "pt-PT"])).toBe("pt-BR");
   });
 
   it("changes translated content immediately", () => {
@@ -60,19 +61,43 @@ describe("PreferencesMenu", () => {
     expect(screen.getByText("Loading your workspace…")).toBeTruthy();
   });
 
+  it("follows the system language by default and falls back to English", () => {
+    Object.defineProperty(window.navigator, "languages", { configurable: true, value: ["de-DE"] });
+    renderPreferencesMenu();
+
+    expect(screen.getByText("Preferences")).toBeTruthy();
+    expect(window.localStorage.getItem("chrono-project.language")).toBe("system");
+    expect(document.documentElement.lang).toBe("en");
+
+    Object.defineProperty(window.navigator, "languages", { configurable: true, value: ["pt-BR"] });
+    act(() => { window.dispatchEvent(new Event("languagechange")); });
+    expect(screen.getByText("Preferências")).toBeTruthy();
+  });
+
+  it("returns to System after a fixed language", () => {
+    window.localStorage.setItem("chrono-project.language", "en");
+    renderPreferencesMenu();
+
+    fireEvent.click(screen.getByText("Preferences"));
+    fireEvent.click(within(screen.getByRole("radiogroup", { name: "Language" })).getByRole("radio", { name: /System/ }));
+
+    expect(window.localStorage.getItem("chrono-project.language")).toBe("system");
+    expect(screen.getByText("Preferências")).toBeTruthy();
+  });
+
   it("starts on System and applies and saves a dark selection", () => {
     initThemePreference();
     renderPreferencesMenu();
 
     fireEvent.click(screen.getByText("Preferências"));
-    expect(screen.getByRole("radio", { name: /Sistema/ }).getAttribute("aria-checked")).toBe("true");
-    fireEvent.click(screen.getByRole("radio", { name: /Escuro/ }));
+    expect(within(screen.getByRole("radiogroup", { name: "Tema" })).getByRole("radio", { name: /Sistema/ }).getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(within(screen.getByRole("radiogroup", { name: "Tema" })).getByRole("radio", { name: /Escuro/ }));
 
     expect(document.documentElement.dataset.theme).toBe("dark");
     expect(window.localStorage.getItem("chrono-project.theme")).toBe("dark");
-    expect(screen.getByRole("radio", { name: /Escuro/ }).getAttribute("aria-checked")).toBe("true");
+    expect(within(screen.getByRole("radiogroup", { name: "Tema" })).getByRole("radio", { name: /Escuro/ }).getAttribute("aria-checked")).toBe("true");
 
-    fireEvent.click(screen.getByRole("radio", { name: /Claro/ }));
+    fireEvent.click(within(screen.getByRole("radiogroup", { name: "Tema" })).getByRole("radio", { name: /Claro/ }));
     expect(document.documentElement.dataset.theme).toBeUndefined();
   });
 });

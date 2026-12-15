@@ -162,12 +162,12 @@ Campos de texto preservam o desfazer próprio do editor.
 ## Idioma da interface
 
 Na barra de menus, abra **Preferências** e, em **Idioma**, selecione
-**Português (Brasil)** ou **English**. A alteração é imediata e fica salva somente neste computador. Ela
+**Sistema**, **Português (Brasil)** ou **English**. A alteração é imediata e fica salva somente neste computador. Ela
 traduz controles, menus, janelas, mensagens e rótulos do aplicativo; os dados
 que você escreveu no projeto, como nomes de tarefas e tags, não são alterados.
-Na primeira abertura, sem uma escolha anterior, o Chrono Project usa Português
-(Brasil) ou English conforme o idioma do Windows/WebView2; outros idiomas usam
-Português (Brasil) até uma seleção manual.
+**Sistema** é o padrão: o Chrono Project usa Português (Brasil) ou English
+conforme o idioma do Windows/WebView2 e, se o Windows estiver em outro idioma,
+usa English.
 
 ## Tema claro ou escuro
 

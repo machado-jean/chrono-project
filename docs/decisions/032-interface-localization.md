@@ -1,6 +1,6 @@
 # ADR 032 — Localização da interface
 
-- **Status:** Aceito
+- **Status:** Aceito; revisado em 15/12/2026 (opção Sistema e fallback inglês)
 - **Data:** 29/10/2026
 
 ## Contexto
@@ -18,10 +18,18 @@ o atributo `lang` do documento. Nenhum dado do projeto é traduzido: títulos,
 descrições, responsáveis, tags e demais dados escritos pelo usuário permanecem
 inalterados.
 
-Na primeira abertura, sem preferência persistida, a aplicação usa o idioma do
-sistema exposto pelo WebView2 quando ele for português ou inglês; idiomas ainda
-não suportados usam `pt-BR` como fallback. Depois da primeira escolha manual,
-a preferência local sempre prevalece.
+A preferência tem três valores, escolhidos em **Preferências > Idioma**:
+**Sistema** (padrão), **Português (Brasil)** ou **English**. Em Sistema, a
+aplicação usa o primeiro idioma da lista do Windows/WebView2 que seja português
+(de qualquer região, exibido como `pt-BR`) ou inglês, e acompanha mudanças
+dessa lista com o aplicativo aberto; sem português nem inglês, usa `en`. A
+preferência fica em `localStorage` (`chrono-project.language`); valor ausente
+ou inválido equivale a Sistema.
+
+**Revisão de 15/12/2026 (v0.4.0):** antes, a primeira abertura gravava o
+idioma detectado como escolha fixa e idiomas não suportados usavam `pt-BR`.
+Instalações existentes mantêm o idioma já salvo; a opção Sistema pode ser
+escolhida a qualquer momento.
 
 Não há serviço remoto, telemetria nem download de tradução. Novos textos de UI
 devem entrar no catálogo tipado; status, prioridades, estados de projeto e
