@@ -129,6 +129,7 @@ window: filters drop to four and then three columns without page-level
 horizontal scrolling, the **Inspect task** panel moves below the chart when the
 section is narrow, and below 650 px, where SVAR Gantt shows a single panel,
 Chrono shows the timeline because the task list already lives in the Table.
+The horizontal bar follows the real timeline position and width in both cases.
 
 ### Scroll regression
 

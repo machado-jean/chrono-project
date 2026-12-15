@@ -229,6 +229,7 @@ export function TaskGantt({
   const [verticalOffset, setVerticalOffset] = useState(0);
   const [verticalMaximum, setVerticalMaximum] = useState(0);
   const [timelineScrollWidth, setTimelineScrollWidth] = useState(0);
+  const [timelineInset, setTimelineInset] = useState<{ readonly left: number; readonly right: number } | null>(null);
   const [chartHeight, setChartHeight] = useState(590);
   const [compactChart, setCompactChart] = useState(false);
   const [contextMenu, setContextMenu] = useState<GanttContextMenuState | null>(null);
@@ -412,6 +413,15 @@ export function TaskGantt({
       }
       if (timeline !== null) {
         setTimelineScrollWidth(Math.max(timeline.clientWidth, timeline.scrollWidth));
+        // A barra acompanha a área real da linha do tempo, com ou sem a lista
+        // de tarefas ao lado (modo compacto do SVAR).
+        const shellBox = shell.getBoundingClientRect();
+        const timelineBox = timeline.getBoundingClientRect();
+        const nextInset = {
+          left: Math.max(0, Math.round(timelineBox.left - shellBox.left)),
+          right: Math.max(0, Math.round(shellBox.right - timelineBox.left - timeline.clientWidth)),
+        };
+        setTimelineInset((current) => current !== null && current.left === nextInset.left && current.right === nextInset.right ? current : nextInset);
         syncFromTimeline();
       }
       if (verticalScroller !== null) {
@@ -994,6 +1004,7 @@ export function TaskGantt({
             tabIndex={0}
             title={english ? "Scroll horizontally to browse schedule dates" : "Role horizontalmente para navegar pelas datas do cronograma"}
             onScroll={scrollTimeline}
+            style={timelineInset === null ? undefined : { marginLeft: `${String(timelineInset.left)}px`, marginRight: `${String(timelineInset.right)}px` }}
           >
             <div style={{ width: `${String(timelineScrollWidth)}px` }} />
           </div>

@@ -175,7 +175,8 @@ não apenas à da janela. Os filtros passam para quatro e depois três colunas,
 sem criar rolagem horizontal. No Gantt, o painel **Inspecionar tarefa** desce
 para baixo do gráfico quando a seção fica estreita. Abaixo de 650 px, o SVAR
 Gantt mostra um painel só, e o Chrono escolhe a linha do tempo, já que a lista
-de tarefas está na Tabela.
+de tarefas está na Tabela. A barra horizontal acompanha a posição e a largura
+reais da linha do tempo nos dois casos.
 
 ### Regressão de rolagem
 

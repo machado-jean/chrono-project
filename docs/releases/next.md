@@ -34,7 +34,8 @@ O plano de priorização, critérios e limites está em
   projeto, e textos ocultos para leitores de tela deixaram de alongar a página;
 - no Gantt, o painel **Inspecionar tarefa** desce para baixo do gráfico quando
   a área fica estreita e cabe na parte visível, sem esconder os títulos; em
-  áreas muito estreitas, o Gantt mostra a linha do tempo em vez de só a lista;
+  áreas muito estreitas, o Gantt mostra a linha do tempo em vez de só a lista,
+  e a barra horizontal acompanha a largura real da linha do tempo;
 - a grade de filtros se ajusta à largura real da área, sem cortar campos nem
   criar rolagem horizontal na página;
 - no Kanban, cada coluna rola as próprias tarefas e o quadro rola apenas na
