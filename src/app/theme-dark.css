@@ -1,0 +1,252 @@
+/* Tema escuro do Chrono Project (v0.4.0).
+   Gerado a partir dos tokens por função do App.css: fundos invertem a
+   luminosidade numa faixa escura; texto preserva o contraste original com
+   mínimo de 4,5:1 sobre a superfície escura mais clara; bordas mantêm ao menos
+   1,65:1. Ajustes manuais ficam no fim do arquivo. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-amber-91: #302919;
+  --bg-amber-91-2: #302917;
+  --bg-amber-86: #372f17;
+  --bg-blue-49: #087f9a;
+  --bg-blue-35: #174ea6;
+  --bg-blue-29: #1f525c;
+  --bg-neutral-100: #1c2022;
+  --bg-neutral-99: #1d2124;
+  --bg-neutral-98: #1e2325;
+  --bg-neutral-98-2: #1f2325;
+  --bg-neutral-96: #202427;
+  --bg-neutral-96-2: #212527;
+  --bg-neutral-95: #222628;
+  --bg-neutral-94: #23282a;
+  --bg-neutral-94-2: #232729;
+  --bg-neutral-93: #23282a;
+  --bg-neutral-91: #262b2d;
+  --bg-neutral-91-2: #262b2d;
+  --bg-neutral-86: #2c3133;
+  --bg-neutral-72: #3d4144;
+  --bg-orange-44: #c42b1c;
+  --bg-red-82: #44302e;
+  --bg-slate-95: #23262a;
+  --bg-slate-92: #212a27;
+  --bg-slate-91: #252a2b;
+  --bg-slate-89: #2a2d30;
+  --bg-slate-87: #233132;
+  --bg-slate-62: #444f5a;
+  --bg-slate-48: #60758a;
+  --bg-slate-36: #40566d;
+  --bg-slate-33: #3b5059;
+  --bg-slate-21: #3f4c5f;
+  --bg-stone-96: #272318;
+  --bg-stone-95: #2a241a;
+  --bg-stone-91: #312726;
+  --bg-stone-89: #362a28;
+  --bg-teal-72: #16484c;
+  --line-amber-86: #5e421d;
+  --line-amber-81: #654e0a;
+  --line-amber-71: #7f5f00;
+  --line-amber-70: #8a5e01;
+  --line-amber-64: #a66300;
+  --line-amber-62: #a06d00;
+  --line-amber-53: #c16e0d;
+  --line-blue-78: #155a8a;
+  --line-blue-71: #456592;
+  --line-blue-59: #2d76ce;
+  --line-blue-52: #1c93a4;
+  --line-blue-48: #459bbb;
+  --line-blue-40: #69b3cb;
+  --line-green-45: #4bab80;
+  --line-neutral-98: #1e2224;
+  --line-neutral-86: #45494b;
+  --line-neutral-86-2: #45484a;
+  --line-neutral-86-3: #42494d;
+  --line-neutral-86-4: #44494b;
+  --line-neutral-85: #444b4e;
+  --line-orange-39: #ff8d7b;
+  --line-red-83: #674441;
+  --line-red-72: #855754;
+  --line-red-64: #a95c56;
+  --line-red-62: #a95751;
+  --line-slate-86: #43484e;
+  --line-slate-86-2: #424951;
+  --line-slate-85: #424b55;
+  --line-slate-85-2: #394a5f;
+  --line-slate-82: #475053;
+  --line-slate-81: #46525f;
+  --line-slate-79: #4b5659;
+  --line-slate-77: #505a5d;
+  --line-slate-75: #515d62;
+  --line-slate-75-2: #535e69;
+  --line-slate-68: #5e6d73;
+  --line-slate-66: #606f82;
+  --line-slate-58: #6c7a7f;
+  --line-slate-53: #75849a;
+  --line-slate-40: #97abb4;
+  --line-slate-33: #a0b1c8;
+  --line-slate-33-2: #9cb4be;
+  --line-slate-23: #a3b1c5;
+  --line-slate-5: #aab1b7;
+  --line-stone-45: #aa939e;
+  --line-teal-72: #326c57;
+  --line-teal-62: #518086;
+  --line-teal-46: #5ea2ac;
+  --line-violet-59: #7d6ca9;
+  --line-violet-46: #7d8dff;
+  --line-violet-39: #a6a2ff;
+  --text-amber-96: #fff2cf;
+  --text-amber-46: #c49d6f;
+  --text-amber-46-2: #d69850;
+  --text-amber-36: #ffb576;
+  --text-amber-33: #fdc781;
+  --text-blue-46: #8fa6c5;
+  --text-blue-43: #68b8cd;
+  --text-blue-42: #94b1dc;
+  --text-blue-40: #a2b9d5;
+  --text-blue-39: #96b7ff;
+  --text-blue-30: #b5e2f1;
+  --text-green-34: #8fdaba;
+  --text-neutral-100: #ffffff;
+  --text-neutral-74: #92999d;
+  --text-neutral-0: #f9f9f9;
+  --text-orange-41: #f69b7a;
+  --text-orange-39: #ffa393;
+  --text-orange-39-2: #ff9f91;
+  --text-orange-33: #fac1aa;
+  --text-orange-31: #ffc9bf;
+  --text-orange-28: #ffdacd;
+  --text-slate-83: #8f99a4;
+  --text-slate-46: #99a6b5;
+  --text-slate-46-2: #99a6b6;
+  --text-slate-45: #98a6b6;
+  --text-slate-45-2: #98a7ac;
+  --text-slate-46-3: #98a7ae;
+  --text-slate-46-4: #98a6b8;
+  --text-slate-46-5: #98a6b8;
+  --text-slate-45-3: #97a7b0;
+  --text-slate-46-6: #95a6be;
+  --text-slate-46-7: #94a7ad;
+  --text-slate-45-4: #97a8af;
+  --text-slate-46-8: #9aa5bb;
+  --text-slate-44: #95aeb9;
+  --text-slate-44-2: #9badb5;
+  --text-slate-43: #9dadbf;
+  --text-slate-42: #9fb2ca;
+  --text-slate-42-2: #a0b5bd;
+  --text-slate-40: #a5b7cb;
+  --text-slate-39: #abbdc5;
+  --text-slate-37: #b6c2ca;
+  --text-slate-36: #b4c4da;
+  --text-slate-35: #b5c9e4;
+  --text-slate-34: #bbced7;
+  --text-slate-34-2: #bdcce2;
+  --text-slate-33: #b6d3dd;
+  --text-slate-30: #c6dde8;
+  --text-slate-28: #d5e6f0;
+  --text-slate-27: #d6e5fa;
+  --text-slate-27-2: #d9e6ff;
+  --text-slate-22: #f3faff;
+  --text-slate-22-2: #edfaff;
+  --text-slate-21: #eefcff;
+  --text-slate-21-2: #f6faff;
+  --text-slate-19: #f1fbff;
+  --text-slate-8: #f8f9ff;
+  --text-teal-46: #55b49f;
+  --text-violet-46: #929cff;
+  --text-violet-30: #e3d3ff;
+  --graphic-amber-60: #9e7625;
+  --graphic-amber-37: #e6b983;
+  --graphic-neutral-100: #1c2022;
+  --graphic-orange-50: #f3715c;
+  --graphic-orange-46: #fb806a;
+  --graphic-orange-34: #ffbcaf;
+  --graphic-slate-65: #6c7c80;
+  --graphic-slate-62: #6a7c82;
+  --graphic-slate-49: #8a9ca3;
+  --graphic-slate-42: #9fb4bc;
+  --graphic-slate-34: #b8d0d8;
+  --graphic-stone-96: #282320;
+  --graphic-teal-44: #6db89e;
+  --bg-chrono-brass: #65513c;
+  --bg-chrono-brass-soft: #4f412a;
+  --bg-chrono-content: #1e2224;
+  --bg-chrono-cyan: #007f8d;
+  --bg-chrono-cyan-dark: #005f69;
+  --bg-chrono-frame: #202426;
+  --bg-chrono-ink-900: #404d58;
+  --bg-chrono-line-strong: #3e4547;
+  --bg-chrono-near-critical-soft: #28262c;
+  --bg-chrono-panel: #1c2022;
+  --graphic-chrono-cyan: #48a9b7;
+  --line-chrono-brass: #aa6e02;
+  --line-chrono-brass-soft: #835f00;
+  --line-chrono-cyan: #399dab;
+  --line-chrono-cyan-dark: #73bbc6;
+  --line-chrono-divider: #44494b;
+  --line-chrono-focus: #0b909f;
+  --line-chrono-line-strong: #5b686d;
+  --line-chrono-near-critical: #b498f0;
+  --shadow-chrono-brass: #aa6e02;
+  --shadow-chrono-cyan: #399dab;
+  --text-chrono-brass: #cb8a29;
+  --text-chrono-brass-soft: #c09028;
+  --text-chrono-cyan: #48a9b7;
+  --text-chrono-cyan-dark: #85ced9;
+  --text-chrono-danger: #ff8f7c;
+  --text-chrono-ink-800: #f4faff;
+  --text-chrono-ink-900: #f5faff;
+  --text-chrono-muted: #99acb6;
+  --text-chrono-text: #f2fbff;
+}
+
+/* === Ajustes manuais === */
+/* Itens desativados: a opacidade clara (0,58) apaga demais sobre fundo escuro. */
+:root[data-theme="dark"] :is(button, input, select, textarea):disabled {
+  opacity: 0.8;
+}
+
+:root[data-theme="dark"] ::placeholder {
+  color: #949ea4;
+  opacity: 1;
+}
+
+/* Barras do Gantt mais profundas para manter o rótulo branco legível. */
+:root[data-theme="dark"] .gantt-chart-shell .wx-bar[data-hierarchy-level] {
+  --wx-gantt-task-color: #007683;
+  --wx-gantt-task-fill-color: #005560;
+  --wx-gantt-summary-color: #8f6501;
+  --wx-gantt-summary-fill-color: #6e4c00;
+}
+
+:root[data-theme="dark"] .critical-path-switch-thumb {
+  background: #d5dde0;
+  border-color: #5b686d;
+}
+
+:root[data-theme="dark"] .table-horizontal-scrollbar {
+  scrollbar-color: #66737a #23282b;
+}
+
+:root[data-theme="dark"] .gantt-horizontal-scrollbar {
+  scrollbar-color: #66737f #23282b;
+}
+
+/* Latão como acento (ponto de atualização, filetes): permanece vivo no escuro. */
+:root[data-theme="dark"] {
+  --bg-chrono-brass: #b0821f;
+}
+
+/* A legenda acompanha as cores escuras das barras. */
+:root[data-theme="dark"] .gantt-legend .legend-summary {
+  background: #8f6501;
+}
+
+/* Fim de semana e feriado precisam se distinguir da escala escura do Gantt. */
+:root[data-theme="dark"] .gantt-chart-shell .chronoproject-gantt-weekend,
+:root[data-theme="dark"] .gantt-legend .legend-weekend {
+  background: #181b1d;
+}
+
+:root[data-theme="dark"] .gantt-chart-shell .chronoproject-gantt-holiday,
+:root[data-theme="dark"] .gantt-legend .legend-holiday {
+  background: #463722;
+}

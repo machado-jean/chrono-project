@@ -112,7 +112,7 @@ colours, technical title typography, and more precise geometry. Kanban, Gantt,
 and dialogs adopt the same tokens after pilot inspection with dense data.
 
 Navigation follows a desktop-application model: a compact menu bar gathers
-navigation, File, Edit, and View; a narrow rail switches Table, Kanban, and
+navigation, File, and Edit; a narrow rail switches Table, Kanban, and
 Gantt; an adjacent panel keeps projects. The two side areas use one surface and
 hierarchy, without decorative numbering, redundant descriptions, or icons in
 Windows textual menus.
@@ -157,6 +157,15 @@ or add a new one to the block. The v0.4.0 consolidation merged practically
 identical tones (ΔE00 ≤ 1 for backgrounds, ≤ 1.5 for borders and ≤ 2 for text)
 and was checked with the visual harness (`npm run visual:capture` /
 `npm run visual:compare`).
+
+The dark theme ([ADR 034](decisions/034-dark-theme.en.md)) lives in
+`src/app/theme-dark.css` and redefines the same tokens under
+`:root[data-theme="dark"]`. The identity `--chrono-*` tokens have role aliases
+(`--bg-chrono-*`, `--text-chrono-*`…) so each use gets the right dark value.
+Every new token needs a value in both themes and must respect the contrast
+minimums: 4.5:1 for text, 3:1 for disabled items, and perceptible borders on
+the surface where they appear. To capture the dark theme in the harness, set
+`VISUAL_QUERY=theme=dark`.
 
 ## Official files
 

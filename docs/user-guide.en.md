@@ -12,8 +12,9 @@ the user database. Paths, silent mode, and earlier-version precautions are in
 
 ## 2. Understand the workspace
 
-The window has an integrated title bar and **File**, **Edit**, **View**,
-**Calendar**, **Templates**, and **Help** menus; compact view selector;
+The window has an integrated title bar and **File**, **Edit**,
+**Calendar**, **Templates**, **Preferences**, and **Help** menus; a side rail
+that switches Table, Kanban, and Gantt;
 collapsible project bar; project header with status, baseline, critical path,
 and PDF; shared filters; and **Table**, **Kanban**, or **Gantt** main area.
 All three views use the same tasks: a saved change in one appears in the others.
@@ -131,11 +132,18 @@ Text fields retain editor-specific undo.
 
 ## Interface language
 
-In the menu bar, open **Language** and choose **Português (Brasil)** or
-**English**. Change is immediate and saved only on this computer. It translates
+In the menu bar, open **Preferences** and, under **Language**, choose
+**Português (Brasil)** or **English**. Change is immediate and saved only on this computer. It translates
 controls, menus, windows, messages, and labels; data you entered, such as task
 names and tags, remains unchanged. On first opening without an earlier choice,
 Chrono Project uses Portuguese (Brazil) or English according to Windows/WebView2
 language; other languages fall back to Portuguese (Brazil) until manual choice.
+
+## Light or dark theme
+
+In **Preferences > Theme**, choose **System**, **Light**, or **Dark**. System is
+the default and follows the Windows light/dark mode, including changes while the
+application is open. The switch is immediate and saved only on this computer.
+The PDF report stays light in every theme, as it is meant for printing.
 PDF reports follow the selected language at generation without translating
 project-entered data.

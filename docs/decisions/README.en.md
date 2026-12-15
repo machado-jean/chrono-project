@@ -49,5 +49,6 @@ record its replacement or create a new ADR without erasing history.
 | [031](031-winget-distribution.en.md) | WinGet distribution | Implemented; submission under review |
 | [032](032-interface-localization.en.md) | Interface localisation | Accepted |
 | [033](033-internal-brazilian-holiday-catalog.en.md) | Internal Brazilian holiday catalog | Accepted |
+| [034](034-dark-theme.en.md) | Dark theme and appearance preference | Accepted |
 
-The next available number is **034**.
+The next available number is **035**.

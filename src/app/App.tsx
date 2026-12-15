@@ -10,7 +10,6 @@ import { CalendarSettings } from "../features/projects/CalendarSettings";
 import { ProjectSidebar } from "../features/projects/ProjectSidebar";
 import { ProjectViewRail, ProjectViews } from "../features/views/ProjectViews";
 import type { ProjectView } from "../features/views/project-view";
-import { ProjectViewMenu } from "../features/views/ProjectViewMenu";
 import { TemplateLibrary } from "../features/templates/TemplateLibrary";
 import { PortabilityPanel } from "../features/import-export/PortabilityPanel";
 import { safeFilename } from "../features/import-export/safe-filename";
@@ -18,9 +17,10 @@ import { TauriWorkspaceRepository } from "../repositories/tauri-workspace-reposi
 import type { WorkspaceRepository } from "../repositories/workspace-repository";
 import { useWorkspace } from "../state/use-workspace";
 import "./App.css";
+import "./theme-dark.css";
 import { scheduleYears } from "../domain/calendars/official-holidays";
 import { WorkspaceHelpMenu } from "../components/WorkspaceHelpMenu";
-import { LanguageMenu } from "../components/LanguageMenu";
+import { PreferencesMenu } from "../components/PreferencesMenu";
 import { WorkspaceMenuBar } from "../components/WorkspaceMenuBar";
 import { TextContextMenu } from "../components/TextContextMenu";
 import { ModalDialog } from "../components/ModalDialog";
@@ -303,7 +303,6 @@ function AppContent({ repository }: AppProps) {
               onDelete={workspace.removeProject}
               onDuplicate={workspace.duplicateProject}
             />
-            <ProjectViewMenu activeView={activeView} onChange={changeActiveView} />
             {selectedCalendar === undefined ? null : (
               <CalendarSettings
                 key={selectedCalendar.updatedAt}
@@ -323,7 +322,7 @@ function AppContent({ repository }: AppProps) {
             />
           </>
         )}
-        <LanguageMenu />
+        <PreferencesMenu />
         <WorkspaceHelpMenu />
       </WorkspaceMenuBar>
       <ProjectViewRail

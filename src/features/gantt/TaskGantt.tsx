@@ -1,6 +1,7 @@
 import {
   Gantt,
   Willow,
+  WillowDark,
   type IApi,
   type IColumnConfig,
   type ILink,
@@ -19,6 +20,7 @@ import {
   type SyntheticEvent,
 } from "react";
 
+import { useAppliedTheme } from "../../app/applied-theme";
 import type { Calendar } from "../../domain/calendars/calendar";
 import type { BaselineTask } from "../../domain/planning/baseline";
 import { addCalendarDays } from "../../domain/calendars/date-only";
@@ -201,6 +203,7 @@ export function TaskGantt({
 }: TaskGanttProps) {
   const { language, statusLabel, t } = useLanguage();
   const english = language === "en";
+  const GanttTheme = useAppliedTheme() === "dark" ? WillowDark : Willow;
   const [scale, setScale] = useState<GanttScale>("DAY");
   const [ganttApi, setGanttApi] = useState<IApi | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
@@ -904,7 +907,7 @@ export function TaskGantt({
             onContextMenu={openContextMenu}
           >
             <div className="gantt-renderer">
-              <Willow fonts={false}>
+              <GanttTheme fonts={false}>
                 <Gantt
                 key={ganttRevision}
                 tasks={[...projection.tasks]}
@@ -926,7 +929,7 @@ export function TaskGantt({
                     : ""
                 }
                 />
-              </Willow>
+              </GanttTheme>
             </div>
           </div>
 
