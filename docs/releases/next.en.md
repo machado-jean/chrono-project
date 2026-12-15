@@ -21,9 +21,11 @@ The prioritisation, criteria, and limits are in the
 - consolidated Dependabot updates: `tokio` 1.54.1, `uuid` 1.29.0, and `zip`
   9.4.1 in the native layer; `vite` 8.4.2, `eslint` 10.16.0,
   `@vitejs/plugin-react` 6.3.1, `@types/react` 19.3.3, `playwright-core`
-  1.65.1, and the remaining lint tooling (#47). No functional change; and
+  1.65.1, and the remaining lint tooling (#47). No functional change;
 - Vitest 5.1.2 (major, replacing 4.1.12 and Dependabot PR #37): only the test
-  runner changes, with no test adjustments and no effect on the application.
+  runner changes, with no test adjustments and no effect on the application;
+  and
+- `playwright-core` 1.66.0 (Dependabot #52), used by the desktop E2E.
 
 ## Distribution
 

@@ -24,7 +24,8 @@ O plano de priorização, critérios e limites está em
   `@vitejs/plugin-react` 6.3.1, `@types/react` 19.3.3, `playwright-core`
   1.65.1 e demais ferramentas de lint (#47). Sem mudança funcional;
 - Vitest 5.1.2 (major, no lugar do 4.1.12 e do PR #37 do Dependabot): só a
-  ferramenta de testes muda, sem ajuste nos testes nem efeito no aplicativo.
+  ferramenta de testes muda, sem ajuste nos testes nem efeito no aplicativo;
+- `playwright-core` 1.66.0 (Dependabot #52), usado pelo E2E desktop.
 
 ## Distribuição
 
