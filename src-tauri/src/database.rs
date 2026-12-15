@@ -2,6 +2,8 @@ use std::path::{Path, PathBuf};
 
 use tauri_plugin_sql::{Migration, MigrationKind};
 
+use crate::development_root::development_root;
+
 pub const PRODUCTION_DATABASE_URL: &str = "sqlite:chronoproject.sqlite";
 pub const DATABASE_FILENAME: &str = "chronoproject.sqlite";
 pub const DATABASE_SCHEMA_VERSION: i64 = 9;
@@ -38,7 +40,7 @@ pub fn project_root() -> PathBuf {
 }
 
 pub fn shared_development_database_path() -> PathBuf {
-    project_root()
+    development_root(&project_root())
         .join(".local")
         .join("data")
         .join(DATABASE_FILENAME)
@@ -68,7 +70,7 @@ pub fn database_path(app_config_dir: &Path) -> PathBuf {
     }
     database_path_for_mode(
         app_config_dir,
-        &project_root(),
+        &development_root(&project_root()),
         uses_shared_development_database(),
     )
 }
@@ -77,7 +79,9 @@ pub fn database_backup_dir(app_config_dir: &Path) -> PathBuf {
     if uses_e2e_database() {
         e2e_root().join("backups")
     } else if uses_shared_development_database() {
-        project_root().join(".local").join("backups")
+        development_root(&project_root())
+            .join(".local")
+            .join("backups")
     } else {
         app_config_dir.join("backups")
     }

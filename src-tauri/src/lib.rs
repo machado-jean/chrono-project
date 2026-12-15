@@ -1,5 +1,6 @@
 mod commands;
 mod database;
+mod development_root;
 mod migration_compatibility;
 mod persistence;
 mod portability;

@@ -1,3 +1,6 @@
+#[path = "../src/development_root.rs"]
+mod development_root;
+
 use std::str::FromStr;
 
 use sqlx::{migrate::Migrator, sqlite::SqliteConnectOptions, Connection, Row, SqliteConnection};
@@ -39,9 +42,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err("operação recusada sem --apply; feche o Chrono Project e use npm run dev:seed-advanced-audit".into());
     }
 
-    let database_path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+    let project_root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
-        .expect("src-tauri must be inside the repository")
+        .expect("src-tauri must be inside the repository");
+    let database_path = development_root::development_root(project_root)
         .join(".local")
         .join("data")
         .join("chronoproject.sqlite");
