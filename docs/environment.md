@@ -49,7 +49,7 @@ portanto o recurso não foi habilitado nem alterado.
 | Vite | 8.3.5 | MIT | servidor e build frontend |
 | @vitejs/plugin-react | 6.2.1 | MIT | integração React/Vite |
 | ESLint / typescript-eslint | 10.14.0 / 8.72.1 | MIT | lint estrito e type-aware |
-| Vitest | 4.1.12 | MIT | testes TypeScript |
+| Vitest | 5.1.2 | MIT | testes TypeScript |
 | Tauri SQL plugin | 2.4.0 | MIT/Apache-2.0 | SQLite e migrations |
 | SQLx | 0.8.6 | MIT/Apache-2.0 | teste nativo da migration |
 | SQLite runtime | 3.46.0 | domínio público | persistência embarcada |

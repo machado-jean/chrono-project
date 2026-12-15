@@ -56,7 +56,7 @@ preserved. VBSCRIPT is needed only for MSI; V1 uses NSIS, so it was not enabled.
 | TypeScript | 6.0.3 | Apache-2.0 | language/typecheck |
 | Vite | 8.3.5 | MIT | dev server/frontend build |
 | ESLint / typescript-eslint | 10.14.0 / 8.72.1 | MIT | strict type-aware lint |
-| Vitest | 4.1.12 | MIT | TypeScript tests |
+| Vitest | 5.1.2 | MIT | TypeScript tests |
 | Tauri SQL plugin / SQLx | 2.4.0 / 0.8.6 | MIT/Apache-2.0 | SQLite/migration tests |
 | SQLite runtime | 3.46.0 | public domain | bundled persistence |
 | Tauri Log plugin | 2.9.0 | MIT/Apache-2.0 | local logs |
