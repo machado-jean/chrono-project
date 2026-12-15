@@ -3,7 +3,8 @@
 ## Estado
 
 Substituída parcialmente pelo [ADR 020](020-signed-passive-updater.md) desde
-v0.1.3 e novamente quanto à consulta na inicialização em 14/09/2026. O
+v0.1.3 e novamente quanto à consulta na inicialização em 14/09/2026; desde a
+v0.4.0 essa consulta é opcional (ver ADR 020). O
 restante deste documento preserva a decisão inicial.
 
 Aceita em 30/08/2026 para a Fase 7.

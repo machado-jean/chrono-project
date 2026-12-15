@@ -2,12 +2,16 @@ import { getVersion } from "@tauri-apps/api/app";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { relaunch } from "@tauri-apps/plugin-process";
 import { check, type DownloadEvent, type Update } from "@tauri-apps/plugin-updater";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { version as packagedVersion } from "../../package.json";
 import {
   CHRONO_PROJECT_OFFLINE_INSTALLER_URL,
 } from "../domain/updates/release";
+import {
+  readStartupUpdateCheck,
+  writeStartupUpdateCheck,
+} from "../features/updates/startup-update-check";
 import { ModalDialog } from "./ModalDialog";
 import { useLanguage } from "../i18n/language";
 
@@ -26,14 +30,16 @@ export function WorkspaceHelpMenu({ automatic = true }: WorkspaceHelpMenuProps) 
   const { language, t } = useLanguage();
   const english = language === "en";
   const [appVersion, setAppVersion] = useState(packagedVersion);
-  const [checking, setChecking] = useState(automatic);
+  // Lida uma vez: desmarcar a opção vale a partir da próxima abertura.
+  const [checkAtStartup] = useState(() => automatic && readStartupUpdateCheck());
+  const [startupPreference, setStartupPreference] = useState(readStartupUpdateCheck);
+  const [checking, setChecking] = useState(checkAtStartup);
   const [installing, setInstalling] = useState(false);
   const [availableUpdate, setAvailableUpdate] = useState<Update | null>(null);
   const [checkedCurrent, setCheckedCurrent] = useState(false);
   const [progress, setProgress] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showShortcuts, setShowShortcuts] = useState(false);
-  const menuRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -48,13 +54,13 @@ export function WorkspaceHelpMenu({ automatic = true }: WorkspaceHelpMenuProps) 
   }, []);
 
   useEffect(() => {
-    if (!automatic) return;
+    if (!checkAtStartup) return;
     let active = true;
     void checkForUpdatesAtStartup()
       .then((update) => {
         if (!active || update === null) return;
+        // Não abre o menu: um indicador em Ajuda avisa e a pessoa decide quando ver.
         setAvailableUpdate(update);
-        if (menuRef.current !== null) menuRef.current.open = true;
       })
       .catch(() => {
         // Falha de rede na inicialização não interrompe o uso offline.
@@ -63,7 +69,7 @@ export function WorkspaceHelpMenu({ automatic = true }: WorkspaceHelpMenuProps) 
         if (active) setChecking(false);
       });
     return () => { active = false; };
-  }, [automatic]);
+  }, [checkAtStartup]);
 
   useEffect(() => {
     const openShortcuts = (event: KeyboardEvent): void => {
@@ -131,6 +137,15 @@ export function WorkspaceHelpMenu({ automatic = true }: WorkspaceHelpMenuProps) 
     }
   };
 
+  const changeStartupPreference = (enabled: boolean): void => {
+    setStartupPreference(enabled);
+    if (!writeStartupUpdateCheck(enabled)) {
+      setError(english
+        ? "Unable to save this preference; the next start will use the default."
+        : "Não foi possível salvar esta preferência; a próxima abertura usará o padrão.");
+    }
+  };
+
   const openInstaller = async (url: string): Promise<void> => {
     try {
       await openUrl(url);
@@ -141,8 +156,14 @@ export function WorkspaceHelpMenu({ automatic = true }: WorkspaceHelpMenuProps) 
 
   return (
     <>
-    <details ref={menuRef} className="workspace-menu help-menu" name="workspace-menu">
-      <summary>{t("menu.help")}</summary>
+    <details className="workspace-menu help-menu" name="workspace-menu">
+      <summary
+        aria-label={availableUpdate === null ? undefined : `${t("menu.help")} — ${t("help.updateBadge")}`}
+        title={availableUpdate === null ? undefined : t("help.updateBadge")}
+      >
+        {t("menu.help")}
+        {availableUpdate === null ? null : <span className="help-update-badge" aria-hidden="true" />}
+      </summary>
       <div className="workspace-menu-popover help-menu-popover">
         <strong>{t("help.quickGuide")}</strong>
         <p>{t("help.tableGuide")}</p>
@@ -161,7 +182,14 @@ export function WorkspaceHelpMenu({ automatic = true }: WorkspaceHelpMenuProps) 
         <section className="update-check" aria-labelledby="update-check-title">
           <strong id="update-check-title">{t("help.updates")}</strong>
           <small>{t("help.installedVersion")} {appVersion}</small>
-          <small>{t("help.autoCheck")}</small>
+          <label className="update-startup-option">
+            <input
+              type="checkbox"
+              checked={startupPreference}
+              onChange={(event) => { changeStartupPreference(event.target.checked); }}
+            />
+            {t("help.autoCheck")}
+          </label>
           <button type="button" disabled={checking} onClick={() => { void checkForUpdates(); }}>
             {checking ? t("help.checking") : t("help.checkUpdates")}
           </button>

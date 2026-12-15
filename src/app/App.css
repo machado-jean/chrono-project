@@ -582,6 +582,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .help-menu-popover p { margin: 0; color: var(--text-slate-48); line-height: 1.45; }
 .help-menu-popover hr { width: 100%; margin: 3px 0; border: 0; border-top: 1px solid var(--line-neutral-91-2); }
 .update-check { display: grid; gap: 6px; }
+.update-startup-option { display: flex; gap: 7px; align-items: center; color: var(--text-slate-48); font-size: 11px; line-height: 1.35; cursor: pointer; }
+.update-startup-option input { width: 14px; height: 14px; margin: 0; flex: none; accent-color: var(--chrono-cyan); }
+/* Indicador em Ajuda quando a verificação ao abrir encontra versão nova; o nome acessível e o title descrevem o aviso. */
+.help-menu > summary { position: relative; }
+.help-update-badge { position: absolute; top: 6px; right: 3px; width: 7px; height: 7px; background: var(--chrono-brass); border-radius: 50%; }
 .update-check > button, .update-check-result > button { min-height: 30px; padding: 6px 8px; text-align: left; color: var(--text-blue-39); background: var(--bg-neutral-98-2); border: 1px solid var(--line-slate-85-2); border-radius: 6px; font-weight: 680; }
 .update-check > button:hover:not(:disabled), .update-check-result > button:hover:not(:disabled) { color: var(--text-blue-39); background: var(--bg-slate-95); }
 .update-check-result { display: grid; gap: 5px; }

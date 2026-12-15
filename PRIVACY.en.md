@@ -27,9 +27,13 @@ and sharing of those files.
 Chrono Project sends no telemetry, project content, or usage metrics. Normal
 use works offline after installation.
 
-Network access is limited to explicit actions or contingencies:
+Network access is limited to the startup update check, which can be turned off,
+and to explicit actions or contingencies:
 
-- **Help > Check for updates** queries the public GitHub release;
+- at start, the application queries the manifest of the latest public GitHub
+  release once to learn whether a new version exists; the query can be turned
+  off in **Help > Check for updates when Chrono Project opens**;
+- **Help > Check for updates** repeats that query when the user asks;
 - downloading or installing an update fetches the published installer and
   verifies its signature;
 - the standard installer may download official WebView2 when it is absent;

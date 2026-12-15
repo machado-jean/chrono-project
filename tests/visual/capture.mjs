@@ -66,6 +66,19 @@ const SCENES = [
   { name: "12-critical-path-help", steps: async (page) => { await page.getByRole("button", { name: "Entender caminho crítico" }).click(); } },
   { name: "13-second-project", steps: async (page) => { await page.getByRole("button", { name: /Lançamento do relatório anual/ }).first().click(); } },
   { name: "14-table-english", query: "lang=en", steps: async () => {} },
+  {
+    name: "15-update-available",
+    query: "update=available",
+    steps: async (page) => { await page.locator(".help-update-badge").waitFor({ timeout: 15_000 }); },
+  },
+  {
+    name: "16-update-available-menu",
+    query: "update=available",
+    steps: async (page) => {
+      await page.locator(".help-update-badge").waitFor({ timeout: 15_000 });
+      await openMenu("Ajuda")(page);
+    },
+  },
 ];
 
 const server = await createServer({

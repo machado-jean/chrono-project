@@ -199,9 +199,10 @@ durante a composição nem uma segunda fonte de verdade. Ver
   abertura exclusivamente dos dois links permanentes de instalador do
   repositório Chrono Project.
 - Não há backend remoto, telemetria, conta ou sincronização.
-- Nenhuma consulta remota ocorre na inicialização. **Ajuda > Verificar
-  atualizações** consulta a release pública somente após ação do usuário, sem
-  enviar dados do workspace. O plugin nativo consulta `latest.json`, verifica a
+- A única consulta remota na inicialização é a verificação de atualização,
+  ligada por padrão e desligável em **Ajuda > Verificar atualizações ao abrir o
+  Chrono Project**; **Ajuda > Verificar atualizações** repete a consulta sob
+  demanda. Nenhuma das duas envia dados do workspace. O plugin nativo consulta `latest.json`, verifica a
   assinatura e instala o NSIS em modo passivo; a CSP do frontend não controla
   as requisições nativas. Ver [ADR 020](decisions/020-signed-passive-updater.md).
 - Logs usam o diretório recomendado `LocalAppData` e nível máximo `Info`.

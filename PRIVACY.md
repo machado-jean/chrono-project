@@ -28,9 +28,13 @@ usuário controlar acesso, cópias e compartilhamento desses arquivos.
 O Chrono Project não envia telemetria, conteúdo de projetos ou métricas de uso.
 O uso normal funciona offline depois da instalação.
 
-A rede pode ser usada apenas em ações ou contingências explícitas:
+A rede pode ser usada apenas na verificação de atualização ao abrir, que pode
+ser desligada, e em ações ou contingências explícitas:
 
-- **Ajuda > Verificar atualizações** consulta a release pública no GitHub;
+- ao abrir, o aplicativo consulta uma vez o manifesto da última release pública
+  no GitHub para saber se há versão nova; a consulta pode ser desligada em
+  **Ajuda > Verificar atualizações ao abrir o Chrono Project**;
+- **Ajuda > Verificar atualizações** repete essa consulta quando a pessoa pede;
 - baixar/instalar uma atualização obtém o instalador publicado e verifica sua
   assinatura;
 - o instalador padrão pode baixar o WebView2 oficial quando ausente;
@@ -66,7 +70,8 @@ exigem decisão explícita, documentação e comunicação antes de serem ativad
 
 Chrono Project is local-first, has no account requirement, sends no telemetry,
 and does not upload project content. Normal use works offline. Network access is
-limited to explicit update checks/downloads, external links, WinGet, or the
+limited to a startup update check (on by default, switchable in Help), explicit
+update checks/downloads, external links, WinGet, or the
 standard installer's WebView2 contingency. Uninstalling preserves user data to
 avoid silent loss. Never post real databases, backups, exports, logs, personal
 paths, credentials, or customer information in public Issues.

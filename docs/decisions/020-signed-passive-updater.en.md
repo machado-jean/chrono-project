@@ -3,14 +3,21 @@
 ## Status
 
 Implemented since v0.1.3 and recorded retrospectively on 2026-09-08. It
-replaces the external download/installation part of ADR 018.
+replaces the external download/installation part of ADR 018. Revised on
+2026-12-15 for v0.4.0: the startup query became a user preference and no longer
+opens the **Help** menu by itself.
 
 ## Current decision
 
 At startup, Chrono Project makes one query through the native Tauri Updater
-plugin. When a new version exists, the **Help** menu opens automatically with
-the available version and installation options. **Help > Check for updates**
-remains available to repeat the query manually. The endpoint is the `latest.json`
+plugin, provided **Help > Check for updates when Chrono Project opens** is
+ticked. It is ticked by default; the choice lives in WebView `localStorage`
+(key `chrono-project.update-check-on-startup`), like the language, and applies
+from the next start. When a new version exists, an indicator appears on
+**Help**, with an accessible name and tooltip "update available"; the menu does
+not open by itself, and the user decides when to see the version and
+installation options. **Help > Check for updates** stays available in any
+configuration for a manual query. The endpoint is the `latest.json`
 asset of the latest release in `machado-jean/chrono-project`. The manifest
 selects Windows x64 and contains version, URL, and signature. The user confirms
 **Download and install update**.
