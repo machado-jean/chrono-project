@@ -134,6 +134,8 @@ red, to `.local/visual/diff-<base>-vs-<candidate>/`. The date is fixed at
 captures. Per-channel tolerance is 6 and can be adjusted with
 `VISUAL_TOLERANCE`. The in-memory repository is shared with the
 `test:e2e:application` journey in `tests/fixtures/memory-workspace-repository.ts`.
+The `?update=available` parameter simulates a new version found by the startup
+check, used by the `15-update-available` and `16-update-available-menu` scenes.
 
 ## Operating notes and reproducible validation
 

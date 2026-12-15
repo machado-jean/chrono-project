@@ -19,7 +19,9 @@ Windows, WebView2, and Chrono Project versions.
 
 ## Update does not appear
 
-Use **Help > Check for updates**. Confirm GitHub access and compare Help’s
+Use **Help > Check for updates**. The automatic check at start runs only with
+**Check for updates when Chrono Project opens** ticked, and a new version shows
+as an indicator on **Help** without opening the menu. Confirm GitHub access and compare Help’s
 version with the [stable release](https://github.com/machado-jean/chrono-project/releases/latest).
 Offline setup remains available for manual update. Never move a tag or replace
 a published asset to correct an update.

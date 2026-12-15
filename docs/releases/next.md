@@ -15,6 +15,17 @@ publicados; a nota histórica correspondente está em
 O plano de priorização, critérios e limites está em
 [post-v0.3.0-improvement-plan.md](../post-v0.3.0-improvement-plan.md).
 
+## Atualizações do aplicativo
+
+- nova opção **Ajuda > Verificar atualizações ao abrir o Chrono Project**,
+  marcada por padrão; desmarcada, o aplicativo não consulta o GitHub ao abrir;
+- quando a verificação ao abrir encontra uma versão nova, um indicador aparece
+  em **Ajuda** e o menu não é mais aberto sozinho;
+- **Ajuda > Verificar atualizações** continua disponível para consultar quando
+  a pessoa quiser;
+- política de privacidade, ADR 020, arquitetura e solução de problemas
+  passam a descrever a consulta ao abrir.
+
 ## Manutenção já integrada
 
 - correção de advisories npm em ferramentas de desenvolvimento: `cross-spawn`

@@ -3,7 +3,8 @@
 ## Status
 
 Partially superseded by [ADR 020](020-signed-passive-updater.md) since v0.1.3,
-and again regarding startup checks on 2026-09-14. The remainder preserves the
+and again regarding startup checks on 2026-09-14; since v0.4.0 that check is
+optional (see ADR 020). The remainder preserves the
 initial decision. Accepted on 2026-08-30 for Phase 7.
 
 ## Context

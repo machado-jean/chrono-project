@@ -151,8 +151,10 @@ see [PDF reports](pdf-reports.en.md) and [ADR 021](decisions/021-local-pdf-repor
 - capabilities enable updater/process plugins, core defaults, standard SQL
   read/load, logging, and only the two permanent Chrono installer links;
 - no remote backend, telemetry, account, or synchronisation;
-- no remote query on start; **Help > Check for updates** acts only on user
-  request and sends no workspace data; native plugin verifies signed `latest.json`
+- the only remote query at start is the update check, on by default and
+  switchable in **Help > Check for updates when Chrono Project opens**;
+  **Help > Check for updates** repeats it on demand, and neither sends
+  workspace data; native plugin verifies signed `latest.json`
   and installs NSIS passively;
 - logs use LocalAppData at `Info` maximum;
 - development databases/backups are `.local`, outside Git; installed builds do

@@ -8,14 +8,21 @@ import { createVisualFixtureRepository } from "./fixture-workspace";
 // Development-only harness: renders the real App against a deterministic
 // in-memory workspace so the interface can be captured in a regular browser.
 // Tauri commands are mocked; nothing here is bundled into the application.
+const params = new URLSearchParams(window.location.search);
+// ?update=available simula a verificação ao abrir encontrando uma versão nova.
+const updateAvailable = params.get("update") === "available";
+
 mockWindows("main");
 mockIPC((command) => {
   if (command === "plugin:app|version") return "0.0.0-visual";
-  if (command === "plugin:updater|check") return null;
+  if (command === "plugin:updater|check") {
+    return updateAvailable
+      ? { rid: 1, currentVersion: "0.0.0-visual", version: "9.9.9", date: null, body: null, rawJson: {} }
+      : null;
+  }
   return null;
 });
 
-const params = new URLSearchParams(window.location.search);
 const variant = params.get("fixture") === "empty" ? "empty" : "full";
 window.localStorage.setItem("chrono-project.language", params.get("lang") === "en" ? "en" : "pt-BR");
 

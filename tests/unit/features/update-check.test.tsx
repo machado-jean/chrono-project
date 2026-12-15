@@ -6,12 +6,14 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { WorkspaceHelpMenu } from "../../../src/components/WorkspaceHelpMenu";
+import { STARTUP_UPDATE_CHECK_STORAGE_KEY } from "../../../src/features/updates/startup-update-check";
 vi.mock("@tauri-apps/api/app", () => ({ getVersion: vi.fn(() => Promise.resolve("0.2.3-alpha.2")) }));
 vi.mock("@tauri-apps/plugin-opener", () => ({ openUrl: vi.fn() }));
 vi.mock("@tauri-apps/plugin-process", () => ({ relaunch: vi.fn() }));
 vi.mock("@tauri-apps/plugin-updater", () => ({ check: vi.fn() }));
 
 afterEach(() => {
+  window.localStorage.removeItem(STARTUP_UPDATE_CHECK_STORAGE_KEY);
   vi.unstubAllGlobals();
   vi.clearAllMocks();
 });
@@ -25,14 +27,46 @@ describe("verificação de atualização no menu Ajuda", () => {
     expect(getVersion).toHaveBeenCalledOnce();
   });
 
-  it("verifica ao abrir e abre Ajuda quando existe atualização", async () => {
+  it("verifica ao abrir e sinaliza Ajuda sem abrir o menu", async () => {
     vi.mocked(check).mockResolvedValue({ version: "0.2.0" } as never);
-    render(<WorkspaceHelpMenu />);
+    const { container } = render(<WorkspaceHelpMenu />);
 
-    expect(await screen.findByText("Versão 0.2.0 disponível.")).toBeVisible();
-    expect(screen.getByText("Ajuda").closest("details")).toHaveAttribute("open");
+    const summary = await screen.findByRole("group");
+    await waitFor(() => { expect(container.querySelector(".help-update-badge")).not.toBeNull(); });
+    expect(container.querySelector("summary")).toHaveAttribute("aria-label", "Ajuda — atualização disponível");
+    expect(summary).not.toHaveAttribute("open");
     expect(check).toHaveBeenCalledOnce();
     expect(relaunch).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByText("Ajuda"));
+    expect(await screen.findByText("Versão 0.2.0 disponível.")).toBeVisible();
+  });
+
+  it("não consulta ao abrir quando a pessoa desligou a verificação automática", async () => {
+    window.localStorage.setItem(STARTUP_UPDATE_CHECK_STORAGE_KEY, "off");
+    render(<WorkspaceHelpMenu />);
+    fireEvent.click(screen.getByText("Ajuda"));
+
+    const option = screen.getByRole("checkbox", { name: "Verificar atualizações ao abrir o Chrono Project" });
+    expect(option).not.toBeChecked();
+    expect(screen.getByRole("button", { name: "Verificar atualizações" })).toBeEnabled();
+    await waitFor(() => { expect(getVersion).toHaveBeenCalled(); });
+    expect(check).not.toHaveBeenCalled();
+  });
+
+  it("salva a escolha da verificação ao abrir sem consultar a rede", () => {
+    render(<WorkspaceHelpMenu automatic={false} />);
+    fireEvent.click(screen.getByText("Ajuda"));
+    const option = screen.getByRole("checkbox", { name: "Verificar atualizações ao abrir o Chrono Project" });
+    expect(option).toBeChecked();
+
+    fireEvent.click(option);
+    expect(option).not.toBeChecked();
+    expect(window.localStorage.getItem(STARTUP_UPDATE_CHECK_STORAGE_KEY)).toBe("off");
+
+    fireEvent.click(option);
+    expect(window.localStorage.getItem(STARTUP_UPDATE_CHECK_STORAGE_KEY)).toBe("on");
+    expect(check).not.toHaveBeenCalled();
   });
 
   it.each(["download interrompido", "assinatura inválida"])("informa %s e permite tentar novamente sem reiniciar", async (message) => {

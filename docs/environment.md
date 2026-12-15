@@ -231,7 +231,9 @@ fixada em 15/09/2026, animações e transições são desativadas e o viewport �
 1600×1000 em escala 1. Duas execuções seguidas sem alteração produzem capturas
 idênticas. A tolerância por canal é 6 e pode ser ajustada com
 `VISUAL_TOLERANCE`. O repositório em memória é compartilhado com a jornada
-`test:e2e:application` em `tests/fixtures/memory-workspace-repository.ts`.
+`test:e2e:application` em `tests/fixtures/memory-workspace-repository.ts`. O
+parâmetro `?update=available` simula uma versão nova na verificação ao abrir,
+usado pelas cenas `15-update-available` e `16-update-available-menu`.
 
 ## Observações operacionais
 

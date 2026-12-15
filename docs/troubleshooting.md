@@ -24,8 +24,10 @@ Dados e binários são separados; reparar o aplicativo não deve remover o banco
 
 ## A atualização não aparece
 
-Use **Ajuda > Verificar atualizações**. A consulta não ocorre automaticamente ao
-abrir. Confirme acesso ao GitHub e compare a versão mostrada em Ajuda com a
+Use **Ajuda > Verificar atualizações**. A consulta automática ao abrir só
+acontece com **Verificar atualizações ao abrir o Chrono Project** marcada, e uma
+versão nova aparece como um indicador em **Ajuda**, sem abrir o menu. Confirme
+acesso ao GitHub e compare a versão mostrada em Ajuda com a
 [release estável](https://github.com/machado-jean/chrono-project/releases/latest).
 
 O instalador offline continua disponível para atualização manual. Nunca mova

@@ -14,6 +14,16 @@ items; the historical note is [v0.3.0.en.md](v0.3.0.en.md).
 The prioritisation, criteria, and limits are in the
 [post-v0.3.0 improvement plan](../post-v0.3.0-improvement-plan.en.md).
 
+## Application updates
+
+- new **Help > Check for updates when Chrono Project opens** option, ticked by
+  default; when unticked, the application does not query GitHub at start;
+- when the startup check finds a new version, an indicator appears on **Help**
+  and the menu no longer opens by itself;
+- **Help > Check for updates** remains available whenever the user wants;
+- the privacy policy, ADR 020, architecture, and troubleshooting now describe
+  the startup query.
+
 ## Maintenance already integrated
 
 - npm advisories fixed in development tooling: `cross-spawn` 7.1.2,
