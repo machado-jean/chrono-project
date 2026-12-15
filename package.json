@@ -52,14 +52,14 @@
     "dev:seed-advanced-audit": "cargo run --manifest-path src-tauri/Cargo.toml --example seed_advanced_planning_audit -- --apply"
   },
   "dependencies": {
-    "@svar-ui/react-gantt": "2.8.2",
+    "@svar-ui/react-gantt": "2.8.5",
     "@tauri-apps/api": "2.11.1",
     "@tauri-apps/plugin-log": "2.9.0",
     "@tauri-apps/plugin-opener": "2.5.4",
     "@tauri-apps/plugin-process": "2.3.1",
     "@tauri-apps/plugin-sql": "2.4.0",
     "@tauri-apps/plugin-updater": "2.10.1",
-    "pdfmake": "0.3.13",
+    "pdfmake": "0.3.16",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -69,7 +69,7 @@
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
     "@types/node": "24.13.3",
-    "@types/pdfmake": "0.3.3",
+    "@types/pdfmake": "0.3.6",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
@@ -81,7 +81,7 @@
     "playwright-core": "1.66.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
-    "vite": "8.4.2",
+    "vite": "8.4.4",
     "vitest": "5.1.2"
   },
   "overrides": {

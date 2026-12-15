@@ -10,11 +10,13 @@ itself. The native capability restricts the permitted addresses.
 - project: <https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/opener>;
 - documentation: <https://v2.tauri.app/plugin/opener/>.
 
-## Playwright Core 1.64.1
+## Playwright Core 1.66.0
 
-Chrono Project uses `playwright-core` only for local diagnostics of Tauri-window
-automation. The package does not bundle a browser, is not needed by the layered
-E2E gate, and is not included in the production executable or installers.
+Chrono Project uses `playwright-core` only in local development tools: Tauri
+window automation diagnostics and the visual harness (`npm run visual:capture`),
+which opens the installed Microsoft Edge. The package does not bundle a
+browser, is not needed by the layered E2E gate, and is not included in the
+production executable or installers.
 
 - licence: Apache-2.0;
 - project: <https://github.com/microsoft/playwright>;

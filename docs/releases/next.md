@@ -26,6 +26,8 @@ O plano de priorização, critérios e limites está em
 - Vitest 5.1.2 (major, no lugar do 4.1.12 e do PR #37 do Dependabot): só a
   ferramenta de testes muda, sem ajuste nos testes nem efeito no aplicativo;
 - `playwright-core` 1.66.0 (Dependabot #52), usado pelo E2E desktop;
+- correções do Gantt SVAR 2.8.5 e do pdfmake 0.3.16 (Dependabot #53) e Vite
+  8.4.4;
 - desenvolvimento: worktrees Git passam a abrir o banco de desenvolvimento do
   checkout principal (`CHRONO_PROJECT_DEV_DATA=worktree` mantém um banco
   isolado). Sem efeito no aplicativo instalado.
