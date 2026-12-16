@@ -153,13 +153,13 @@ o perfil normal do Windows. Veja o
 - [Organização pública do GitHub](docs/github-governance.md)
 - [Processo de release](docs/release-process.md)
 - [Publicação no WinGet](docs/winget.md)
-- [Notas da v0.3.0](docs/releases/v0.3.0.md) · [English release notes](docs/releases/v0.3.0.en.md)
+- [Notas da v0.4.0](docs/releases/v0.4.0.md) · [English release notes](docs/releases/v0.4.0.en.md)
 - [Decisões arquiteturais](docs/decisions/)
 
 ## Estado do projeto
 
 A versão atual é a
-[v0.3.0](https://github.com/machado-jean/chrono-project/releases/tag/v0.3.0).
+[v0.4.0](https://github.com/machado-jean/chrono-project/releases/tag/v0.4.0).
 O pacote `ChronoProject.ChronoProject` foi publicado no catálogo WinGet em 14 de
 dezembro de 2026, começando pela 0.2.7
 ([PR #450697](https://github.com/microsoft/winget-pkgs/pull/450697)); a

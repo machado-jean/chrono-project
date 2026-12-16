@@ -51,6 +51,8 @@ Use project scripts to assemble versioned staging and generate hashes, signature
 .\.local\distribution\vX.Y.Z-staging\PUBLISH_RELEASE.ps1 -VerifyOnly
 ```
 
+Right after signing, prepare the WinGet update in the same release commit, following [WinGet](winget.en.md): create `packaging/winget/manifests/c/ChronoProject/ChronoProject/X.Y.Z/` from the previous version, with the versioned `InstallerUrl` of tag `vX.Y.Z`, the signed standard installer `InstallerSha256`, `ReleaseNotes` and `ReleaseNotesUrl` in both locales, `PrivacyUrl`, and `Icons` pointing at the 256 px mark on the tag with its `IconSha256`; run `winget validate --manifest`. The `winget install --manifest` test only runs after publication, when the installer URL exists.
+
 It must approve version, manifest, both signatures, hashes, and required files. Report staging path/sizes/SHA-256. Retain prior local releases under documented policy; never delete workspace, source, profiles, real data, secrets, or broad computed paths. Keep latest three local published releases, current candidate, needed caches, and backups whenever possible.
 
 ## 6. Documentation before publication
@@ -77,5 +79,7 @@ After authorised publication:
 ```powershell
 .\scripts\Check-ReleaseCi.ps1 -Tag vX.Y.Z
 ```
+
+Then update WinGet: run `winget install --manifest <X.Y.Z directory> --silent --force`, confirm version, name, and publisher in Installed apps and `winget list`, and, with the user's authorisation, open the version Pull Request in `microsoft/winget-pkgs` from the fork using the versioned manifests.
 
 Report tag, exact commit, reused successful main-CI URL, absence of duplicate tag CI, Release URL, installer names/sizes/hashes, signature verification, update-test result, and remaining clean-VM evidence. A release is not complete if post-publication verification fails.

@@ -47,8 +47,8 @@ portanto o recurso não foi habilitado nem alterado.
 | React / React DOM | 19.3.1 | MIT | apresentação |
 | TypeScript | 6.0.3 | Apache-2.0 | linguagem e typecheck |
 | Vite | 8.4.4 | MIT | servidor e build frontend |
-| @vitejs/plugin-react | 6.2.1 | MIT | integração React/Vite |
-| ESLint / typescript-eslint | 10.14.0 / 8.72.1 | MIT | lint estrito e type-aware |
+| @vitejs/plugin-react | 6.3.1 | MIT | integração React/Vite |
+| ESLint / typescript-eslint | 10.16.0 / 8.75.0 | MIT | lint estrito e type-aware |
 | Vitest | 5.1.2 | MIT | testes TypeScript |
 | Tauri SQL plugin | 2.4.0 | MIT/Apache-2.0 | SQLite e migrations |
 | SQLx | 0.8.6 | MIT/Apache-2.0 | teste nativo da migration |
@@ -58,11 +58,11 @@ portanto o recurso não foi habilitado nem alterado.
 | Catálogo brasileiro interno | — | código autoral | feriados nacionais, estaduais e móveis, calculados localmente sob demanda |
 | Tauri Dialog plugin | 2.7.2 | MIT/Apache-2.0 | seletores nativos de exportação/importação |
 | Tauri Opener plugin | 2.5.4 | MIT/Apache-2.0 | abertura restrita dos instaladores publicados no navegador padrão |
-| Playwright Core | 1.64.1 | Apache-2.0 | diagnóstico CDP local da janela Tauri; sem navegador incorporado |
+| Playwright Core | 1.66.0 | Apache-2.0 | diagnóstico CDP local da janela Tauri; sem navegador incorporado |
 | pdfmake / @types/pdfmake | 0.3.16 / 0.3.6 | MIT | relatórios PDF locais com tabelas e gráficos vetoriais, carregados sob demanda |
-| zip (crate) | 9.1.0 | MIT | leitura e escrita estrita de `.chronoproject` |
+| zip (crate) | 9.4.1 | MIT | leitura e escrita estrita de `.chronoproject` |
 | sha2 (crate) | 0.11.0 | MIT/Apache-2.0 | integridade SHA-256 dos pacotes |
-| uuid (crate) | 1.28.0 | MIT/Apache-2.0 | remapeamento na importação como cópia |
+| uuid (crate) | 1.29.0 | MIT/Apache-2.0 | remapeamento na importação como cópia |
 | chrono (crate) | 0.4.45 | MIT/Apache-2.0 | timestamps e nomes de backup |
 
 O renderer PDF e as fontes Roboto ficam em chunks carregados somente ao gerar

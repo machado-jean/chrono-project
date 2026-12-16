@@ -31,14 +31,14 @@ Não usar percentuais subjetivos. O progresso deve ser demonstrado por entregáv
 
 | Item | Estado |
 | --- | --- |
-| Etapa do produto | v0.3.0 publicada; pacote 0.2.7 publicado no WinGet em 14/12/2026, atualização 0.3.0 validada localmente e pronta para submissão |
+| Etapa do produto | v0.4.0 em publicação (modo escuro, idioma pelo sistema, verificação de atualizações opcional); pacote 0.2.7 publicado no WinGet em 14/12/2026, atualização seguirá direto para a 0.4.0 com ícone |
 | Fase ativa | Evolução pós-v0.3.0: UX, distribuição e medição de desempenho |
 | Próxima fase | Inventário de atritos UX com dados reais, sem antecipar redesign amplo |
-| Versão da aplicação | `0.3.0` |
+| Versão da aplicação | `0.4.0` |
 | Versão do schema SQLite | `9` |
-| Último commit de referência | `fd409bb` — release v0.3.0 bilíngue e hardening de feriados |
-| Branch de trabalho | `main`, sincronizada após a publicação |
-| Checkpoints obrigatórios | release v0.3.0 concluído; próximo incremento seguirá o fluxo de PR e quality gate |
+| Último commit de referência | `f298176` — rolagem e layout em janelas estreitas (#61), base do release v0.4.0 |
+| Branch de trabalho | `release/v0.4.0`, integrada à `main` por Pull Request |
+| Checkpoints obrigatórios | release v0.4.0 preparado pelo runbook; próximo incremento seguirá o fluxo de PR e quality gate |
 | Funcionalidades de negócio | Core, scheduler, views, reutilização e portabilidade implementados |
 
 ## Visão geral das fases
@@ -67,6 +67,10 @@ UX com observação de uso real, a atualização do catálogo WinGet depois da f
 externa e desempenho baseado em medições de máquinas e projetos diversos. O
 escopo, critérios e ordem estão em
 [post-v0.3.0-improvement-plan.md](post-v0.3.0-improvement-plan.md).
+
+A [v0.4.0](releases/v0.4.0.md) entregou desse ciclo o modo escuro, o idioma
+pelo sistema, a verificação de atualizações opcional, a revisão de contraste do
+tema claro e a redução do instalador padrão de 7,1 MB para 5,7 MB.
 
 ## Fase 0 — Ambiente
 

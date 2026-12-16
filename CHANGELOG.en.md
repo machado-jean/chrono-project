@@ -8,10 +8,12 @@ in detailed notes.
 
 Unpublished scope is in [`docs/releases/next.md`](docs/releases/next.md).
 
-The candidate being prepared is [0.3.0](docs/releases/v0.3.0.en.md).
-
 ## Published versions
 
+- [0.4.0](docs/releases/v0.4.0.en.md) — dark mode, system language, optional
+  update check, and reviewed contrast.
+- [0.3.0](docs/releases/v0.3.0.en.md) — bilingual interface, internal holiday
+  catalogue, and dependency hardening.
 - [0.2.7](docs/releases/v0.2.7.md) — public governance, Windows publisher,
   silent installation, and WinGet preparation.
 - [0.2.6](docs/releases/v0.2.6.md) — batch predecessors, unified history, five
