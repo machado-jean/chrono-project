@@ -106,6 +106,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-DocumentationIndex.ps
 | [`docs/decisions/033-internal-brazilian-holiday-catalog.en.md`](decisions/033-internal-brazilian-holiday-catalog.en.md) | English version of the internal Brazilian holiday-catalog decision. | In the same change as its PT-BR counterpart. |
 | [`docs/decisions/034-dark-theme.md`](decisions/034-dark-theme.md) | Tema escuro, preferência Sistema/Claro/Escuro e regras dos tokens. | Mudança de paleta, de tokens de cor ou da persistência da preferência. |
 | [`docs/decisions/034-dark-theme.en.md`](decisions/034-dark-theme.en.md) | English version of the dark-theme decision. | In the same change as its PT-BR counterpart. |
+| [`docs/decisions/035-ci-tree-identity.md`](decisions/035-ci-tree-identity.md) | Reaproveitamento no `main` do CI do Pull Request quando a árvore é idêntica. | Mudança no workflow `CI`, na proteção de branch ou nas exigências do publicador. |
+| [`docs/decisions/035-ci-tree-identity.en.md`](decisions/035-ci-tree-identity.en.md) | English version of the CI tree-identity decision. | In the same change as its PT-BR counterpart. |
 | [`docs/branding.md`](branding.md) | Marca, ativos, composição do símbolo e uso na interface. | Mudança de logo, ícone, cores ou integração visual. |
 | [`docs/branding.en.md`](branding.en.md) | English visual-identity, mark, and interface-system guide. | In the same change as its PT-BR counterpart. |
 | [`docs/environment.md`](environment.md) | Toolchain reproduzível, versões e histórico técnico do ambiente. | Toda atualização de Node, npm, Rust, Tauri ou dependência principal. |
@@ -215,6 +217,7 @@ o histórico.
 | [`031-winget-distribution.en.md`](decisions/031-winget-distribution.en.md) | Public distribution through WinGet. |
 | [`033-internal-brazilian-holiday-catalog.md`](decisions/033-internal-brazilian-holiday-catalog.md) | Catálogo brasileiro interno de feriados. |
 | [`034-dark-theme.md`](decisions/034-dark-theme.md) | Tema escuro e preferência de aparência. |
+| [`035-ci-tree-identity.md`](decisions/035-ci-tree-identity.md) | Reaproveitamento do CI do PR no `main`. |
 
 ## Notas históricas de release
 

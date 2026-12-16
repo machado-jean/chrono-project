@@ -15,12 +15,13 @@ FS scheduling, calendars, Table/Kanban/Gantt projections, duplication/templates,
 selective portability/backup, signed updater flow, PDF reports, baseline/deadline
 controls, critical-path analysis, bilingual interface, and internal Brazilian
 holiday catalogue. Version v0.4.0 (dark mode, system language, optional update
-check, reviewed contrast; [notes](releases/v0.4.0.en.md)) is being published. The next cycle starts with the
+check, reviewed contrast; [notes](releases/v0.4.0.en.md)) was published on 16 December 2026. The next cycle starts with the
 prioritised [post-v0.3.0 improvement plan](post-v0.3.0-improvement-plan.en.md):
 UX based on real workflows, WinGet currency after external review, and
 evidence-based performance work. The `ChronoProject.ChronoProject` package was
-published to WinGet on 14 December 2026 (0.2.7); the catalogue update will go
-straight to 0.4.0, including the package icon.
+published to WinGet on 14 December 2026 (0.2.7) and updated to 0.4.0 on
+16 December 2026, without the package icon, which is reserved for verified
+publishers.
 
 ## Phase overview
 

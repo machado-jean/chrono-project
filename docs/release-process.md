@@ -36,7 +36,8 @@ e no relatório final, sem novo commit.
    índice e executar `scripts/Test-DocumentationIndex.ps1 -RequireEnglishPairs`.
    O release fica bloqueado até que todo documento aplicável tenha seu par
    PT-BR/English, conforme `docs/documentation-language-policy.md`.
-4. Executar todos os gates locais descritos em `docs/releases/next.md`.
+4. Executar `npm ci` e `npm run qa:full` até o veredito **APROVADO**, conforme
+   o runbook, e os demais gates descritos em `docs/releases/next.md`.
 5. Validar manualmente a versão de teste com o banco compartilhado de
    desenvolvimento.
 6. Quando o release altera a identidade visual, executar o roteiro de

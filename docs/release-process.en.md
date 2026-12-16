@@ -34,7 +34,8 @@ build record, and final report, not in a follow-up commit.
    and run `scripts/Test-DocumentationIndex.ps1 -RequireEnglishPairs`. Release
    is blocked until each applicable document has its PT-BR/English pair under
    [language policy](documentation-language-policy.en.md).
-4. Run every local gate described in `docs/releases/next.md`.
+4. Run `npm ci` and `npm run qa:full` until the verdict is **APROVADO**, as
+   described in the runbook, plus the other gates in `docs/releases/next.md`.
 5. Manually validate test version using the shared development database.
 6. If release changes visual identity, run [branding guide](branding.en.md) and
    inspect icon in executable, taskbar, Start menu, shortcut, application list,
