@@ -70,7 +70,8 @@ largura mínima, escalas do Windows e legibilidade com projetos densos.
 - Reordenação e menu de ações compartilham uma única faixa horizontal, mantendo
   alvos com nome acessível e reduzindo a altura ocupada pela coluna.
 - A ajuda do código visual pode receber foco e está associada à sua explicação.
-- A contagem dos filtros anuncia alterações de forma não interruptiva.
+- A contagem dos filtros anuncia alterações de forma não interruptiva. O botão
+  **+ Filtros** informa `aria-expanded` e o número de filtros ativos.
 - As abas Tabela, Kanban e Gantt preservam navegação por setas, `Home` e `End`.
 - Menus superiores fecham com `Esc` e devolvem o foco ao título do menu.
 - O menu **Ajuda > Atalhos de teclado**, também acessível por `Ctrl+/`, reúne
@@ -98,7 +99,8 @@ largura mínima, escalas do Windows e legibilidade com projetos densos.
   `Ctrl+Shift+Z`. Campos de texto mantêm o desfazer nativo.
 - Uma linha com alteração ainda não gravada usa um filete âmbar e um realce
   discreto apenas na célula da tarefa; a tabela inteira não é pintada como erro.
-- A seleção em massa oferece botões nomeados para travar e destravar datas;
+- A seleção em massa oferece botões nomeados para travar e destravar datas, na
+  linha abaixo do título da Tabela, sem alterar a altura da barra;
   `Ctrl+Shift+L` fornece o mesmo comando fora de campos editáveis.
 - Relações com tarefa-resumo abrem uma prévia modal do impacto, com foco preso,
   cancelamento por `Esc` e datas anteriores/novas apresentadas em texto.

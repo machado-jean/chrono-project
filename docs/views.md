@@ -7,7 +7,10 @@ entidades persistidas específicas da interface.
 ## Filtros compartilhados
 
 Os filtros são controlados pela composição principal e permanecem ativos ao
-alternar entre as três views. Esse estado compartilhado também permite que a
+alternar entre as três views. A busca por texto fica sempre visível; os demais
+critérios ficam num painel aberto pelo botão **+ Filtros**, com a contagem de
+filtros ativos e a escolha de abrir ou recolher lembrada no armazenamento local.
+Esse estado compartilhado também permite que a
 exportação em PDF respeite exatamente as atividades visíveis. O conjunto mínimo
 cobre:
 

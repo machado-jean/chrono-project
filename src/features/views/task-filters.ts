@@ -113,3 +113,16 @@ export function hasActiveTaskFilters(filters: TaskFilters): boolean {
     return value !== "";
   });
 }
+
+/** Quantos filtros além da busca de texto estão ativos. */
+export function countAdvancedFilters(filters: TaskFilters): number {
+  return [
+    filters.status !== "ALL",
+    filters.priority !== "ALL",
+    filters.dateFrom !== "",
+    filters.dateTo !== "",
+    filters.criticality !== "ALL",
+    filters.assignees.length > 0,
+    filters.tag.trim() !== "",
+  ].filter(Boolean).length;
+}

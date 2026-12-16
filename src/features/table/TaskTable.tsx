@@ -1631,18 +1631,21 @@ export function TaskTable({
   return (
     <section className="task-section" aria-labelledby="task-table-title">
       <div className="task-toolbar">
-        <div><h2 id="task-table-title">{t("table.title")}</h2><p>{selectedTaskIds.size > 0 ? `${String(selectedTaskIds.size)} ${selectedTaskIds.size === 1 ? t("filters.selected") : t("filters.selectedPlural")}` : t("table.scheduleHint")}</p></div>
-        {selectedTaskIds.size === 0 ? null : (
-          <div className="bulk-task-actions" role="group" aria-label={language === "en" ? "Selected task actions" : "Ações nas tarefas selecionadas"}>
-            <span>{selectedEditableTasks.length === selectedTaskIds.size ? `${String(selectedEditableTasks.length)} ${language === "en" ? "editable" : `editável${selectedEditableTasks.length === 1 ? "" : "is"}`}` : language === "en" ? `${String(selectedEditableTasks.length)} of ${String(selectedTaskIds.size)} editable` : `${String(selectedEditableTasks.length)} de ${String(selectedTaskIds.size)} editáveis`}</span>
-            <button type="button" disabled={disabled || selectedEditableTasks.length === 0} aria-keyshortcuts="Control+Shift+L" onClick={() => { void setSelectedSchedulingMode("MANUAL"); }}>🔒 {language === "en" ? "Lock dates" : "Travar datas"}</button>
-            <button type="button" disabled={disabled || selectedEditableTasks.length === 0} onClick={() => { void setSelectedSchedulingMode("AUTO"); }}>🔓 {language === "en" ? "Unlock dates" : "Destravar datas"}</button>
-            <button type="button" onClick={() => { setSelectedTaskIds(new Set()); }}>{language === "en" ? "Clear selection" : "Limpar seleção"}</button>
-          </div>
-        )}
+        <div className="task-toolbar-heading">
+          <h2 id="task-table-title">{t("table.title")}</h2>
+          {selectedTaskIds.size === 0 ? <p>{t("table.scheduleHint")}</p> : (
+            <div className="bulk-task-actions" role="group" aria-label={language === "en" ? "Selected task actions" : "Ações nas tarefas selecionadas"}>
+              <strong>{`${String(selectedTaskIds.size)} ${selectedTaskIds.size === 1 ? t("filters.selected") : t("filters.selectedPlural")}`}</strong>
+              <span className="bulk-task-editable">{selectedEditableTasks.length === selectedTaskIds.size ? `${String(selectedEditableTasks.length)} ${language === "en" ? "editable" : `editável${selectedEditableTasks.length === 1 ? "" : "is"}`}` : language === "en" ? `${String(selectedEditableTasks.length)} of ${String(selectedTaskIds.size)} editable` : `${String(selectedEditableTasks.length)} de ${String(selectedTaskIds.size)} editáveis`}</span>
+              <button type="button" disabled={disabled || selectedEditableTasks.length === 0} aria-keyshortcuts="Control+Shift+L" onClick={() => { void setSelectedSchedulingMode("MANUAL"); }}>🔒 {language === "en" ? "Lock dates" : "Travar datas"}</button>
+              <button type="button" disabled={disabled || selectedEditableTasks.length === 0} onClick={() => { void setSelectedSchedulingMode("AUTO"); }}>🔓 {language === "en" ? "Unlock dates" : "Destravar datas"}</button>
+              <button type="button" onClick={() => { setSelectedTaskIds(new Set()); }}>{language === "en" ? "Clear selection" : "Limpar seleção"}</button>
+            </div>
+          )}
+        </div>
         <form className="quick-task-form" onSubmit={(event) => { void handleCreate(event); }}>
           <label className="sr-only" htmlFor="quick-task-title">{t("table.newTaskLabel")}</label><input id="quick-task-title" ref={titleInput} required placeholder={activeParentId === null ? t("table.newTask") : t("table.newSubtask")} value={newTitle} disabled={disabled} onChange={(event) => { setNewTitle(event.target.value); }} />
-          <label className="sr-only" htmlFor="quick-task-parent">{t("table.parentTask")}</label><select id="quick-task-parent" value={activeParentId ?? ""} disabled={disabled} onChange={(event) => { setNewParentId(event.target.value || null); }}><option value="">{t("table.noParentTask")}</option>{tasks.filter((task) => canTaskHaveChild(tasks, task.id)).map((task) => <option value={task.id} key={task.id}>{taskOutlineLabel(task, outlineNumbers)}{dependencyTaskIds.has(task.id) ? " — dependências serão revisadas" : ""}</option>)}</select>
+          <label className="sr-only" htmlFor="quick-task-parent">{t("table.parentTask")}</label><select id="quick-task-parent" value={activeParentId ?? ""} disabled={disabled} onChange={(event) => { setNewParentId(event.target.value || null); }}><option value="">{t("table.noParentTask")}</option>{tasks.filter((task) => canTaskHaveChild(tasks, task.id)).map((task) => <option value={task.id} key={task.id}>{taskOutlineLabel(task, outlineNumbers)}{dependencyTaskIds.has(task.id) ? ` — ${t("table.parentDependenciesReviewed")}` : ""}</option>)}</select>
           <button className="primary-button" type="submit" disabled={disabled}>{t("table.add")}</button>
         </form>
       </div>

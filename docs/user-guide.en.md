@@ -82,7 +82,12 @@ always visible at the timeline base.
 ## 8. Filters and analysis
 
 Filters cover text, status, priority, criticality, assignee, dates, and tags;
-they remain active across views and can limit PDF. On small screens, project
+they remain active across views and can limit PDF. Text search is always
+visible; the other filters open from **+ Filters**, which shows how many are
+active even while collapsed, and the app remembers on this computer whether the
+panel stays open. **Clear filters** appears when any filter applies. Selecting
+tasks in the Table shows **Lock dates**, **Unlock dates**, and **Clear
+selection** on the line below the title without shifting the table. On small screens, project
 header scrolls away while filter bar stays fixed below application menu.
 
 Critical path is optional per project. When enabled it shows the completion-

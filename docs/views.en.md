@@ -7,7 +7,9 @@ view-specific persistent entities.
 ## Shared filters
 
 Filters are controlled by main composition and remain active while switching
-among all three views. The same state lets PDF export respect exactly visible
+among all three views. Text search is always visible; other criteria sit in a
+panel opened by **+ Filters**, which shows the active count and whose
+open/collapsed choice is remembered in local storage. The same state lets PDF export respect exactly visible
 tasks. Minimum set covers:
 
 - title, code, description, assignee, tags, and notes text;

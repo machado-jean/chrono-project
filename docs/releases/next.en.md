@@ -10,6 +10,20 @@ items; the historical note is [v0.4.0.en.md](v0.4.0.en.md).
   while the field still read "New subtask" and creation failed because it
   pointed at a task that no longer existed.
 
+## Interface improvements
+
+- Find and filter: text search is always visible and the other filters open
+  from **+ Filters**, which shows how many are active. The open/collapsed
+  choice is remembered, and the Table gains about 70 px of usable height while
+  collapsed. **Clear filters** appears only when a filter applies.
+- Table selection: **Lock dates**, **Unlock dates**, and **Clear selection**
+  appear on the line below the title. Previously a separate group appeared in
+  the toolbar and pushed the table down by 5 to 62 px depending on width.
+- The **Assignee** filter label and value now match the size of the other
+  fields.
+- The "dependencies will be reviewed" note in the parent selector is now
+  translated when the app is in English.
+
 ## Scope not yet confirmed
 
 - UX improvements prioritised from reproducible friction in real use;

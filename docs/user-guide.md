@@ -109,6 +109,14 @@ Os filtros cobrem texto, status, prioridade, criticidade, responsáveis, datas e
 tags. Eles permanecem ativos ao alternar entre as views e podem limitar o
 conteúdo do PDF.
 
+A busca por texto fica sempre visível. Os demais filtros abrem pelo botão
+**+ Filtros**, que mostra quantos estão ativos mesmo com o painel recolhido; o
+app lembra neste computador se o painel fica aberto. **Limpar filtros** aparece
+quando há algum filtro aplicado.
+
+Ao selecionar tarefas na Tabela, as ações **Travar datas**, **Destravar datas**
+e **Limpar seleção** aparecem na linha abaixo do título, sem deslocar a tabela.
+
 Em telas menores, a rolagem permite que o cabeçalho do projeto saia de cena e
 mantém a barra de filtros fixada abaixo do menu do aplicativo. Assim, texto,
 status e demais critérios continuam disponíveis ao percorrer tarefas.

@@ -11,6 +11,21 @@ publicados; a nota histórica correspondente está em
   "Sem tarefa-pai", mas o campo seguia como "Nova subtarefa" e a criação
   falhava por apontar para uma tarefa inexistente.
 
+## Melhorias de interface
+
+- Localizar e filtrar: a busca por texto fica sempre visível e os demais
+  filtros abrem pelo botão **+ Filtros**, que mostra quantos estão ativos. A
+  escolha de abrir ou recolher fica lembrada, e a Tabela ganha cerca de 70 px
+  de altura útil com o painel recolhido. **Limpar filtros** só aparece quando há
+  filtro aplicado.
+- Seleção na Tabela: **Travar datas**, **Destravar datas** e **Limpar
+  seleção** aparecem na linha abaixo do título. Antes, um grupo separado
+  surgia na barra e empurrava a tabela de 5 a 62 px, conforme a largura.
+- O rótulo e o valor de **Responsável** nos filtros passam a ter o mesmo
+  tamanho dos demais campos.
+- O aviso "dependências serão revisadas" no seletor de tarefa-pai agora aparece
+  traduzido com o app em inglês.
+
 ## Escopo ainda não confirmado
 
 - melhorias de UX priorizadas a partir de atritos reproduzíveis em uso real;

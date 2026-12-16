@@ -1222,6 +1222,7 @@ describe("aplicação Chrono Project", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("permissão negada");
     expect(projectName).toHaveFocus();
 
+    fireEvent.click(screen.getByRole("button", { name: /^Filtros/ }));
     const dateFilter = screen.getByLabelText("De");
     fireEvent.contextMenu(dateFilter, { clientX: 260, clientY: 200 });
     const dateMenu = screen.getByRole("menu", { name: "Edição de campo" });
@@ -1856,7 +1857,17 @@ describe("aplicação Chrono Project", () => {
     render(<App repository={repository} />);
 
     expect(await screen.findByDisplayValue("Desenvolver interface")).toBeVisible();
+    const filtersToggle = screen.getByRole("button", { name: /^Filtros/ });
+    expect(filtersToggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByLabelText("Tag")).not.toBeInTheDocument();
+    fireEvent.click(filtersToggle);
+    expect(filtersToggle).toHaveAttribute("aria-expanded", "true");
+    expect(window.localStorage.getItem("chrono-project.filters-expanded")).toBe("true");
     fireEvent.change(screen.getByLabelText("Tag"), { target: { value: "frontend" } });
+    expect(screen.getByText("1 de 2 tarefas")).toBeVisible();
+    expect(screen.getByLabelText("1 filtros ativos")).toBeVisible();
+    fireEvent.click(filtersToggle);
+    expect(screen.queryByLabelText("Tag")).not.toBeInTheDocument();
     expect(screen.getByText("1 de 2 tarefas")).toBeVisible();
     expect(screen.queryByDisplayValue("Escrever manual")).not.toBeInTheDocument();
 
@@ -1867,6 +1878,10 @@ describe("aplicação Chrono Project", () => {
     fireEvent.click(screen.getByRole("tab", { name: "Gantt" }));
     expect(await screen.findByTestId("svar-gantt")).toHaveTextContent("Desenvolver interface");
     expect(screen.getByTestId("svar-gantt")).not.toHaveTextContent("Escrever manual");
+
+    fireEvent.click(screen.getByRole("button", { name: "Limpar filtros" }));
+    expect(screen.getByText("2 de 2 tarefas")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Limpar filtros" })).not.toBeInTheDocument();
   });
 
   it("edita cronograma com segurança pelo inspetor do Gantt", async () => {
