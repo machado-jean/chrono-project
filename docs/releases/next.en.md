@@ -54,7 +54,6 @@ items; the historical note is [v0.4.0.en.md](v0.4.0.en.md).
 ## Scope not yet confirmed
 
 - UX improvements prioritised from reproducible friction in real use;
-- WinGet catalogue update to 0.4.0, including the package icon;
 - test instrumentation and synthetic data to measure performance without
   telemetry or sending personal data.
 
@@ -68,6 +67,9 @@ or approved migration exists yet. Record any decision before implementation.
 
 ## Gates to run once scope exists
 
+- [ ] `npm ci` followed by `npm run qa:full` with an **APROVADO** verdict
+  (report in `.local/qa/<date>/report.md`; on REVISAR VISUAL, approve with
+  `npm run visual:approve` and rerun `npm run qa:full -- --only=visual`);
 - [ ] PT-BR/English documentation updated and index validated;
 - [ ] lint, typecheck, TypeScript/React tests, and performance budget;
 - [ ] Rust tests, Cargo fmt/check/Clippy, and npm audit;

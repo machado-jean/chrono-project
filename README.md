@@ -162,8 +162,9 @@ A versão atual é a
 [v0.4.0](https://github.com/machado-jean/chrono-project/releases/tag/v0.4.0).
 O pacote `ChronoProject.ChronoProject` foi publicado no catálogo WinGet em 14 de
 dezembro de 2026, começando pela 0.2.7
-([PR #450697](https://github.com/microsoft/winget-pkgs/pull/450697)); a
-atualização para a versão atual será submetida em seguida.
+([PR #450697](https://github.com/microsoft/winget-pkgs/pull/450697)), e a 0.4.0
+chegou ao catálogo em 16 de dezembro de 2026
+([PR #507735](https://github.com/microsoft/winget-pkgs/pull/507735)).
 O produto já cobre o fluxo principal de planejamento local. A validação em uma
 máquina Windows limpa e totalmente offline continua sendo o principal gate de
 distribuição pendente. Os próximos incrementos planejados incluem marcos,

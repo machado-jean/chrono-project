@@ -158,20 +158,21 @@ silenciosa por `winget install --manifest ... --silent --force` concluiu com
 êxito e registrou `Chrono Project` 0.3.0, publisher `Jean Machado`, que o
 `winget list` correlaciona com `ChronoProject.ChronoProject`. Como a v0.4.0
 foi preparada antes do envio, a atualização do catálogo seguirá direto para a
-0.4.0, depois da publicação do release, com manifests próprios no mesmo padrão
-e o campo `Icons` apontando para a marca de 256 px na tag `v0.4.0`. Os manifests
+0.4.0, depois da publicação do release, com manifests próprios no mesmo padrão. Os manifests
 0.3.0 permanecem como registro validado e não serão submetidos.
 
 Os manifests 0.4.0 estão em
 `packaging/winget/manifests/c/ChronoProject/ChronoProject/0.4.0/`, com o
-`InstallerSha256` do instalador padrão assinado e o `IconSha256` da marca
-`src/assets/chrono-mark-app.png` (256×256). Em 15 de dezembro de 2026,
-`winget validate --manifest` aprovou os arquivos com um aviso: o campo `Icons`
-exige editor verificado. O envio mantém o campo; se a validação do
-`winget-pkgs` ou a moderação o recusar, ele sai do Pull Request sem alterar o
-restante. `ReleaseDate` entra no envio com a data efetiva da publicação, e o
-teste com `winget install --manifest` ocorre depois dela, quando a URL do
-instalador existir.
+`InstallerSha256` do instalador padrão assinado e `ReleaseDate` 2026-12-16,
+idênticos aos aceitos no catálogo. O envio inicial incluía o campo `Icons` com a
+marca de 256 px, mas a validação do `winget-pkgs` o recusou
+(`FieldRequireVerifiedPublisher`): o campo é reservado a editores verificados.
+Ele foi retirado do Pull Request
+[microsoft/winget-pkgs#507735](https://github.com/microsoft/winget-pkgs/pull/507735),
+que foi aprovado pela moderação e mergeado em 16 de dezembro de 2026; desde
+então `winget show --id ChronoProject.ChronoProject` exibe a versão 0.4.0.
+Manifests futuros não devem incluir `Icons` enquanto o editor não for
+verificado.
 
 Toda submissão futura deve manter `PrivacyUrl` em todos os locales:
 `PRIVACY.md` no pt-BR e `PRIVACY.en.md` no en-US.

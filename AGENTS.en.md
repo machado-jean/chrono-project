@@ -26,7 +26,7 @@ Keep separated app/components/features/domain/repositories/state/types, `src-tau
 
 Every main-bound change uses clean synchronised main, thematic branch, implementation/tests/docs, coherent commits, authorised branch push, PR to main, current Windows quality gate and review resolution, squash merge, branch cleanup, fetch/prune, fast-forward main, and clean status. No direct push/local merge/force-push to main.
 
-After authorised release publication, resolve tag commit; verify successful `main` CI on exact commit; confirm tag did not duplicate CI; verify Release tag/commit; record CI and public Release URLs. Tags never rerun full quality gate. Maintain MIT licence, bilingual public docs, structured issues, private vulnerability reporting, PR template, labels, code ownership, and grouped Dependabot. Never version real data, builds, logs, backups, exports, secrets, or `.local`.
+After authorised release publication, resolve tag commit; verify successful `main` CI on exact commit; confirm tag did not duplicate CI; verify Release tag/commit; record CI and public Release URLs. Tags never rerun full quality gate. Under ADR 035, a `main` squash commit whose tree is identical to the one approved by the PR CI reuses that approval and runs only date-dependent checks (npm audit and documentation index); any mismatch or missing evidence runs the full gate, and until the workflow implements the comparison, `main` pushes run the full gate. Maintain MIT licence, bilingual public docs, structured issues, private vulnerability reporting, PR template, labels, code ownership, and grouped Dependabot. Never version real data, builds, logs, backups, exports, secrets, or `.local`.
 
 ## Documentation and distribution
 

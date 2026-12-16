@@ -31,7 +31,7 @@ Não usar percentuais subjetivos. O progresso deve ser demonstrado por entregáv
 
 | Item | Estado |
 | --- | --- |
-| Etapa do produto | v0.4.0 em publicação (modo escuro, idioma pelo sistema, verificação de atualizações opcional); pacote 0.2.7 publicado no WinGet em 14/12/2026, atualização seguirá direto para a 0.4.0 com ícone |
+| Etapa do produto | v0.4.0 publicada em 16/12/2026 (modo escuro, idioma pelo sistema, verificação de atualizações opcional); pacote 0.2.7 publicado no WinGet em 14/12/2026 e 0.4.0 em 16/12/2026 (sem ícone, reservado a editores verificados) |
 | Fase ativa | Evolução pós-v0.3.0: UX, distribuição e medição de desempenho |
 | Próxima fase | Inventário de atritos UX com dados reais, sem antecipar redesign amplo |
 | Versão da aplicação | `0.4.0` |

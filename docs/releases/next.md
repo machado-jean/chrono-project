@@ -56,7 +56,6 @@ publicados; a nota histórica correspondente está em
 ## Escopo ainda não confirmado
 
 - melhorias de UX priorizadas a partir de atritos reproduzíveis em uso real;
-- atualização do catálogo WinGet para a 0.4.0, incluindo o ícone do pacote;
 - instrumentação de testes e massa sintética para medir desempenho sem
   telemetria nem envio de dados pessoais.
 
@@ -70,6 +69,9 @@ dados ou migration aprovada. Registrar qualquer decisão antes de implementar.
 
 ## Gates a executar quando houver escopo
 
+- [ ] `npm ci` seguido de `npm run qa:full` com veredito **APROVADO** (relatório
+  em `.local/qa/<data>/report.md`; se REVISAR VISUAL, aprovar com
+  `npm run visual:approve` e repetir `npm run qa:full -- --only=visual`);
 - [ ] documentação PT-BR/English atualizada e índice validado;
 - [ ] lint, typecheck, testes TypeScript/React e orçamento de desempenho;
 - [ ] testes Rust, Cargo fmt/check/Clippy e auditoria npm;

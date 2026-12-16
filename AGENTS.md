@@ -701,6 +701,13 @@ O workflow principal `CI` deve executar somente em push para `main` e em pull
 requests cujo destino seja `main`. Tags não devem disparar novamente o mesmo
 quality gate para um commit já validado.
 
+Conforme o ADR 035, quando o commit do squash em `main` tiver árvore idêntica à
+já aprovada pelo CI do Pull Request, o job **Windows quality gate** de `main`
+reaproveita essa aprovação e executa apenas as verificações que dependem da data
+(`npm audit` e índice documental). Qualquer divergência ou falta de evidência
+executa o quality gate completo. Até essa comparação existir no workflow, o push
+em `main` executa o quality gate completo.
+
 Depois de publicar uma tag ou release, o agente deve:
 
 1. resolver o commit exato apontado pela tag publicada;
@@ -734,8 +741,9 @@ Manter:
 
 GitHub Discussions é o canal preferencial para dúvidas de uso. Milestones
 representam versões pretendidas e não garantem data. Preservar a regra de um
-único CI por commit: Pull Requests e push em `main` executam o quality gate;
-tags apenas reutilizam o commit já aprovado.
+único CI por conteúdo: Pull Requests executam o quality gate; o push em `main`
+reaproveita a aprovação do PR quando a árvore é idêntica (ADR 035); tags apenas
+reutilizam o commit já aprovado.
 
 O GitHub versiona:
 
