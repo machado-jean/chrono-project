@@ -2,8 +2,8 @@
 
 ## Status
 
-Proposto em 2026-12-15. Vigora quando o workflow `CI` implementar a comparação
-descrita abaixo; até lá, todo push em `main` executa o quality gate completo.
+Proposto em 2026-12-15 e aceito em 2026-12-16, com a implementação no workflow
+`CI` (`.github/workflows/ci.yml`) e em `scripts/Find-ReusablePrApproval.ps1`.
 
 ## Contexto
 
@@ -44,6 +44,21 @@ contrariava a regra de CI em `main` exigida pelo publicador.
 - O nome do job e o resultado `success` no commit de `main` não mudam, então o
   `PUBLISH_RELEASE.ps1` e o `Check-ReleaseCi.ps1` continuam valendo sem ajuste.
   Tags continuam sem disparar o workflow.
+
+## Implementação
+
+- No `pull_request`, as etapas finais `Record tested tree` e `Upload tested tree`
+  só rodam se todas as anteriores passaram e publicam o artefato
+  `ci-tested-tree` (`tested-tree.json` com PR, head, SHA testado e árvore),
+  retido por 30 dias.
+- No `push` em `main`, a etapa `Check reusable Pull Request approval` executa
+  `scripts/Find-ReusablePrApproval.ps1`, que grava `reuse=true|false` e explica a
+  decisão no resumo do job. Ela nunca falha o job: erro ou evidência ausente
+  resultam em `reuse=false`.
+- A auditoria npm passou a rodar antes do `npm ci`, lendo só o
+  `package-lock.json`, para valer nos dois modos. As demais etapas têm
+  `if: steps.reuse.outputs.reuse != 'true'`.
+- O workflow ganhou as permissões de leitura `actions` e `pull-requests`.
 
 ## Compatibilidade e dados
 

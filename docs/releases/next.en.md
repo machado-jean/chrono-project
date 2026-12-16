@@ -50,6 +50,10 @@ items; the historical note is [v0.4.0.en.md](v0.4.0.en.md).
   version.
 - The scroll, selection and contrast checks in the light and dark themes now
   also run in the **Windows quality gate** (`npm run qa:ui`).
+- The `main` CI reuses the Pull Request approval when the merge commit has the
+  same tested content, repeating only the npm audit and the documentation index
+  (ADR 035). The wait between merge and publication drops from about 11 minutes
+  to about 1.
 
 ## Scope not yet confirmed
 
