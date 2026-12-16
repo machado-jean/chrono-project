@@ -230,7 +230,10 @@ alterados em vermelho, em `.local/visual/diff-<base>-vs-<candidato>/`. A data é
 fixada em 15/09/2026, animações e transições são desativadas e o viewport é
 1600×1000 em escala 1. Duas execuções seguidas sem alteração produzem capturas
 idênticas. A tolerância por canal é 6 e pode ser ajustada com
-`VISUAL_TOLERANCE`. O repositório em memória é compartilhado com a jornada
+`VISUAL_TOLERANCE`. Uma cena com até 64 pixels diferentes é marcada como
+ruído (`~`) e não reprova, porque a suavização de cantos arredondados, como os
+das barras do Gantt SVAR, varia entre capturas; o piso pode ser ajustado com
+`VISUAL_NOISE_PIXELS`. O repositório em memória é compartilhado com a jornada
 `test:e2e:application` em `tests/fixtures/memory-workspace-repository.ts`. O
 parâmetro `?update=available` simula uma versão nova na verificação ao abrir,
 usado pelas cenas `15-update-available` e `16-update-available-menu`.

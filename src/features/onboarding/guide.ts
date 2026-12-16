@@ -55,8 +55,17 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), Math.max(min, max));
 }
 
-/** Escolhe onde o cartão fica: à direita, abaixo, acima ou à esquerda da área. */
+/**
+ * Escolhe onde o cartão fica: à direita, abaixo, acima ou à esquerda da área.
+ * A posição sai em pixels inteiros: medidas fracionárias deixariam o texto do
+ * cartão em subpixel, com nitidez variando entre renderizações.
+ */
 export function placeGuideCard(target: GuideBox | null, cardHeight: number, viewportWidth: number, viewportHeight: number): { top: number; left: number } {
+  const position = chooseGuideCardPosition(target, cardHeight, viewportWidth, viewportHeight);
+  return { top: Math.round(position.top), left: Math.round(position.left) };
+}
+
+function chooseGuideCardPosition(target: GuideBox | null, cardHeight: number, viewportWidth: number, viewportHeight: number): { top: number; left: number } {
   const centered = {
     top: clamp((viewportHeight - cardHeight) / 2, MARGIN, viewportHeight - cardHeight - MARGIN),
     left: clamp((viewportWidth - CARD_WIDTH) / 2, MARGIN, viewportWidth - CARD_WIDTH - MARGIN),

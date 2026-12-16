@@ -132,7 +132,10 @@ red, to `.local/visual/diff-<base>-vs-<candidate>/`. The date is fixed at
 15 September 2026, animations and transitions are disabled, and the viewport is
 1600×1000 at scale 1. Two consecutive runs without changes produce identical
 captures. Per-channel tolerance is 6 and can be adjusted with
-`VISUAL_TOLERANCE`. The in-memory repository is shared with the
+`VISUAL_TOLERANCE`. A scene with at most 64 different pixels is marked as noise
+(`~`) and does not fail, because anti-aliasing of rounded corners, such as the
+SVAR Gantt bars, varies between captures; the floor can be adjusted with
+`VISUAL_NOISE_PIXELS`. The in-memory repository is shared with the
 `test:e2e:application` journey in `tests/fixtures/memory-workspace-repository.ts`.
 The `?update=available` parameter simulates a new version found by the startup
 check, used by the `15-update-available` and `16-update-available-menu` scenes.

@@ -32,6 +32,14 @@ describe("guia de primeiros passos", () => {
     expect(placeGuideCard(fullScreen, 200, VIEWPORT.width, VIEWPORT.height)).toEqual({ top: 34, left: 1226 });
   });
 
+  it("posiciona o cartão em pixels inteiros mesmo com medidas fracionárias", () => {
+    const table = { top: 279.6, left: 321.4, width: 1252.3, height: 690.2 };
+    const position = placeGuideCard(table, 206.4, VIEWPORT.width, VIEWPORT.height);
+    expect(Number.isInteger(position.top)).toBe(true);
+    expect(Number.isInteger(position.left)).toBe(true);
+    expect(position).toEqual({ top: 59, left: 321 });
+  });
+
   it("lembra quando o guia foi visto e trata armazenamento indisponível", () => {
     const values = new Map<string, string>();
     const storage = {
