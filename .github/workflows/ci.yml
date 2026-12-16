@@ -10,6 +10,9 @@ on:
 
 permissions:
   contents: read
+  # ADR 035: the main push reads the Pull Request run and its tested-tree artifact.
+  actions: read
+  pull-requests: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -35,24 +38,42 @@ jobs:
           node-version: 26.13.0
           cache: npm
 
+      - name: Check reusable Pull Request approval
+        # ADR 035: when the squash commit has the same tree the Pull Request CI
+        # already approved, skip the build/test steps below. Any missing or
+        # divergent evidence keeps the full gate.
+        id: reuse
+        if: github.event_name == 'push'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .\scripts\Find-ReusablePrApproval.ps1
+
+      - name: Audit JavaScript dependencies
+        # Reads package-lock.json only, so it runs before npm ci and also when
+        # the approval is reused: advisories depend on the date, not the tree.
+        run: npm audit --audit-level=low
+
       - name: Install pinned Rust toolchain
+        if: steps.reuse.outputs.reuse != 'true'
         shell: pwsh
         run: rustup toolchain install 1.98.0-x86_64-pc-windows-msvc --profile minimal --component rustfmt --component clippy --target x86_64-pc-windows-msvc
 
       - name: Select pinned Rust toolchain
+        if: steps.reuse.outputs.reuse != 'true'
         shell: pwsh
         run: rustup show active-toolchain
 
       - name: Install JavaScript dependencies
+        if: steps.reuse.outputs.reuse != 'true'
         run: npm ci
 
-      - name: Audit JavaScript dependencies
-        run: npm audit --audit-level=low
-
       - name: Validate frontend
+        if: steps.reuse.outputs.reuse != 'true'
         run: npm run check
 
       - name: Check interface layout and contrast
+        if: steps.reuse.outputs.reuse != 'true'
         # Visual harness in Microsoft Edge (preinstalled on the runner) with a
         # fictional in-memory workspace: scroll/selection contracts at four
         # window sizes and WCAG contrast in every scene, light and dark themes.
@@ -60,31 +81,63 @@ jobs:
         run: npm run qa:ui
 
       - name: Validate performance budgets
+        if: steps.reuse.outputs.reuse != 'true'
         run: npm run test:performance
 
       - name: Check Rust formatting
+        if: steps.reuse.outputs.reuse != 'true'
         working-directory: src-tauri
         run: cargo fmt --all -- --check
 
       - name: Check native targets
+        if: steps.reuse.outputs.reuse != 'true'
         working-directory: src-tauri
         run: cargo check --locked --all-targets
 
       - name: Test SQLite foundation
+        if: steps.reuse.outputs.reuse != 'true'
         working-directory: src-tauri
         run: cargo test --locked --all-targets
 
       - name: Lint Rust
+        if: steps.reuse.outputs.reuse != 'true'
         working-directory: src-tauri
         run: cargo clippy --locked --all-targets -- -D warnings
 
       - name: Run minimum Chrono Project journey
+        if: steps.reuse.outputs.reuse != 'true'
         # Native SQLite/portability coverage already ran above. Keeping the
         # application journey separate avoids reopening the same temporary
         # backup files twice in one Windows runner job.
         run: npm run test:e2e:application
 
       - name: Build Windows installer
+        if: steps.reuse.outputs.reuse != 'true'
         # Release builds are signed outside this read-only quality gate. The CI
         # still validates the complete NSIS bundle without requiring secrets.
         run: npm run tauri:build:installer:ci
+
+      - name: Record tested tree
+        # ADR 035: evidence for the main push. Reached only when every step
+        # above succeeded; actions/checkout tests the PR merge commit, whose
+        # tree equals the squash commit when the branch is up to date.
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force ci-evidence | Out-Null
+          [ordered]@{
+            pullRequest = ${{ github.event.pull_request.number }}
+            headSha     = '${{ github.event.pull_request.head.sha }}'
+            testedSha   = '${{ github.sha }}'
+            tree        = (git rev-parse 'HEAD^{tree}').Trim()
+          } | ConvertTo-Json | Set-Content -Encoding utf8 ci-evidence/tested-tree.json
+          Get-Content ci-evidence/tested-tree.json
+
+      - name: Upload tested tree
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-tested-tree
+          path: ci-evidence/tested-tree.json
+          if-no-files-found: error
+          retention-days: 30

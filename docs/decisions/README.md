@@ -51,6 +51,6 @@ histórico.
 | [032](032-interface-localization.md) | Localização da interface | Aceito |
 | [033](033-internal-brazilian-holiday-catalog.md) | Catálogo brasileiro interno de feriados | Aceito |
 | [034](034-dark-theme.md) | Tema escuro e preferência de aparência | Aceito |
-| [035](035-ci-tree-identity.md) | Reaproveitar no `main` o CI do PR com conteúdo idêntico | Proposto |
+| [035](035-ci-tree-identity.md) | Reaproveitar no `main` o CI do PR com conteúdo idêntico | Aceito |
 
 O próximo número disponível é **035**.

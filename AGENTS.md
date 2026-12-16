@@ -705,8 +705,8 @@ Conforme o ADR 035, quando o commit do squash em `main` tiver árvore idêntica 
 já aprovada pelo CI do Pull Request, o job **Windows quality gate** de `main`
 reaproveita essa aprovação e executa apenas as verificações que dependem da data
 (`npm audit` e índice documental). Qualquer divergência ou falta de evidência
-executa o quality gate completo. Até essa comparação existir no workflow, o push
-em `main` executa o quality gate completo.
+executa o quality gate completo. A decisão fica no resumo do job, na etapa
+`Check reusable Pull Request approval`.
 
 Depois de publicar uma tag ou release, o agente deve:
 

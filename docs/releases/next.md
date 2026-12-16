@@ -52,6 +52,10 @@ publicados; a nota histórica correspondente está em
   runbook antes de gerar uma versão.
 - As verificações de rolagem, seleção e contraste nos temas claro e escuro
   agora rodam também no **Windows quality gate** (`npm run qa:ui`).
+- O CI de `main` reaproveita a aprovação do Pull Request quando o commit do
+  merge tem o mesmo conteúdo testado, repetindo só a auditoria npm e o índice
+  documental (ADR 035). O intervalo entre o merge e a publicação cai de cerca de
+  11 minutos para cerca de 1.
 
 ## Escopo ainda não confirmado
 
