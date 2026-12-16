@@ -27,12 +27,20 @@ A janela possui:
 As três visualizações usam as mesmas tarefas. Uma alteração salva em uma delas
 aparece nas demais.
 
+Na primeira abertura, o **guia de primeiros passos** destaca cada área do app
+em sete passos. Ele pode ser pulado e revisto a qualquer momento em **Ajuda >
+Guia de primeiros passos**.
+
 ## 3. Criar o primeiro projeto
 
-1. Na barra de projetos, use **Novo projeto**.
+1. Use **Criar primeiro projeto** na tela inicial ou o “+” ao lado de
+   **Recentes**.
 2. Informe um nome e, se desejar, uma descrição.
 3. Defina o calendário em **Calendário**: dias úteis, feriados e exceções.
-4. Use a criação rápida acima da Tabela para adicionar a primeira tarefa.
+4. Digite o título no campo **Nova tarefa**, acima da Tabela, e pressione Enter
+   ou clique em **+ Adicionar tarefa**. Num projeto vazio, **Criar primeira
+   tarefa** leva até esse campo; no Kanban e no Gantt, o botão **+ Nova tarefa**
+   faz o mesmo.
 
 O clique direito sobre um projeto oferece ações como arquivar, excluir e
 exportar. A exclusão é destrutiva; prefira criar um backup antes.
@@ -108,6 +116,14 @@ navegar pelas datas sem precisar chegar à última atividade.
 Os filtros cobrem texto, status, prioridade, criticidade, responsáveis, datas e
 tags. Eles permanecem ativos ao alternar entre as views e podem limitar o
 conteúdo do PDF.
+
+A busca por texto fica sempre visível. Os demais filtros abrem pelo botão
+**+ Filtros**, que mostra quantos estão ativos mesmo com o painel recolhido; o
+app lembra neste computador se o painel fica aberto. **Limpar filtros** aparece
+quando há algum filtro aplicado.
+
+Ao selecionar tarefas na Tabela, as ações **Travar datas**, **Destravar datas**
+e **Limpar seleção** aparecem na linha abaixo do título, sem deslocar a tabela.
 
 Em telas menores, a rolagem permite que o cabeçalho do projeto saia de cena e
 mantém a barra de filtros fixada abaixo do menu do aplicativo. Assim, texto,

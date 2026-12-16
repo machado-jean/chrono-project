@@ -21,6 +21,7 @@ import {
 } from "react";
 
 import { useAppliedTheme } from "../../app/applied-theme";
+import { useDismissOnOutside } from "../../components/use-dismiss-on-outside";
 import type { Calendar } from "../../domain/calendars/calendar";
 import type { BaselineTask } from "../../domain/planning/baseline";
 import { addCalendarDays } from "../../domain/calendars/date-only";
@@ -56,6 +57,8 @@ const GANTT_CELL_HEIGHT = 48;
 
 interface TaskGanttProps {
   readonly tasks: readonly Task[];
+  /** Leva à Tabela com o campo de nova tarefa em foco. */
+  readonly onRequestNewTask?: () => void;
   readonly allProjectTasks: readonly Task[];
   readonly calendars: readonly Calendar[];
   readonly projectCalendarId: string;
@@ -192,6 +195,7 @@ function describeTaskCriticality(criticality: TaskCriticality, english: boolean)
 
 export function TaskGantt({
   tasks,
+  onRequestNewTask,
   allProjectTasks,
   calendars,
   projectCalendarId,
@@ -221,6 +225,11 @@ export function TaskGantt({
   const [savingVisualEdit, setSavingVisualEdit] = useState(false);
   const [ganttRevision, setGanttRevision] = useState(0);
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const optionsButtonRef = useRef<HTMLButtonElement>(null);
+  const optionsPanelRef = useRef<HTMLDivElement>(null);
+  const optionsInsideRefs = useMemo(() => [optionsButtonRef, optionsPanelRef], []);
+  const closeOptions = useCallback(() => { setOptionsOpen(false); }, []);
+  useDismissOnOutside(optionsInsideRefs, optionsOpen, closeOptions);
   const contextMenuRef = useRef<HTMLDivElement>(null);
   const ganttLayoutRef = useRef<HTMLDivElement>(null);
   const chartShellRef = useRef<HTMLDivElement>(null);
@@ -865,6 +874,7 @@ export function TaskGantt({
           <p className="gantt-heading-note">{t("gantt.description")}</p>
         </div>
         <div className="gantt-header-controls" aria-label={t("gantt.controls")}>
+          {onRequestNewTask === undefined ? null : <button className="view-new-task" type="button" title={t("views.newTaskHint")} disabled={disabled} onClick={onRequestNewTask}><span className="add-sign" aria-hidden="true">+</span>{t("views.newTask")}</button>}
           <button type="button" disabled={disabled || savingVisualEdit || !canUndo} onClick={() => { void restoreHistory("UNDO"); }}>{t("gantt.undo")}</button>
           <button type="button" disabled={disabled || savingVisualEdit || !canRedo} onClick={() => { void restoreHistory("REDO"); }}>{t("gantt.redo")}</button>
           <label className="gantt-scale-control">
@@ -888,14 +898,14 @@ export function TaskGantt({
             <span><i className="legend-holiday" /> {t("gantt.holiday")}</span>
             <span><i className="legend-link" /> {t("gantt.dependency")}</span>
           </div>
-          <button type="button" className="gantt-toolbar-button" aria-expanded={optionsOpen} onClick={() => { setOptionsOpen((current) => !current); }}>{t("gantt.options")}</button>
+          <button ref={optionsButtonRef} type="button" className="gantt-toolbar-button" aria-expanded={optionsOpen} onClick={() => { setOptionsOpen((current) => !current); }}>{t("gantt.options")}</button>
         </div>
       </header>
       {savingVisualEdit ? <p className="gantt-saving" role="status">{english ? "Saving Gantt change…" : "Salvando alteração do Gantt…"}</p> : null}
       {announcement.length > 0 ? <p className="gantt-toolbar-status" key={announcement} role="status">{announcement}</p> : null}
       {localError === null ? null : <p className="field-error gantt-error" role="alert">{localError}</p>}
 
-      {optionsOpen ? <div className="gantt-options-panel">
+      {optionsOpen ? <div ref={optionsPanelRef} className="gantt-options-panel">
         <p className="gantt-scroll-hint">
           {english ? "Use the mouse wheel to move through tasks, the bottom bar to navigate schedule dates, and the right button to create or delete FS dependencies." : "Use a roda do mouse para percorrer atividades, a barra inferior para navegar pelas datas e o botão direito para criar ou excluir dependências FS."}
         </p>

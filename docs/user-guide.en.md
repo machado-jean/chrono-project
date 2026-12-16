@@ -19,12 +19,19 @@ collapsible project bar; project header with status, baseline, critical path,
 and PDF; shared filters; and **Table**, **Kanban**, or **Gantt** main area.
 All three views use the same tasks: a saved change in one appears in the others.
 
+On first launch, the **getting started guide** highlights each area of the app
+in seven steps. It can be skipped and reviewed at any time under **Help >
+Getting started guide**.
+
 ## 3. Create the first project
 
-1. In the project bar, choose **New project**.
+1. Use **Create first project** on the start screen or the “+” beside
+   **Recent**.
 2. Enter a name and optional description.
 3. Configure working days, holidays, and exceptions in **Calendar**.
-4. Use quick creation above Table for the first task.
+4. Type the title in the **New task** field above the Table and press Enter or
+   click **+ Add task**. In an empty project, **Create first task** takes you to
+   that field; in Kanban and Gantt, the **+ New task** button does the same.
 
 Right-clicking a project offers archive, deletion, and export. Deletion is
 destructive; create a backup first.
@@ -82,7 +89,12 @@ always visible at the timeline base.
 ## 8. Filters and analysis
 
 Filters cover text, status, priority, criticality, assignee, dates, and tags;
-they remain active across views and can limit PDF. On small screens, project
+they remain active across views and can limit PDF. Text search is always
+visible; the other filters open from **+ Filters**, which shows how many are
+active even while collapsed, and the app remembers on this computer whether the
+panel stays open. **Clear filters** appears when any filter applies. Selecting
+tasks in the Table shows **Lock dates**, **Unlock dates**, and **Clear
+selection** on the line below the title without shifting the table. On small screens, project
 header scrolls away while filter bar stays fixed below application menu.
 
 Critical path is optional per project. When enabled it shows the completion-

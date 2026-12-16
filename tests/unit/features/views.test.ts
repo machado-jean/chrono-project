@@ -18,6 +18,7 @@ import {
 import {
   EMPTY_TASK_FILTERS,
   UNASSIGNED_FILTER_VALUE,
+  countAdvancedFilters,
   filterTasks,
   includeTaskAncestors,
 } from "../../../src/features/views/task-filters";
@@ -242,5 +243,19 @@ describe("adaptador do Gantt", () => {
     expect(projection.tasks).toEqual([
       expect.objectContaining({ id: PARENT_ID, type: "summary", open: false }),
     ]);
+  });
+});
+
+describe("contagem de filtros avançados", () => {
+  it("ignora a busca de texto e conta cada filtro ativo uma vez", () => {
+    expect(countAdvancedFilters(EMPTY_TASK_FILTERS)).toBe(0);
+    expect(countAdvancedFilters({ ...EMPTY_TASK_FILTERS, query: "manual" })).toBe(0);
+    expect(countAdvancedFilters({
+      ...EMPTY_TASK_FILTERS,
+      status: "IN_PROGRESS",
+      dateFrom: "2026-09-01",
+      assignees: ["Ana", UNASSIGNED_FILTER_VALUE],
+      tag: "  ",
+    })).toBe(3);
   });
 });

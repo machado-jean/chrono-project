@@ -24,6 +24,8 @@ import { PreferencesMenu } from "../components/PreferencesMenu";
 import { WorkspaceMenuBar } from "../components/WorkspaceMenuBar";
 import { TextContextMenu } from "../components/TextContextMenu";
 import { ModalDialog } from "../components/ModalDialog";
+import { OnboardingGuide } from "../features/onboarding/OnboardingGuide";
+import { markGuideSeen, readGuideSeen } from "../features/onboarding/guide";
 import { LanguageProvider, useLanguage } from "../i18n/language";
 import type { Task } from "../domain/tasks/task";
 import { TASK_PRIORITY_LABELS, TASK_STATUS_LABELS } from "../domain/tasks/task";
@@ -73,6 +75,21 @@ function AppContent({ repository }: AppProps) {
   const activeRepository = useMemo(() => repository ?? new TauriWorkspaceRepository(), [repository]);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [activeView, setActiveView] = useState<ProjectView>("TABLE");
+  const [guideOpen, setGuideOpen] = useState(() => !readGuideSeen());
+  const [createProjectRequest, setCreateProjectRequest] = useState(0);
+  const [newTaskRequest, setNewTaskRequest] = useState(0);
+  const closeGuide = useCallback(() => {
+    markGuideSeen();
+    setGuideOpen(false);
+  }, []);
+  const requestCreateProject = (): void => {
+    setSidebarCollapsed(false);
+    setCreateProjectRequest((current) => current + 1);
+  };
+  const requestNewTask = (): void => {
+    setActiveView("TABLE");
+    setNewTaskRequest((current) => current + 1);
+  };
   const [taskFilters, setTaskFilters] = useState<TaskFilters>(EMPTY_TASK_FILTERS);
   const [completionRequest, setCompletionRequest] = useState<TaskStatusReviewRequest | null>(null);
   const [completionConfirming, setCompletionConfirming] = useState(false);
@@ -323,7 +340,7 @@ function AppContent({ repository }: AppProps) {
           </>
         )}
         <PreferencesMenu />
-        <WorkspaceHelpMenu />
+        <WorkspaceHelpMenu onOpenGuide={() => { setGuideOpen(true); }} />
       </WorkspaceMenuBar>
       <ProjectViewRail
         activeView={activeView}
@@ -332,6 +349,7 @@ function AppContent({ repository }: AppProps) {
       />
       <ProjectSidebar
         collapsed={sidebarCollapsed}
+        createRequest={createProjectRequest}
         projects={workspace.projects}
         selectedProjectId={workspace.selectedProjectId}
         disabled={workspace.isLoading || workspace.isSaving}
@@ -365,6 +383,12 @@ function AppContent({ repository }: AppProps) {
               <img className="empty-illustration" src={chronoMark} alt="" />
               <h1>{t("app.emptyTitle")}</h1>
               <p>{t("app.emptyDescription")}</p>
+              <div className="center-state-actions">
+                <button className="primary-button" type="button" disabled={workspace.isSaving} onClick={requestCreateProject}>
+                  <span className="add-sign" aria-hidden="true">+</span>{t("app.createFirstProject")}
+                </button>
+                <button className="text-button" type="button" onClick={() => { setGuideOpen(true); }}>{t("app.openGuide")}</button>
+              </div>
             </section>
           </>
         ) : (
@@ -415,6 +439,8 @@ function AppContent({ repository }: AppProps) {
             />
             <ProjectViews
               activeView={activeView}
+              newTaskRequest={newTaskRequest}
+              onRequestNewTask={requestNewTask}
               project={workspace.selectedProject}
               tasks={workspace.selectedProjectTasks}
               calendars={workspace.calendars}
@@ -554,6 +580,7 @@ function AppContent({ repository }: AppProps) {
           </div>
         </ModalDialog>
       )}
+      {guideOpen && !workspace.isLoading ? <OnboardingGuide onClose={closeGuide} /> : null}
     </div>
   );
 }

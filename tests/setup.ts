@@ -28,8 +28,11 @@ class MemoryStorage implements Storage {
 Object.defineProperty(window, "localStorage", { configurable: true, value: new MemoryStorage() });
 
 beforeEach(() => {
+  window.localStorage.clear();
   // Existing UI tests describe the Brazilian Portuguese baseline explicitly.
   window.localStorage.setItem("chrono-project.language", "pt-BR");
+  // The getting started guide opens on first use; tests that cover it clear this flag.
+  window.localStorage.setItem("chrono-project.guide-seen", "true");
 });
 
 afterEach(() => {

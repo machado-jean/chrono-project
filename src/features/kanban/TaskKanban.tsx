@@ -17,6 +17,8 @@ import { taskSaveWasCancelled, taskSaveSucceeded, type TaskSaveResult } from "..
 
 interface TaskKanbanProps {
   readonly tasks: readonly Task[];
+  /** Leva à Tabela com o campo de nova tarefa em foco. */
+  readonly onRequestNewTask?: () => void;
   readonly allProjectTasks: readonly Task[];
   readonly dependencies: readonly TaskDependency[];
   readonly disabled: boolean;
@@ -58,6 +60,7 @@ function taskDates(task: Task, english: boolean): string {
 
 export function TaskKanban({
   tasks,
+  onRequestNewTask,
   allProjectTasks,
   dependencies,
   disabled,
@@ -179,7 +182,10 @@ export function TaskKanban({
           <h2 id="kanban-title">{t("kanban.title")}</h2>
           <p>{t("kanban.description")}</p>
         </div>
-        <span>{String(tasks.length)} tarefa{tasks.length === 1 ? "" : "s"}</span>
+        <div className="view-heading-actions">
+          <span>{String(tasks.length)} {tasks.length === 1 ? t("views.taskCountOne") : t("views.taskCountMany")}</span>
+          {onRequestNewTask === undefined ? null : <button className="view-new-task" type="button" title={t("views.newTaskHint")} disabled={disabled} onClick={onRequestNewTask}><span className="add-sign" aria-hidden="true">+</span>{t("views.newTask")}</button>}
+        </div>
       </header>
       <span className="sr-only" role="status" aria-live="polite">{announcement}</span>
       {localError === null ? null : <p className="field-error kanban-error" role="alert">{localError}</p>}

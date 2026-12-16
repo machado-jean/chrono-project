@@ -58,6 +58,8 @@ import { useLanguage } from "../../i18n/language";
 
 interface TaskTableProps {
   readonly tasks: readonly Task[];
+  /** Incrementado para levar o foco ao campo de nova tarefa. */
+  readonly focusNewTaskRequest?: number;
   readonly visibleTaskIds?: ReadonlySet<string>;
   readonly calendars: readonly Calendar[];
   readonly projectCalendarId: string;
@@ -1317,6 +1319,7 @@ function TaskRow({
 
 export function TaskTable({
   tasks,
+  focusNewTaskRequest = 0,
   visibleTaskIds,
   calendars,
   projectCalendarId,
@@ -1347,7 +1350,14 @@ export function TaskTable({
   const [templateName, setTemplateName] = useState("");
   const [templateDescription, setTemplateDescription] = useState("");
   const [dependencyParentId, setDependencyParentId] = useState<string | null>(null);
+  // A parent chosen in the quick form can disappear (deleted, moved, undone); never keep pointing at it.
+  const newParentAvailable = newParentId !== null && tasks.some((task) => task.id === newParentId) && canTaskHaveChild(tasks, newParentId);
+  const activeParentId = newParentAvailable ? newParentId : null;
+  if (newParentId !== null && !newParentAvailable) setNewParentId(null);
   const titleInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (focusNewTaskRequest > 0) titleInput.current?.focus();
+  }, [focusNewTaskRequest]);
   const tableShellRef = useRef<HTMLDivElement>(null);
   const tableScrollRef = useRef<HTMLDivElement>(null);
   const horizontalScrollRef = useRef<HTMLDivElement>(null);
@@ -1562,15 +1572,15 @@ export function TaskTable({
 
   const handleCreate = async (event: SyntheticEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
-    const parentAlreadySummary = newParentId !== null && tasks.some((task) => task.parentId === newParentId);
-    if (newParentId !== null && dependencyTaskIds.has(newParentId) && !parentAlreadySummary) {
-      setDependencyParentId(newParentId);
+    const parentAlreadySummary = activeParentId !== null && tasks.some((task) => task.parentId === activeParentId);
+    if (activeParentId !== null && dependencyTaskIds.has(activeParentId) && !parentAlreadySummary) {
+      setDependencyParentId(activeParentId);
       return;
     }
-    const created = await onCreate({ title: newTitle, parentId: newParentId });
+    const created = await onCreate({ title: newTitle, parentId: activeParentId });
     if (created !== null) {
       setNewTitle("");
-      if (newParentId !== null) setExpandedTaskIds((current) => new Set([...current, newParentId]));
+      if (activeParentId !== null) setExpandedTaskIds((current) => new Set([...current, activeParentId]));
       titleInput.current?.focus();
     }
   };
@@ -1627,19 +1637,22 @@ export function TaskTable({
   return (
     <section className="task-section" aria-labelledby="task-table-title">
       <div className="task-toolbar">
-        <div><h2 id="task-table-title">{t("table.title")}</h2><p>{selectedTaskIds.size > 0 ? `${String(selectedTaskIds.size)} ${selectedTaskIds.size === 1 ? t("filters.selected") : t("filters.selectedPlural")}` : t("table.scheduleHint")}</p></div>
-        {selectedTaskIds.size === 0 ? null : (
-          <div className="bulk-task-actions" role="group" aria-label={language === "en" ? "Selected task actions" : "Ações nas tarefas selecionadas"}>
-            <span>{selectedEditableTasks.length === selectedTaskIds.size ? `${String(selectedEditableTasks.length)} ${language === "en" ? "editable" : `editável${selectedEditableTasks.length === 1 ? "" : "is"}`}` : language === "en" ? `${String(selectedEditableTasks.length)} of ${String(selectedTaskIds.size)} editable` : `${String(selectedEditableTasks.length)} de ${String(selectedTaskIds.size)} editáveis`}</span>
-            <button type="button" disabled={disabled || selectedEditableTasks.length === 0} aria-keyshortcuts="Control+Shift+L" onClick={() => { void setSelectedSchedulingMode("MANUAL"); }}>🔒 {language === "en" ? "Lock dates" : "Travar datas"}</button>
-            <button type="button" disabled={disabled || selectedEditableTasks.length === 0} onClick={() => { void setSelectedSchedulingMode("AUTO"); }}>🔓 {language === "en" ? "Unlock dates" : "Destravar datas"}</button>
-            <button type="button" onClick={() => { setSelectedTaskIds(new Set()); }}>{language === "en" ? "Clear selection" : "Limpar seleção"}</button>
-          </div>
-        )}
+        <div className="task-toolbar-heading">
+          <h2 id="task-table-title">{t("table.title")}</h2>
+          {selectedTaskIds.size === 0 ? <p>{t("table.scheduleHint")}</p> : (
+            <div className="bulk-task-actions" role="group" aria-label={language === "en" ? "Selected task actions" : "Ações nas tarefas selecionadas"}>
+              <strong>{`${String(selectedTaskIds.size)} ${selectedTaskIds.size === 1 ? t("filters.selected") : t("filters.selectedPlural")}`}</strong>
+              <span className="bulk-task-editable">{selectedEditableTasks.length === selectedTaskIds.size ? `${String(selectedEditableTasks.length)} ${language === "en" ? "editable" : `editável${selectedEditableTasks.length === 1 ? "" : "is"}`}` : language === "en" ? `${String(selectedEditableTasks.length)} of ${String(selectedTaskIds.size)} editable` : `${String(selectedEditableTasks.length)} de ${String(selectedTaskIds.size)} editáveis`}</span>
+              <button type="button" disabled={disabled || selectedEditableTasks.length === 0} aria-keyshortcuts="Control+Shift+L" onClick={() => { void setSelectedSchedulingMode("MANUAL"); }}>🔒 {language === "en" ? "Lock dates" : "Travar datas"}</button>
+              <button type="button" disabled={disabled || selectedEditableTasks.length === 0} onClick={() => { void setSelectedSchedulingMode("AUTO"); }}>🔓 {language === "en" ? "Unlock dates" : "Destravar datas"}</button>
+              <button type="button" onClick={() => { setSelectedTaskIds(new Set()); }}>{language === "en" ? "Clear selection" : "Limpar seleção"}</button>
+            </div>
+          )}
+        </div>
         <form className="quick-task-form" onSubmit={(event) => { void handleCreate(event); }}>
-          <label className="sr-only" htmlFor="quick-task-title">{t("table.newTaskLabel")}</label><input id="quick-task-title" ref={titleInput} required placeholder={newParentId === null ? t("table.newTask") : t("table.newSubtask")} value={newTitle} disabled={disabled} onChange={(event) => { setNewTitle(event.target.value); }} />
-          <label className="sr-only" htmlFor="quick-task-parent">{t("table.parentTask")}</label><select id="quick-task-parent" value={newParentId ?? ""} disabled={disabled} onChange={(event) => { setNewParentId(event.target.value || null); }}><option value="">{t("table.noParentTask")}</option>{tasks.filter((task) => canTaskHaveChild(tasks, task.id)).map((task) => <option value={task.id} key={task.id}>{taskOutlineLabel(task, outlineNumbers)}{dependencyTaskIds.has(task.id) ? " — dependências serão revisadas" : ""}</option>)}</select>
-          <button className="primary-button" type="submit" disabled={disabled}>{t("table.add")}</button>
+          <label className="sr-only" htmlFor="quick-task-title">{t("table.newTaskLabel")}</label><input id="quick-task-title" ref={titleInput} required placeholder={activeParentId === null ? t("table.newTask") : t("table.newSubtask")} value={newTitle} disabled={disabled} onChange={(event) => { setNewTitle(event.target.value); }} />
+          <label className="sr-only" htmlFor="quick-task-parent">{t("table.parentTask")}</label><select id="quick-task-parent" value={activeParentId ?? ""} disabled={disabled} onChange={(event) => { setNewParentId(event.target.value || null); }}><option value="">{t("table.noParentTask")}</option>{tasks.filter((task) => canTaskHaveChild(tasks, task.id)).map((task) => <option value={task.id} key={task.id}>{taskOutlineLabel(task, outlineNumbers)}{dependencyTaskIds.has(task.id) ? ` — ${t("table.parentDependenciesReviewed")}` : ""}</option>)}</select>
+          <button className="primary-button" type="submit" disabled={disabled}><span className="add-sign" aria-hidden="true">+</span>{t("table.addTask")}</button>
         </form>
       </div>
       {conflicts.length > 0 ? <div className="schedule-conflict-summary" role="status"><strong>{conflicts.length} {language === "en" ? `scheduling conflict${conflicts.length === 1 ? "" : "s"}` : conflicts.length === 1 ? "conflito de agendamento" : "conflitos de agendamento"}</strong><span>{language === "en" ? "Manual tasks were preserved. Open the corresponding row to review the indicated minimum date." : "Tarefas manuais foram preservadas. Abra a linha correspondente para revisar a data mínima indicada."}</span></div> : null}
@@ -1727,7 +1740,7 @@ export function TaskTable({
             </tr>
           </thead>
           <tbody>
-            {visibleTasks.length === 0 ? <tr><td className="empty-table" colSpan={showBaselineColumns ? 17 : 14}><strong>{tasks.length === 0 ? t("table.noTasks") : t("table.noMatchingTasks")}</strong><span>{tasks.length === 0 ? t("table.startHint") : t("table.adjustFilters")}</span></td></tr> : visibleTasks.map((row) => {
+            {visibleTasks.length === 0 ? <tr><td className="empty-table" colSpan={showBaselineColumns ? 17 : 14}><strong>{tasks.length === 0 ? t("table.noTasks") : t("table.noMatchingTasks")}</strong><span>{tasks.length === 0 ? t("table.startHint") : t("table.adjustFilters")}</span>{tasks.length === 0 ? <button className="primary-button" type="button" disabled={disabled} onClick={() => { titleInput.current?.focus(); }}><span className="add-sign" aria-hidden="true">+</span>{t("table.createFirstTask")}</button> : null}</td></tr> : visibleTasks.map((row) => {
               const siblings = tasks.filter((task) => task.projectId === row.task.projectId && task.parentId === row.task.parentId).sort((left, right) => left.position - right.position || left.createdAt.localeCompare(right.createdAt));
               const siblingIndex = siblings.findIndex((task) => task.id === row.task.id);
               return <TaskRow key={row.task.id} row={row} outlineNumber={outlineNumbers.get(row.task.id) ?? ""} outlineNumbers={outlineNumbers} tasks={tasks} calendars={calendars} projectCalendarId={projectCalendarId} dependencies={dependencies} conflicts={conflicts} baselineTask={baselineTasks.find((task) => task.taskId === row.task.id) ?? null} criticality={criticalityByTaskId.get(row.task.id) ?? null} showBaselineColumns={showBaselineColumns} todayDate={todayDate} disabled={disabled} selected={selectedTaskIds.has(row.task.id)} expanded={effectiveExpandedIds.has(row.task.id)} canMoveUp={siblingIndex > 0} canMoveDown={siblingIndex >= 0 && siblingIndex < siblings.length - 1} onSelect={(selected) => { setSelectedTaskIds((current) => { const next = new Set(current); if (selected) next.add(row.task.id); else next.delete(row.task.id); return next; }); }} onToggleExpanded={() => { setExpandedTaskIds((current) => { const next = new Set(current); if (next.has(row.task.id)) next.delete(row.task.id); else next.add(row.task.id); return next; }); }} onPrepareSubtask={() => { prepareSubtask(row.task.id); }} onSave={onSave} onMove={(direction) => { void onMove(row.task.id, direction); }} onCreateDependencies={onCreateDependencies} onSaveDependencies={onSaveDependencies} onDeleteDependency={onDeleteDependency} onDeleteDependencies={onDeleteDependencies} onDuplicate={(includeDescendants) => { void onDuplicate(row.task.id, includeDescendants).then((copy) => { if (copy !== null && includeDescendants) setExpandedTaskIds((current) => new Set([...current, copy.id])); }); }} onPrepareTemplate={() => { prepareTemplate(row.task); }} onDelete={() => { if (window.confirm(language === "en" ? `Delete “${row.task.title}” and all its subtasks? You can undo this while the app remains open.` : `Excluir “${row.task.title}” e todas as suas subtarefas? Você poderá desfazer esta operação enquanto o aplicativo permanecer aberto.`)) void onDelete(row.task.id); }} />;

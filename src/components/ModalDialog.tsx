@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 
 const FOCUSABLE_SELECTOR = [
   "button:not([disabled])",
@@ -17,6 +17,8 @@ interface ModalDialogProps {
   readonly role?: "dialog" | "alertdialog";
   readonly backdropClassName?: string;
   readonly closeDisabled?: boolean;
+  /** Posição explícita, para diálogos ancorados a uma área da tela. */
+  readonly style?: CSSProperties;
   readonly onClose: () => void;
 }
 
@@ -28,9 +30,11 @@ export function ModalDialog({
   role = "dialog",
   backdropClassName = "modal-backdrop",
   closeDisabled = false,
+  style,
   onClose,
 }: ModalDialogProps) {
   const dialogRef = useRef<HTMLElement>(null);
+  const pressStartedOnBackdrop = useRef(false);
 
   useEffect(() => {
     const previouslyFocused = document.activeElement instanceof HTMLElement
@@ -76,7 +80,20 @@ export function ModalDialog({
   };
 
   return (
-    <div className={backdropClassName} role="presentation">
+    <div
+      className={backdropClassName}
+      role="presentation"
+      onPointerDown={(event: PointerEvent<HTMLDivElement>) => {
+        pressStartedOnBackdrop.current = event.target === event.currentTarget;
+      }}
+      onClick={(event: MouseEvent<HTMLDivElement>) => {
+        // Fecha só quando o clique começa e termina no fundo: arrastar uma
+        // seleção de texto para fora do diálogo não o fecha.
+        const outside = pressStartedOnBackdrop.current && event.target === event.currentTarget;
+        pressStartedOnBackdrop.current = false;
+        if (outside && !closeDisabled) onClose();
+      }}
+    >
       <section
         ref={dialogRef}
         className={className}
@@ -85,6 +102,7 @@ export function ModalDialog({
         aria-labelledby={labelledBy}
         {...(describedBy === undefined ? {} : { "aria-describedby": describedBy })}
         tabIndex={-1}
+        {...(style === undefined ? {} : { style })}
         onKeyDown={handleKeyDown}
       >
         {children}

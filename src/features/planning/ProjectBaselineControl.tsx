@@ -1,6 +1,7 @@
-import { useMemo, useState, type SyntheticEvent } from "react";
+import { useCallback, useMemo, useRef, useState, type SyntheticEvent } from "react";
 
 import { ModalDialog } from "../../components/ModalDialog";
+import { useDismissOnOutside } from "../../components/use-dismiss-on-outside";
 import type { BaselineTask, ProjectBaseline } from "../../domain/planning/baseline";
 import type { Task } from "../../domain/tasks/task";
 import { useLanguage } from "../../i18n/language";
@@ -36,6 +37,10 @@ export function ProjectBaselineControl({
   const [name, setName] = useState(() => t("baseline.defaultName"));
   const [busy, setBusy] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
+  const controlRef = useRef<HTMLDivElement>(null);
+  const historyInsideRefs = useMemo(() => [controlRef], []);
+  const closeHistory = useCallback(() => { setShowHistory(false); }, []);
+  useDismissOnOutside(historyInsideRefs, showHistory, closeHistory);
   const scheduledCount = useMemo(
     () => tasks.filter((task) => task.startDate !== null).length,
     [tasks],
@@ -53,7 +58,7 @@ export function ProjectBaselineControl({
   };
 
   return (
-    <div className="baseline-control">
+    <div ref={controlRef} className="baseline-control">
       {activeBaseline === null ? (
         <span className="baseline-status">{t("baseline.none")}</span>
       ) : (

@@ -5,6 +5,8 @@ import { useLanguage } from "../../i18n/language";
 
 interface ProjectSidebarProps {
   readonly collapsed: boolean;
+  /** Incrementado por quem pede para abrir o formulário de novo projeto. */
+  readonly createRequest?: number;
   readonly projects: readonly Project[];
   readonly selectedProjectId: string | null;
   readonly disabled: boolean;
@@ -26,6 +28,7 @@ interface ProjectContextMenu {
 
 export function ProjectSidebar({
   collapsed,
+  createRequest = 0,
   projects,
   selectedProjectId,
   disabled,
@@ -37,6 +40,11 @@ export function ProjectSidebar({
 }: ProjectSidebarProps) {
   const { language, projectStatusLabel, t } = useLanguage();
   const [showCreateForm, setShowCreateForm] = useState(false);
+  const [handledCreateRequest, setHandledCreateRequest] = useState(createRequest);
+  if (createRequest !== handledCreateRequest) {
+    setHandledCreateRequest(createRequest);
+    setShowCreateForm(true);
+  }
   const [showArchived, setShowArchived] = useState(false);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");

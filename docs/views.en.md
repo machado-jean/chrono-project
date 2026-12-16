@@ -7,7 +7,9 @@ view-specific persistent entities.
 ## Shared filters
 
 Filters are controlled by main composition and remain active while switching
-among all three views. The same state lets PDF export respect exactly visible
+among all three views. Text search is always visible; other criteria sit in a
+panel opened by **+ Filters**, which shows the active count and whose
+open/collapsed choice is remembered in local storage. The same state lets PDF export respect exactly visible
 tasks. Minimum set covers:
 
 - title, code, description, assignee, tags, and notes text;
@@ -86,6 +88,9 @@ Invalid drafts are never silently autosaved.
 
 ## Kanban
 
+Kanban and Gantt do not create tasks directly: **+ New task** opens the Table
+with the new task field focused, so creation follows one validated flow.
+
 Five initial columns represent domain statuses. A card changes status by Pointer
 Events drag or **Status** selector. Both call Table’s `onSave`, so change is
 validated, persisted, and immediately reflected everywhere.
@@ -99,7 +104,7 @@ pattern, closes with Escape, and the selector remains permanent alternative.
 
 ## Gantt
 
-Gantt uses SVAR React Gantt 2.7.1 under [ADR 013](decisions/013-svar-react-gantt.en.md).
+Gantt uses SVAR React Gantt 2.8.5 under [ADR 013](decisions/013-svar-react-gantt.en.md).
 Wheel over any graph area scrolls activities vertically. A native persistent
 horizontal timeline bar stays visible at its base, synchronised with graph and
 equivalent to Table, without moving inspector.

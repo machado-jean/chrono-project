@@ -54,12 +54,20 @@ dense projects.
   **Save** appears only with pending change.
 - Reordering/actions share one horizontal strip. Visual-code help is focusable
   and associated with explanation. Filter count uses non-interruptive live
-  announcement.
+  announcement; **+ Filters** exposes `aria-expanded` and the active-filter count.
 - Table, Kanban, Gantt tabs support arrows, Home, End. Top menus Escape-close
   back to menu title. **Help > Keyboard shortcuts** and `Ctrl+/` list only
   actually available commands. Task details Escape-collapse to same-row button.
 - Modals move focus to safe action, trap Tab/Shift+Tab, Escape-close where
-  allowed, and restore invoking focus. Destructive restore confirmation starts
+  allowed, and restore invoking focus. Windows opened over the interface close
+  on an outside click: menus, context menus, the **Assignee** filter list, the
+  Gantt **Options** panel, baseline history, and dialogs. For dialogs the click
+  must start and end on the backdrop, so dragging a text selection does not
+  close them, and busy dialogs stay open.
+- The getting started guide is a focus-trapped dialog: Escape, an outside
+  click, or **Skip guide** ends it; focus starts on **Next**, and each step
+  states its position (“Step 2 of 7”). The highlighted area is named in the
+  card text, not conveyed by colour alone. Destructive restore confirmation starts
   at **Cancel**.
 - Kanban retains **Status** selector as drag alternative, announces saving, uses
   `DD/MM/YYYY`, highlights drop destination, and validates dedicated Pointer
@@ -75,7 +83,8 @@ dense projects.
   count. Gantt Undo/Redo joins unified Table/Kanban/Gantt history via `Ctrl+Z`
   and `Ctrl+Shift+Z`; text fields retain native undo.
 - Unsaved row uses amber fileting and discrete task-cell highlight, never whole
-  error-painted table. Bulk selection has named lock/unlock controls and
+  error-painted table. Bulk selection has named lock/unlock controls on the line
+  below the Table title, without changing the toolbar height, and
   `Ctrl+Shift+L` outside editable fields.
 - Summary-predecessor relation opens impact preview with focus trap, Escape,
   and text old/new dates. Predecessor selector has named search, checkboxes,

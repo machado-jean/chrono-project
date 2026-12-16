@@ -46,4 +46,22 @@ describe("ModalDialog", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
   });
+
+  it("fecha ao clicar no fundo, mas não ao arrastar uma seleção para fora", () => {
+    render(<DialogHarness />);
+    fireEvent.click(screen.getByRole("button", { name: "Abrir diálogo" }));
+    const dialog = screen.getByRole("dialog", { name: "Confirmar operação" });
+    const backdrop = dialog.parentElement as HTMLElement;
+
+    fireEvent.pointerDown(dialog);
+    fireEvent.click(backdrop);
+    expect(screen.getByRole("dialog", { name: "Confirmar operação" })).toBeInTheDocument();
+
+    fireEvent.click(dialog);
+    expect(screen.getByRole("dialog", { name: "Confirmar operação" })).toBeInTheDocument();
+
+    fireEvent.pointerDown(backdrop);
+    fireEvent.click(backdrop);
+    expect(screen.queryByRole("dialog", { name: "Confirmar operação" })).not.toBeInTheDocument();
+  });
 });

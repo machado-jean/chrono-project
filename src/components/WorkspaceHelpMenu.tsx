@@ -23,10 +23,11 @@ function checkForUpdatesAtStartup(): Promise<Update | null> {
 }
 
 interface WorkspaceHelpMenuProps {
+  readonly onOpenGuide?: () => void;
   readonly automatic?: boolean;
 }
 
-export function WorkspaceHelpMenu({ automatic = true }: WorkspaceHelpMenuProps) {
+export function WorkspaceHelpMenu({ automatic = true, onOpenGuide }: WorkspaceHelpMenuProps) {
   const { language, t } = useLanguage();
   const english = language === "en";
   const [appVersion, setAppVersion] = useState(packagedVersion);
@@ -169,6 +170,17 @@ export function WorkspaceHelpMenu({ automatic = true }: WorkspaceHelpMenuProps) 
         <p>{t("help.tableGuide")}</p>
         <p>{t("help.viewsGuide")}</p>
         <p>{t("help.calendarGuide")}</p>
+        <button
+          className="shortcuts-menu-button guide-menu-button"
+          type="button"
+          onClick={(event) => {
+            const menu = event.currentTarget.closest("details");
+            if (menu !== null) menu.open = false;
+            onOpenGuide?.();
+          }}
+        >
+          {t("help.guide")}
+        </button>
         <button
           className="shortcuts-menu-button"
           type="button"

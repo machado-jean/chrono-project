@@ -652,13 +652,73 @@ describe("aplicação Chrono Project", () => {
     expect(repository.projects).toHaveLength(1);
   });
 
+  it("abre o guia de primeiros passos na primeira abertura e lembra quando é pulado", async () => {
+    window.localStorage.removeItem("chrono-project.guide-seen");
+    render(<App repository={new MemoryWorkspaceRepository({ projects: [project()] })} />);
+
+    const guide = await screen.findByRole("dialog", { name: "Bem-vindo ao Chrono Project" });
+    expect(within(guide).getByText(/Passo 1 de 7/)).toBeVisible();
+    fireEvent.click(within(guide).getByRole("button", { name: "Próximo" }));
+    fireEvent.click(within(screen.getByRole("dialog", { name: "Projetos" })).getByRole("button", { name: "Próximo" }));
+    const newTaskStep = screen.getByRole("dialog", { name: "Nova tarefa" });
+    expect(within(newTaskStep).getByText(/Passo 3 de 7/)).toBeVisible();
+    fireEvent.click(within(newTaskStep).getByRole("button", { name: "Voltar" }));
+    fireEvent.click(within(screen.getByRole("dialog", { name: "Projetos" })).getByRole("button", { name: "Pular guia" }));
+
+    expect(screen.queryByRole("dialog", { name: /Projetos|Bem-vindo/ })).not.toBeInTheDocument();
+    expect(window.localStorage.getItem("chrono-project.guide-seen")).toBe("true");
+  });
+
+  it("reabre o guia pelo menu Ajuda e o conclui no último passo", async () => {
+    render(<App repository={new MemoryWorkspaceRepository({ projects: [project()] })} />);
+    await screen.findByRole("heading", { name: "Tabela de tarefas" });
+    expect(screen.queryByRole("dialog", { name: "Bem-vindo ao Chrono Project" })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByText("Ajuda"));
+    fireEvent.click(screen.getByRole("button", { name: "Guia de primeiros passos" }));
+    expect(await screen.findByRole("dialog", { name: "Bem-vindo ao Chrono Project" })).toBeVisible();
+    for (let step = 0; step < 6; step += 1) {
+      fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Próximo" }));
+    }
+    const lastStep = screen.getByRole("dialog", { name: "Menus" });
+    expect(within(lastStep).queryByRole("button", { name: "Pular guia" })).not.toBeInTheDocument();
+    fireEvent.click(within(lastStep).getByRole("button", { name: "Concluir" }));
+    expect(screen.queryByRole("dialog", { name: "Menus" })).not.toBeInTheDocument();
+  });
+
+  it("leva da tela inicial ao formulário de novo projeto", async () => {
+    render(<App repository={new MemoryWorkspaceRepository()} />);
+    await screen.findByRole("heading", { name: "Organize seu primeiro projeto" });
+    expect(screen.queryByLabelText("Nome")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Criar primeiro projeto" }));
+    expect(screen.getByLabelText("Nome")).toBeVisible();
+  });
+
+  it("leva ao campo de nova tarefa a partir do projeto vazio, do Kanban e do Gantt", async () => {
+    render(<App repository={new MemoryWorkspaceRepository({ projects: [project()] })} />);
+    const quickTask = await screen.findByLabelText("Título da nova tarefa");
+    expect(screen.getByText("Nenhuma tarefa ainda.")).toBeVisible();
+
+    fireEvent.click(screen.getByRole("button", { name: "Criar primeira tarefa" }));
+    expect(quickTask).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Kanban" }));
+    fireEvent.click(screen.getByRole("button", { name: "Nova tarefa" }));
+    expect(await screen.findByLabelText("Título da nova tarefa")).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("tab", { name: "Gantt" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Nova tarefa" }));
+    expect(await screen.findByLabelText("Título da nova tarefa")).toHaveFocus();
+  });
+
   it("cria e edita uma tarefa na tabela", async () => {
     const repository = new MemoryWorkspaceRepository({ projects: [project()] });
     render(<App repository={repository} />);
 
     const quickTask = await screen.findByLabelText("Título da nova tarefa");
     fireEvent.change(quickTask, { target: { value: "Validar escopo" } });
-    fireEvent.click(screen.getByRole("button", { name: "Adicionar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Adicionar tarefa" }));
 
     const title = await screen.findByLabelText("Título da tarefa");
     fireEvent.change(title, { target: { value: "Validar escopo aprovado" } });
@@ -1222,6 +1282,7 @@ describe("aplicação Chrono Project", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("permissão negada");
     expect(projectName).toHaveFocus();
 
+    fireEvent.click(screen.getByRole("button", { name: /^Filtros/ }));
     const dateFilter = screen.getByLabelText("De");
     fireEvent.contextMenu(dateFilter, { clientX: 260, clientY: 200 });
     const dateMenu = screen.getByRole("menu", { name: "Edição de campo" });
@@ -1645,7 +1706,7 @@ describe("aplicação Chrono Project", () => {
     expect(summaryRow).not.toBeNull();
     fireEvent.click(within(summaryRow as HTMLElement).getByRole("button", { name: "+ Subtarefa" }));
     fireEvent.change(screen.getByPlaceholderText("Nova subtarefa"), { target: { value: "Etapa 1.6" } });
-    fireEvent.click(screen.getByRole("button", { name: "Adicionar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Adicionar tarefa" }));
 
     await waitFor(() => { expect(repository.tasks.some(({ title }) => title === "Etapa 1.6")).toBe(true); });
     expect(screen.queryByRole("dialog", { name: "Transformar em tarefa-resumo?" })).not.toBeInTheDocument();
@@ -1856,7 +1917,24 @@ describe("aplicação Chrono Project", () => {
     render(<App repository={repository} />);
 
     expect(await screen.findByDisplayValue("Desenvolver interface")).toBeVisible();
+    const filtersToggle = screen.getByRole("button", { name: /^Filtros/ });
+    expect(filtersToggle).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByLabelText("Tag")).not.toBeInTheDocument();
+    fireEvent.click(filtersToggle);
+    expect(filtersToggle).toHaveAttribute("aria-expanded", "true");
+    expect(window.localStorage.getItem("chrono-project.filters-expanded")).toBe("true");
     fireEvent.change(screen.getByLabelText("Tag"), { target: { value: "frontend" } });
+    expect(screen.getByText("1 de 2 tarefas")).toBeVisible();
+    expect(screen.getByLabelText("1 filtros ativos")).toBeVisible();
+    const assigneeSummary = screen.getByText("Todos", { selector: ".filter-multi summary" });
+    const assigneeList = assigneeSummary.closest("details") as HTMLDetailsElement;
+    fireEvent.click(assigneeSummary);
+    assigneeList.open = true;
+    fireEvent(assigneeList, new Event("toggle"));
+    fireEvent.pointerDown(document.body);
+    expect(assigneeList.open).toBe(false);
+    fireEvent.click(filtersToggle);
+    expect(screen.queryByLabelText("Tag")).not.toBeInTheDocument();
     expect(screen.getByText("1 de 2 tarefas")).toBeVisible();
     expect(screen.queryByDisplayValue("Escrever manual")).not.toBeInTheDocument();
 
@@ -1867,6 +1945,10 @@ describe("aplicação Chrono Project", () => {
     fireEvent.click(screen.getByRole("tab", { name: "Gantt" }));
     expect(await screen.findByTestId("svar-gantt")).toHaveTextContent("Desenvolver interface");
     expect(screen.getByTestId("svar-gantt")).not.toHaveTextContent("Escrever manual");
+
+    fireEvent.click(screen.getByRole("button", { name: "Limpar filtros" }));
+    expect(screen.getByText("2 de 2 tarefas")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Limpar filtros" })).not.toBeInTheDocument();
   });
 
   it("edita cronograma com segurança pelo inspetor do Gantt", async () => {
@@ -1980,6 +2062,12 @@ describe("aplicação Chrono Project", () => {
     fireEvent.click(screen.getByRole("button", { name: "Opções" }));
     expect(screen.getByLabelText("Legenda do Gantt")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Foco" })).not.toBeInTheDocument();
+    expect(screen.getByText(/barra inferior para navegar pelas datas/i)).toBeVisible();
+    fireEvent.pointerDown(screen.getByLabelText("Nome do projeto"));
+    expect(screen.queryByText(/barra inferior para navegar pelas datas/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Opções" }));
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(screen.queryByText(/barra inferior para navegar pelas datas/i)).not.toBeInTheDocument();
   });
 
   it("move uma tarefa livre pelo evento visual do Gantt", async () => {
@@ -2481,7 +2569,7 @@ describe("aplicação Chrono Project", () => {
     expect(predecessorRow).not.toBeNull();
     fireEvent.click(within(predecessorRow as HTMLElement).getByRole("button", { name: "+ Subtarefa" }));
     fireEvent.change(screen.getByPlaceholderText("Nova subtarefa"), { target: { value: "Detalhar plano" } });
-    fireEvent.click(screen.getByRole("button", { name: "Adicionar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Adicionar tarefa" }));
     const dialog = screen.getByRole("dialog", { name: "Transformar em tarefa-resumo?" });
     fireEvent.click(within(dialog).getByRole("button", { name: "Transferir para a nova subtarefa" }));
 
@@ -2490,6 +2578,31 @@ describe("aplicação Chrono Project", () => {
     expect(child).toBeDefined();
     expect(repository.dependencies[0]?.predecessorId).toBe(child?.id);
     expect(repository.dependencies[0]?.successorId).toBe(successor.id);
+  });
+
+  it("esquece a tarefa-pai escolhida na criação rápida quando ela é excluída", async () => {
+    const first = scheduledTask(TASK_ID, "Planejamento", "2026-09-10");
+    const second = scheduledTask(SECOND_TASK_ID, "Execução", "2026-09-11", { position: 1 });
+    const repository = new MemoryWorkspaceRepository({ projects: [project()], tasks: [first, second] });
+    render(<App repository={repository} />);
+
+    const secondRow = (await screen.findByDisplayValue("Execução")).closest("tr");
+    expect(secondRow).not.toBeNull();
+    fireEvent.click(within(secondRow as HTMLElement).getByRole("button", { name: "+ Subtarefa" }));
+    expect(screen.getByPlaceholderText("Nova subtarefa")).toBeVisible();
+
+    vi.spyOn(window, "confirm").mockReturnValueOnce(true);
+    fireEvent.contextMenu(secondRow as HTMLElement, { clientX: 320, clientY: 240 });
+    fireEvent.click(within(screen.getByRole("menu", { name: "Ações de Execução" })).getByRole("menuitem", { name: "Excluir tarefa…" }));
+    await waitFor(() => { expect(repository.tasks).toHaveLength(1); });
+
+    const title = await screen.findByPlaceholderText("Nova tarefa");
+    expect(screen.getByLabelText("Tarefa-pai")).toHaveValue("");
+    fireEvent.change(title, { target: { value: "Revisão" } });
+    fireEvent.click(screen.getByRole("button", { name: "Adicionar tarefa" }));
+
+    await waitFor(() => { expect(repository.tasks).toHaveLength(2); });
+    expect(repository.tasks.find((task) => task.title === "Revisão")?.parentId).toBeNull();
   });
 
   it("permite manter uma dependência de saída ao transformar a predecessora em resumo", async () => {
@@ -2507,7 +2620,7 @@ describe("aplicação Chrono Project", () => {
     expect(predecessorRow).not.toBeNull();
     fireEvent.click(within(predecessorRow as HTMLElement).getByRole("button", { name: "+ Subtarefa" }));
     fireEvent.change(screen.getByPlaceholderText("Nova subtarefa"), { target: { value: "Detalhar plano" } });
-    fireEvent.click(screen.getByRole("button", { name: "Adicionar" }));
+    fireEvent.click(screen.getByRole("button", { name: "Adicionar tarefa" }));
     const dialog = screen.getByRole("dialog", { name: "Transformar em tarefa-resumo?" });
     fireEvent.click(within(dialog).getByRole("button", { name: "Manter no novo resumo" }));
 
