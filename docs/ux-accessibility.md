@@ -74,6 +74,15 @@ largura mínima, escalas do Windows e legibilidade com projetos densos.
   **+ Filtros** informa `aria-expanded` e o número de filtros ativos.
 - As abas Tabela, Kanban e Gantt preservam navegação por setas, `Home` e `End`.
 - Menus superiores fecham com `Esc` e devolvem o foco ao título do menu.
+- Janelas que abrem sobre a interface fecham ao clicar fora delas: menus,
+  menus de contexto, a lista **Responsável** dos filtros, o painel **Opções** do
+  Gantt, o histórico do plano de referência e os diálogos. Nos diálogos, o
+  clique precisa começar e terminar no fundo, para que arrastar uma seleção de
+  texto não feche a janela; diálogos ocupados com uma operação não fecham.
+- O guia de primeiros passos é um diálogo com foco preso: `Esc`, clique fora
+  ou **Pular guia** o encerram, o foco começa em **Próximo** e cada passo
+  informa sua posição (“Passo 2 de 7”). A área destacada não depende só de cor:
+  o texto do cartão nomeia a região.
 - O menu **Ajuda > Atalhos de teclado**, também acessível por `Ctrl+/`, reúne
   somente comandos realmente disponíveis na aplicação.
 - Os detalhes de uma tarefa podem ser recolhidos com `Esc`; o foco retorna ao

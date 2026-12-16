@@ -10,6 +10,20 @@ items; the historical note is [v0.4.0.en.md](v0.4.0.en.md).
   while the field still read "New subtask" and creation failed because it
   pointed at a task that no longer existed.
 
+## New
+
+- **Getting started guide:** on first launch, seven steps highlight projects,
+  new task, Table, views, filters, and menus. It can be skipped and reviewed
+  under **Help > Getting started guide**. Users updating from an earlier version
+  also see it once.
+- **Creating tasks is clearer:** the start screen gains **Create first
+  project**; an empty project shows **Create first task**; the form button now
+  reads **+ Add task**; and Kanban and Gantt gain **+ New task**, which opens
+  the Table with the field ready for typing.
+- **Clicking outside closes:** dialogs, the Gantt **Options** panel, baseline
+  history, and the **Assignee** filter list close on an outside click, as menus
+  already did.
+
 ## Interface improvements
 
 - Find and filter: text search is always visible and the other filters open
@@ -21,8 +35,8 @@ items; the historical note is [v0.4.0.en.md](v0.4.0.en.md).
   the toolbar and pushed the table down by 5 to 62 px depending on width.
 - The **Assignee** filter label and value now match the size of the other
   fields.
-- The "dependencies will be reviewed" note in the parent selector is now
-  translated when the app is in English.
+- The "dependencies will be reviewed" note in the parent selector and the
+  Kanban task count are now translated when the app is in English.
 
 ## Scope not yet confirmed
 

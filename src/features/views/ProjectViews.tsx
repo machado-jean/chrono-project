@@ -25,6 +25,10 @@ const TaskGantt = lazy(async () => {
 
 interface ProjectViewsProps {
   readonly activeView: ProjectView;
+  /** Incrementado para levar o foco ao campo de nova tarefa da Tabela. */
+  readonly newTaskRequest?: number;
+  /** Pedido de criar tarefa vindo do Kanban ou do Gantt. */
+  readonly onRequestNewTask?: () => void;
   readonly project: Project;
   readonly tasks: readonly Task[];
   readonly calendars: readonly Calendar[];
@@ -142,6 +146,8 @@ export function ProjectViewRail({ activeView, disabled = false, onViewChange }: 
 
 export function ProjectViews({
   activeView,
+  newTaskRequest = 0,
+  onRequestNewTask,
   project,
   tasks,
   calendars,
@@ -225,6 +231,7 @@ export function ProjectViews({
           <ViewErrorBoundary language={language} viewName={language === "en" ? "the task table" : "a tabela de tarefas"}>
             <TaskTable
               tasks={tasks}
+              focusNewTaskRequest={newTaskRequest}
               {...(filtersActive ? { visibleTaskIds } : {})}
               calendars={calendars}
               projectCalendarId={projectCalendarId}
@@ -251,6 +258,7 @@ export function ProjectViews({
           <ViewErrorBoundary language={language} viewName={language === "en" ? "the Kanban board" : "o quadro Kanban"}>
             <TaskKanban
               tasks={matchingTasks}
+              {...(onRequestNewTask === undefined ? {} : { onRequestNewTask })}
               allProjectTasks={tasks}
               dependencies={dependencies}
               disabled={disabled}
@@ -265,6 +273,7 @@ export function ProjectViews({
             <Suspense fallback={<div className="view-loading" role="status">{language === "en" ? "Loading Gantt chart…" : "Carregando o gráfico de Gantt…"}</div>}>
               <TaskGantt
                 key={project.id}
+                {...(onRequestNewTask === undefined ? {} : { onRequestNewTask })}
                 tasks={ganttTasks}
                 allProjectTasks={tasks}
                 calendars={calendars}

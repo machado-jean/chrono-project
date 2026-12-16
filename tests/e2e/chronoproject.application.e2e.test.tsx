@@ -36,7 +36,7 @@ function taskRow(title: string): HTMLTableRowElement {
 async function createTask(title: string, parentLabel?: string): Promise<void> {
   if (parentLabel !== undefined) fireEvent.change(screen.getByLabelText("Tarefa-pai"), { target: { value: parentLabel } });
   fireEvent.change(screen.getByLabelText("Título da nova tarefa"), { target: { value: title } });
-  fireEvent.click(screen.getByRole("button", { name: "Adicionar" }));
+  fireEvent.click(screen.getByRole("button", { name: "Adicionar tarefa" }));
   await screen.findByDisplayValue(title);
 }
 

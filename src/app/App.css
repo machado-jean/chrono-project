@@ -2553,3 +2553,34 @@ body,
 .task-toolbar .bulk-task-actions button:disabled { color: var(--text-chrono-muted); cursor: default; }
 .task-toolbar .bulk-task-actions button:focus-visible { outline: 2px solid var(--line-chrono-focus); outline-offset: 1px; }
 .task-toolbar p { height: 17px; line-height: 17px; }
+
+/* Guia de primeiros passos: destaca uma área por vez com um cartão ancorado. */
+.onboarding-backdrop { position: fixed; z-index: 400; inset: 0; background: transparent; }
+.onboarding-backdrop.dimmed { background: rgb(18 36 43 / 52%); }
+.onboarding-spotlight { position: fixed; z-index: 399; border: 2px solid var(--line-chrono-brass); border-radius: 3px; box-shadow: 0 0 0 9999px rgb(18 36 43 / 52%); pointer-events: none; transition: top .18s ease, left .18s ease, width .18s ease, height .18s ease; }
+.onboarding-card { position: fixed; padding: 16px 18px 14px; color: var(--text-chrono-text); background: var(--bg-neutral-100); border: 1px solid var(--line-chrono-divider); border-top: 3px solid var(--line-chrono-brass); border-radius: 3px; box-shadow: 0 14px 34px rgb(12 24 30 / 28%); }
+.onboarding-card:focus { outline: 0; }
+.onboarding-progress { margin: 0 0 6px; color: var(--text-chrono-muted); font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.onboarding-card h2 { margin: 0 0 6px; font-size: 15px; }
+.onboarding-card #onboarding-text { margin: 0; color: var(--text-slate-30); font-size: 12px; line-height: 1.5; }
+.onboarding-dots { display: flex; gap: 5px; margin: 12px 0 10px; }
+.onboarding-dots span { width: 14px; height: 3px; background: var(--line-chrono-divider); }
+.onboarding-dots span.active { background: var(--bg-chrono-cyan); }
+.onboarding-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.onboarding-actions > div { display: flex; gap: 6px; }
+.onboarding-actions button { min-height: 30px; padding: 5px 12px; font-size: 12px; }
+.onboarding-actions .text-button { padding: 5px 0; color: var(--text-chrono-muted); }
+@media (prefers-reduced-motion: reduce) { .onboarding-spotlight { transition: none; } }
+/* Chamadas para criar o primeiro projeto e a primeira tarefa. */
+.center-state-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+.center-state-actions .primary-button { min-height: 34px; padding: 7px 16px; font-size: 13px; }
+.empty-table .primary-button { margin-top: 10px; min-height: 32px; padding: 6px 14px; }
+.add-sign { margin-right: 5px; font-weight: 700; }
+.center-state-actions .text-button { padding: 7px 4px; color: var(--text-chrono-cyan-dark); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.center-state-actions .text-button:hover { color: var(--text-chrono-text); }
+.view-new-task { min-height: 30px; padding: 5px 11px; color: var(--text-chrono-cyan-dark); background: var(--bg-neutral-100); border: 1px solid var(--line-chrono-cyan); border-radius: 2px; cursor: pointer; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.view-new-task:hover:not(:disabled) { color: var(--text-neutral-100); background: var(--bg-chrono-cyan); }
+.view-heading-actions { display: flex; align-items: center; gap: 12px; }
+.view-heading-actions > span { color: var(--text-slate-46-4); font-size: 10px; }
+.gantt-header-controls > button.view-new-task { color: var(--text-chrono-cyan-dark); background: var(--bg-neutral-100); border-color: var(--line-chrono-cyan); }
+.gantt-header-controls > button.view-new-task:hover:not(:disabled) { color: var(--text-neutral-100); background: var(--bg-chrono-cyan); }

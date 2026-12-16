@@ -11,6 +11,20 @@ publicados; a nota histórica correspondente está em
   "Sem tarefa-pai", mas o campo seguia como "Nova subtarefa" e a criação
   falhava por apontar para uma tarefa inexistente.
 
+## Novidades
+
+- **Guia de primeiros passos:** na primeira abertura, sete passos destacam
+  projetos, nova tarefa, Tabela, views, filtros e menus. Pode ser pulado e
+  revisto em **Ajuda > Guia de primeiros passos**. Quem atualizar de uma versão
+  anterior também o verá uma vez.
+- **Criar tarefas ficou mais claro:** a tela inicial ganhou **Criar primeiro
+  projeto**; um projeto vazio mostra **Criar primeira tarefa**; o botão do
+  formulário passou a **+ Adicionar tarefa**; e Kanban e Gantt ganharam
+  **+ Nova tarefa**, que abre a Tabela com o campo pronto para digitar.
+- **Clicar fora fecha:** diálogos, o painel **Opções** do Gantt, o histórico do
+  plano de referência e a lista **Responsável** dos filtros fecham ao clicar
+  fora deles, como os menus já faziam.
+
 ## Melhorias de interface
 
 - Localizar e filtrar: a busca por texto fica sempre visível e os demais
@@ -23,8 +37,8 @@ publicados; a nota histórica correspondente está em
   surgia na barra e empurrava a tabela de 5 a 62 px, conforme a largura.
 - O rótulo e o valor de **Responsável** nos filtros passam a ter o mesmo
   tamanho dos demais campos.
-- O aviso "dependências serão revisadas" no seletor de tarefa-pai agora aparece
-  traduzido com o app em inglês.
+- O aviso "dependências serão revisadas" no seletor de tarefa-pai e a contagem
+  de tarefas do Kanban agora aparecem traduzidos com o app em inglês.
 
 ## Escopo ainda não confirmado
 

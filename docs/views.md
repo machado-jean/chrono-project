@@ -120,6 +120,10 @@ pode mudar de status por arraste com Pointer Events ou pelo campo **Status**.
 Ambos chamam o mesmo `onSave` utilizado pela Tabela, portanto a alteração é
 validada, persistida e refletida imediatamente em todas as views.
 
+Kanban e Gantt não criam tarefas diretamente: o botão **+ Nova tarefa** abre a
+Tabela com o campo de nova tarefa em foco, para que a criação siga um único
+fluxo validado.
+
 Cada cartão informa caminho hierárquico, prioridade, datas, progresso,
 predecessoras, responsável e tags quando disponíveis. Tarefas-resumo aparecem
 identificadas pelo selo **Resumo** ao lado da prioridade, mas continuam sendo a
@@ -131,7 +135,7 @@ de status, duplicar e excluir. O menu reutiliza o padrão da Tabela, fecha com
 
 ## Gantt
 
-O Gantt usa SVAR React Gantt 2.7.1 conforme o [ADR 013](decisions/013-svar-react-gantt.md).
+O Gantt usa SVAR React Gantt 2.8.5 conforme o [ADR 013](decisions/013-svar-react-gantt.md).
 A roda do mouse sobre qualquer área do gráfico percorre verticalmente as
 atividades. A barra horizontal, mantida visível na base da linha do tempo,
 é uma rolagem nativa persistente, sincronizada com o gráfico e equivalente à da

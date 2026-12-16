@@ -57,6 +57,8 @@ const GANTT_CELL_HEIGHT = 48;
 
 interface TaskGanttProps {
   readonly tasks: readonly Task[];
+  /** Leva à Tabela com o campo de nova tarefa em foco. */
+  readonly onRequestNewTask?: () => void;
   readonly allProjectTasks: readonly Task[];
   readonly calendars: readonly Calendar[];
   readonly projectCalendarId: string;
@@ -193,6 +195,7 @@ function describeTaskCriticality(criticality: TaskCriticality, english: boolean)
 
 export function TaskGantt({
   tasks,
+  onRequestNewTask,
   allProjectTasks,
   calendars,
   projectCalendarId,
@@ -871,6 +874,7 @@ export function TaskGantt({
           <p className="gantt-heading-note">{t("gantt.description")}</p>
         </div>
         <div className="gantt-header-controls" aria-label={t("gantt.controls")}>
+          {onRequestNewTask === undefined ? null : <button className="view-new-task" type="button" title={t("views.newTaskHint")} disabled={disabled} onClick={onRequestNewTask}><span className="add-sign" aria-hidden="true">+</span>{t("views.newTask")}</button>}
           <button type="button" disabled={disabled || savingVisualEdit || !canUndo} onClick={() => { void restoreHistory("UNDO"); }}>{t("gantt.undo")}</button>
           <button type="button" disabled={disabled || savingVisualEdit || !canRedo} onClick={() => { void restoreHistory("REDO"); }}>{t("gantt.redo")}</button>
           <label className="gantt-scale-control">

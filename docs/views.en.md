@@ -88,6 +88,9 @@ Invalid drafts are never silently autosaved.
 
 ## Kanban
 
+Kanban and Gantt do not create tasks directly: **+ New task** opens the Table
+with the new task field focused, so creation follows one validated flow.
+
 Five initial columns represent domain statuses. A card changes status by Pointer
 Events drag or **Status** selector. Both call Table’s `onSave`, so change is
 validated, persisted, and immediately reflected everywhere.
@@ -101,7 +104,7 @@ pattern, closes with Escape, and the selector remains permanent alternative.
 
 ## Gantt
 
-Gantt uses SVAR React Gantt 2.7.1 under [ADR 013](decisions/013-svar-react-gantt.en.md).
+Gantt uses SVAR React Gantt 2.8.5 under [ADR 013](decisions/013-svar-react-gantt.en.md).
 Wheel over any graph area scrolls activities vertically. A native persistent
 horizontal timeline bar stays visible at its base, synchronised with graph and
 equivalent to Table, without moving inspector.

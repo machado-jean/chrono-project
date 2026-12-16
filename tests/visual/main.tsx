@@ -29,6 +29,9 @@ const variant = params.get("fixture") === "empty" ? "empty" : "full";
 window.localStorage.setItem("chrono-project.theme", params.get("theme") === "dark" ? "dark" : "light");
 initThemePreference();
 window.localStorage.setItem("chrono-project.language", params.get("lang") === "en" ? "en" : "pt-BR");
+// ?guide=1 mostra o guia de primeiros passos; sem o parâmetro, ele fica oculto.
+if (params.get("guide") === "1") window.localStorage.removeItem("chrono-project.guide-seen");
+else window.localStorage.setItem("chrono-project.guide-seen", "true");
 
 const root = document.getElementById("root");
 if (root === null) throw new Error("Elemento #root ausente no harness visual.");

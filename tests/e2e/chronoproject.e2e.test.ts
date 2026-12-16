@@ -140,6 +140,9 @@ async function startApp(): Promise<RunningApp> {
       return pages.find((candidate) => !candidate.url().startsWith("devtools://")) ?? false;
     }, "a página principal do Chrono Project");
     await page.waitForLoadState("domcontentloaded");
+    // Cada abertura usa um perfil WebView2 novo, então o guia de primeiros passos aparece.
+    const skipGuide = page.locator(".onboarding-card").getByRole("button", { name: "Pular guia" });
+    await skipGuide.click({ timeout: 15_000 }).catch(() => undefined);
     const version = browser.version();
     await writeFile(resolve(ARTIFACTS_DIR, `${launchId}-runtime.json`), JSON.stringify({ version, url: page.url(), connectedAt: new Date().toISOString() }, null, 2));
     return { browser, child, page, profile };
@@ -285,7 +288,7 @@ async function waitForTaskCount(page: Page, expected: number): Promise<void> {
 async function createTask(page: Page, title: string, parentLabel?: string): Promise<void> {
   await page.locator("#quick-task-parent").selectOption({ label: parentLabel ?? "Sem tarefa-pai" });
   await setValue(page.locator("#quick-task-title"), title);
-  await (await findByExactText(page, "button", "Adicionar")).click();
+  await page.locator(".quick-task-form button[type=\"submit\"]").click();
 }
 
 async function scheduleTask(page: Page, title: string, startDate: string, duration: number): Promise<void> {

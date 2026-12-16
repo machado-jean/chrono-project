@@ -1,4 +1,4 @@
-import { useEffect, useRef, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 
 const FOCUSABLE_SELECTOR = [
   "button:not([disabled])",
@@ -17,6 +17,8 @@ interface ModalDialogProps {
   readonly role?: "dialog" | "alertdialog";
   readonly backdropClassName?: string;
   readonly closeDisabled?: boolean;
+  /** Posição explícita, para diálogos ancorados a uma área da tela. */
+  readonly style?: CSSProperties;
   readonly onClose: () => void;
 }
 
@@ -28,6 +30,7 @@ export function ModalDialog({
   role = "dialog",
   backdropClassName = "modal-backdrop",
   closeDisabled = false,
+  style,
   onClose,
 }: ModalDialogProps) {
   const dialogRef = useRef<HTMLElement>(null);
@@ -99,6 +102,7 @@ export function ModalDialog({
         aria-labelledby={labelledBy}
         {...(describedBy === undefined ? {} : { "aria-describedby": describedBy })}
         tabIndex={-1}
+        {...(style === undefined ? {} : { style })}
         onKeyDown={handleKeyDown}
       >
         {children}

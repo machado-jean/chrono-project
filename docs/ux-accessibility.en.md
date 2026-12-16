@@ -59,7 +59,15 @@ dense projects.
   back to menu title. **Help > Keyboard shortcuts** and `Ctrl+/` list only
   actually available commands. Task details Escape-collapse to same-row button.
 - Modals move focus to safe action, trap Tab/Shift+Tab, Escape-close where
-  allowed, and restore invoking focus. Destructive restore confirmation starts
+  allowed, and restore invoking focus. Windows opened over the interface close
+  on an outside click: menus, context menus, the **Assignee** filter list, the
+  Gantt **Options** panel, baseline history, and dialogs. For dialogs the click
+  must start and end on the backdrop, so dragging a text selection does not
+  close them, and busy dialogs stay open.
+- The getting started guide is a focus-trapped dialog: Escape, an outside
+  click, or **Skip guide** ends it; focus starts on **Next**, and each step
+  states its position (“Step 2 of 7”). The highlighted area is named in the
+  card text, not conveyed by colour alone. Destructive restore confirmation starts
   at **Cancel**.
 - Kanban retains **Status** selector as drag alternative, announces saving, uses
   `DD/MM/YYYY`, highlights drop destination, and validates dedicated Pointer
