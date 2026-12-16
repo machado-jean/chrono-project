@@ -84,6 +84,10 @@ dense projects.
 - Gantt context menu is primary FS create/delete route; only leaves are targets
   while summaries can be sources. All operational/support text avoids 7–9 px;
   secondary colours improved contrast; forced-colour mode has explicit outlines.
+- Since v0.4.0, light and dark themes pass an automated contrast audit on the
+  visual-harness reference screens: text at least 4.5:1, disabled items at
+  least 3:1, and perceptible thin borders. The **System** theme follows the
+  Windows light/dark mode (ADR 034).
 - Reduced-motion preference is honoured. Brand mark is decorative (`alt=""`);
   name remains in title bar and collapsed-sidebar command has accessible name
   **Show projects**.

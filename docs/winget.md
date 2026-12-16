@@ -156,8 +156,22 @@ foram validados em 14 de dezembro de 2026 com `winget validate --manifest`. O
 `Chrono-Project-Windows-x64-Setup.exe` do release v0.3.0. A instalação
 silenciosa por `winget install --manifest ... --silent --force` concluiu com
 êxito e registrou `Chrono Project` 0.3.0, publisher `Jean Machado`, que o
-`winget list` correlaciona com `ChronoProject.ChronoProject`. A submissão do
-PR de atualização ao `microsoft/winget-pkgs` é o próximo passo.
+`winget list` correlaciona com `ChronoProject.ChronoProject`. Como a v0.4.0
+foi preparada antes do envio, a atualização do catálogo seguirá direto para a
+0.4.0, depois da publicação do release, com manifests próprios no mesmo padrão
+e o campo `Icons` apontando para a marca de 256 px na tag `v0.4.0`. Os manifests
+0.3.0 permanecem como registro validado e não serão submetidos.
+
+Os manifests 0.4.0 estão em
+`packaging/winget/manifests/c/ChronoProject/ChronoProject/0.4.0/`, com o
+`InstallerSha256` do instalador padrão assinado e o `IconSha256` da marca
+`src/assets/chrono-mark-app.png` (256×256). Em 15 de dezembro de 2026,
+`winget validate --manifest` aprovou os arquivos com um aviso: o campo `Icons`
+exige editor verificado. O envio mantém o campo; se a validação do
+`winget-pkgs` ou a moderação o recusar, ele sai do Pull Request sem alterar o
+restante. `ReleaseDate` entra no envio com a data efetiva da publicação, e o
+teste com `winget install --manifest` ocorre depois dela, quando a URL do
+instalador existir.
 
 Toda submissão futura deve manter `PrivacyUrl` em todos os locales:
 `PRIVACY.md` no pt-BR e `PRIVACY.en.md` no en-US.

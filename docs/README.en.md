@@ -87,8 +87,9 @@ Its template is [PT-BR](decisions/template.md) and [English](decisions/template.
 Release notes `docs/releases/v0.1.5.md` through `v0.2.9.md` are immutable PT-BR
 historical records. Check coherence and links during release audit but do not
 modernise their text or fill gaps without an explicit factual correction.
-Current `v0.3.0` has [PT-BR](releases/v0.3.0.md) and
-[English](releases/v0.3.0.en.md) notes.
+`v0.3.0` has [PT-BR](releases/v0.3.0.md) and
+[English](releases/v0.3.0.en.md) notes; current `v0.4.0` has
+[PT-BR](releases/v0.4.0.md) and [English](releases/v0.4.0.en.md) notes.
 
 ## Tests, fixtures, and related public configuration
 

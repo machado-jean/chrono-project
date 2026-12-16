@@ -112,6 +112,10 @@ largura mínima, escalas do Windows e legibilidade com projetos densos.
   9 px; cores secundárias ganharam contraste e o modo de cores forçadas recebe
   contornos explícitos.
 - A preferência de redução de movimento continua respeitada.
+- Desde a v0.4.0, os temas claro e escuro passam por auditoria automática de
+  contraste nas telas de referência do harness visual: texto com pelo menos
+  4,5:1, itens desativados com pelo menos 3:1 e bordas finas perceptíveis. O
+  tema **Sistema** acompanha o modo claro/escuro do Windows (ADR 034).
 - O símbolo da marca é decorativo (`alt=""`); o nome permanece na barra de
   título integrada e a função de expandir a barra lateral possui nome acessível
   **Mostrar projetos**. A remoção do placeholder `PF` não elimina informação

@@ -55,7 +55,7 @@ preserved. VBSCRIPT is needed only for MSI; V1 uses NSIS, so it was not enabled.
 | React / React DOM | 19.3.1 | MIT | presentation |
 | TypeScript | 6.0.3 | Apache-2.0 | language/typecheck |
 | Vite | 8.4.4 | MIT | dev server/frontend build |
-| ESLint / typescript-eslint | 10.14.0 / 8.72.1 | MIT | strict type-aware lint |
+| ESLint / typescript-eslint | 10.16.0 / 8.75.0 | MIT | strict type-aware lint |
 | Vitest | 5.1.2 | MIT | TypeScript tests |
 | Tauri SQL plugin / SQLx | 2.4.0 / 0.8.6 | MIT/Apache-2.0 | SQLite/migration tests |
 | SQLite runtime | 3.46.0 | public domain | bundled persistence |
@@ -63,9 +63,9 @@ preserved. VBSCRIPT is needed only for MSI; V1 uses NSIS, so it was not enabled.
 | SVAR React Gantt | 2.8.5 | MIT | locally loaded Gantt renderer |
 | Internal Brazilian catalogue | — | authored code | local national/state/movable holidays |
 | Tauri Dialog / Opener | 2.7.2 / 2.5.4 | MIT | native pickers / restricted installer links |
-| Playwright Core | 1.64.1 | Apache-2.0 | local Tauri CDP diagnosis only |
+| Playwright Core | 1.66.0 | Apache-2.0 | local Tauri CDP diagnosis only |
 | pdfmake / types | 0.3.16 / 0.3.6 | MIT | lazy local PDF reports |
-| zip / sha2 / uuid / chrono | 9.1.0 / 0.11.0 / 1.28.0 / 0.4.45 | MIT-family | package integrity and timestamps |
+| zip / sha2 / uuid / chrono | 9.4.1 / 0.11.0 / 1.29.0 / 0.4.45 | MIT-family | package integrity and timestamps |
 
 PDF renderer and Roboto fonts load only when generating a report. JavaScript
 versions are locked in `package.json`/`package-lock.json`; Rust versions in

@@ -355,6 +355,17 @@ trocar a fonte do download nem desativar a verificação. Copiar o resultado par
      hashes, assinaturas, Git limpo, commit remoto e CI de `main` antes de criar
      tag/release; depois chama `scripts/Check-ReleaseCi.ps1`.
 6. Executar `PUBLISH_RELEASE.ps1 -VerifyOnly`.
+6.1. Logo depois da assinatura, preparar a atualização do WinGet no mesmo
+   commit do release, conforme [WinGet](winget.md):
+   - criar `packaging/winget/manifests/c/ChronoProject/ChronoProject/X.Y.Z/` a
+     partir da versão anterior;
+   - `InstallerUrl` versionada da tag `vX.Y.Z` e `InstallerSha256` do
+     instalador padrão já assinado;
+   - `ReleaseNotes` e `ReleaseNotesUrl` nos dois locales, `PrivacyUrl` e
+     `Icons` com a URL da marca de 256 px na tag e o `IconSha256`;
+   - executar `winget validate --manifest` no diretório da versão.
+   O teste com `winget install --manifest` só é possível depois da publicação,
+   porque a URL do instalador ainda não existe.
 7. Somente depois da aprovação, promover o staging para
    `.local/distribution/vX.Y.Z/` por operação recuperável. Preservar qualquer
    pasta anterior até confirmar o novo conjunto.
@@ -533,7 +544,12 @@ Depois que o usuário confirmar o merge e atualizar a `main`:
    .\scripts\Check-ReleaseCi.ps1 -Tag vX.Y.Z
    ```
 
-12. informar a URL do CI de `main` reutilizado e a URL do release.
+13. informar a URL do CI de `main` reutilizado e a URL do release;
+14. atualizar o WinGet: executar `winget install --manifest <diretório X.Y.Z>
+    --silent --force`, confirmar versão, nome e publisher em Aplicativos
+    instalados e no `winget list`, e então, com autorização do usuário, abrir o
+    Pull Request da versão no `microsoft/winget-pkgs` a partir do fork, com os
+    manifests versionados no passo 6.1 da seção 9.
 
 O workflow principal `CI` não deve responder a tags. Se houver automação por tag,
 ela deve usar um workflow dedicado de release e não repetir o quality gate.

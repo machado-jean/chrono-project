@@ -9,10 +9,12 @@ schema e dados é descrita nas notas detalhadas.
 O escopo ainda não publicado está em
 [`docs/releases/next.md`](docs/releases/next.md).
 
-O candidato em preparação é [0.3.0](docs/releases/v0.3.0.md).
-
 ## Versões publicadas
 
+- [0.4.0](docs/releases/v0.4.0.md) — modo escuro, idioma pelo sistema,
+  verificação de atualizações opcional e contraste revisado.
+- [0.3.0](docs/releases/v0.3.0.md) — interface bilíngue, catálogo interno de
+  feriados e hardening de dependências.
 - [0.2.7](docs/releases/v0.2.7.md) — governança pública, publisher Windows,
   instalação silenciosa e preparação do WinGet.
 - [0.2.6](docs/releases/v0.2.6.md) — predecessoras em lote, histórico unificado,

@@ -156,13 +156,13 @@ The detailed documentation is currently maintained in Brazilian Portuguese:
 - [Public GitHub organization](docs/github-governance.md)
 - [Release process](docs/release-process.md)
 - [WinGet publishing](docs/winget.md)
-- [v0.3.0 release notes](docs/releases/v0.3.0.en.md) · [Notas de release em PT-BR](docs/releases/v0.3.0.md)
+- [v0.4.0 release notes](docs/releases/v0.4.0.en.md) · [Notas de release em PT-BR](docs/releases/v0.4.0.md)
 - [Architecture decisions](docs/decisions/)
 
 ## Project status
 
 The current version is
-[v0.3.0](https://github.com/machado-jean/chrono-project/releases/tag/v0.3.0).
+[v0.4.0](https://github.com/machado-jean/chrono-project/releases/tag/v0.4.0).
 The `ChronoProject.ChronoProject` package was published to the WinGet catalogue
 on 14 December 2026, starting with 0.2.7
 ([PR #450697](https://github.com/microsoft/winget-pkgs/pull/450697)); the update
