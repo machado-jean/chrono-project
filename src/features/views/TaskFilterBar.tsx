@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 
+import { useDismissOnOutside } from "../../components/use-dismiss-on-outside";
 import { TASK_PRIORITIES, TASK_STATUSES } from "../../domain/tasks/task";
 import { useLanguage } from "../../i18n/language";
 import { countAdvancedFilters, EMPTY_TASK_FILTERS, UNASSIGNED_FILTER_VALUE, type TaskFilters } from "./task-filters";
@@ -42,6 +43,13 @@ export function TaskFilterBar({
 }: TaskFilterBarProps) {
   const { priorityLabel, statusLabel, t } = useLanguage();
   const [expanded, setExpanded] = useState(readFiltersExpanded);
+  const assigneeListRef = useRef<HTMLDetailsElement>(null);
+  const [assigneeListOpen, setAssigneeListOpen] = useState(false);
+  const assigneeInsideRefs = useMemo(() => [assigneeListRef], []);
+  const closeAssigneeList = useCallback(() => {
+    if (assigneeListRef.current !== null) assigneeListRef.current.open = false;
+  }, []);
+  useDismissOnOutside(assigneeInsideRefs, assigneeListOpen, closeAssigneeList);
   const advancedCount = countAdvancedFilters(filters);
   const anyActive = advancedCount > 0 || filters.query.trim() !== "";
   const toggleExpanded = (): void => {
@@ -151,7 +159,7 @@ export function TaskFilterBar({
         </label>
         <div className="filter-multi">
           <span>{t("filters.assignee")}</span>
-          <details>
+          <details ref={assigneeListRef} onToggle={(event) => { setAssigneeListOpen(event.currentTarget.open); }}>
             <summary>{filters.assignees.length === 0 ? t("filters.allMasc") : `${String(filters.assignees.length)} ${filters.assignees.length === 1 ? t("filters.selected") : t("filters.selectedPlural")}`}</summary>
             <div className="filter-multi-options">
               {[UNASSIGNED_FILTER_VALUE, ...availableAssignees].map((assignee) => (

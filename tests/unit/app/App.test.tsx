@@ -1866,6 +1866,13 @@ describe("aplicação Chrono Project", () => {
     fireEvent.change(screen.getByLabelText("Tag"), { target: { value: "frontend" } });
     expect(screen.getByText("1 de 2 tarefas")).toBeVisible();
     expect(screen.getByLabelText("1 filtros ativos")).toBeVisible();
+    const assigneeSummary = screen.getByText("Todos", { selector: ".filter-multi summary" });
+    const assigneeList = assigneeSummary.closest("details") as HTMLDetailsElement;
+    fireEvent.click(assigneeSummary);
+    assigneeList.open = true;
+    fireEvent(assigneeList, new Event("toggle"));
+    fireEvent.pointerDown(document.body);
+    expect(assigneeList.open).toBe(false);
     fireEvent.click(filtersToggle);
     expect(screen.queryByLabelText("Tag")).not.toBeInTheDocument();
     expect(screen.getByText("1 de 2 tarefas")).toBeVisible();
@@ -1995,6 +2002,12 @@ describe("aplicação Chrono Project", () => {
     fireEvent.click(screen.getByRole("button", { name: "Opções" }));
     expect(screen.getByLabelText("Legenda do Gantt")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Foco" })).not.toBeInTheDocument();
+    expect(screen.getByText(/barra inferior para navegar pelas datas/i)).toBeVisible();
+    fireEvent.pointerDown(screen.getByLabelText("Nome do projeto"));
+    expect(screen.queryByText(/barra inferior para navegar pelas datas/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Opções" }));
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(screen.queryByText(/barra inferior para navegar pelas datas/i)).not.toBeInTheDocument();
   });
 
   it("move uma tarefa livre pelo evento visual do Gantt", async () => {
