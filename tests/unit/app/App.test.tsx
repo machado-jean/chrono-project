@@ -2492,6 +2492,31 @@ describe("aplicação Chrono Project", () => {
     expect(repository.dependencies[0]?.successorId).toBe(successor.id);
   });
 
+  it("esquece a tarefa-pai escolhida na criação rápida quando ela é excluída", async () => {
+    const first = scheduledTask(TASK_ID, "Planejamento", "2026-09-10");
+    const second = scheduledTask(SECOND_TASK_ID, "Execução", "2026-09-11", { position: 1 });
+    const repository = new MemoryWorkspaceRepository({ projects: [project()], tasks: [first, second] });
+    render(<App repository={repository} />);
+
+    const secondRow = (await screen.findByDisplayValue("Execução")).closest("tr");
+    expect(secondRow).not.toBeNull();
+    fireEvent.click(within(secondRow as HTMLElement).getByRole("button", { name: "+ Subtarefa" }));
+    expect(screen.getByPlaceholderText("Nova subtarefa")).toBeVisible();
+
+    vi.spyOn(window, "confirm").mockReturnValueOnce(true);
+    fireEvent.contextMenu(secondRow as HTMLElement, { clientX: 320, clientY: 240 });
+    fireEvent.click(within(screen.getByRole("menu", { name: "Ações de Execução" })).getByRole("menuitem", { name: "Excluir tarefa…" }));
+    await waitFor(() => { expect(repository.tasks).toHaveLength(1); });
+
+    const title = await screen.findByPlaceholderText("Nova tarefa");
+    expect(screen.getByLabelText("Tarefa-pai")).toHaveValue("");
+    fireEvent.change(title, { target: { value: "Revisão" } });
+    fireEvent.click(screen.getByRole("button", { name: "Adicionar" }));
+
+    await waitFor(() => { expect(repository.tasks).toHaveLength(2); });
+    expect(repository.tasks.find((task) => task.title === "Revisão")?.parentId).toBeNull();
+  });
+
   it("permite manter uma dependência de saída ao transformar a predecessora em resumo", async () => {
     const predecessor = scheduledTask(TASK_ID, "Planejamento", "2026-09-10");
     const successor = scheduledTask(SECOND_TASK_ID, "Execução", "2026-09-11", { position: 1 });

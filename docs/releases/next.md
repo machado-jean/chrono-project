@@ -4,6 +4,13 @@ Este é o rascunho vivo da próxima versão após a v0.4.0. Não reutilizar iten
 publicados; a nota histórica correspondente está em
 [v0.4.0.md](v0.4.0.md).
 
+## Correções
+
+- Tabela: ao excluir a tarefa escolhida como tarefa-pai na criação rápida, o
+  formulário volta a criar tarefas de primeiro nível. Antes o seletor mostrava
+  "Sem tarefa-pai", mas o campo seguia como "Nova subtarefa" e a criação
+  falhava por apontar para uma tarefa inexistente.
+
 ## Escopo ainda não confirmado
 
 - melhorias de UX priorizadas a partir de atritos reproduzíveis em uso real;

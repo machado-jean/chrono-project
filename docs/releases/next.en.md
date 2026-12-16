@@ -3,6 +3,13 @@
 This is the living draft for the version after v0.4.0. Do not reuse published
 items; the historical note is [v0.4.0.en.md](v0.4.0.en.md).
 
+## Fixes
+
+- Table: deleting the task chosen as parent in the quick-create form now returns
+  the form to top-level tasks. Previously the selector showed "No parent task"
+  while the field still read "New subtask" and creation failed because it
+  pointed at a task that no longer existed.
+
 ## Scope not yet confirmed
 
 - UX improvements prioritised from reproducible friction in real use;

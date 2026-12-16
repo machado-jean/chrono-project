@@ -1347,6 +1347,10 @@ export function TaskTable({
   const [templateName, setTemplateName] = useState("");
   const [templateDescription, setTemplateDescription] = useState("");
   const [dependencyParentId, setDependencyParentId] = useState<string | null>(null);
+  // A parent chosen in the quick form can disappear (deleted, moved, undone); never keep pointing at it.
+  const newParentAvailable = newParentId !== null && tasks.some((task) => task.id === newParentId) && canTaskHaveChild(tasks, newParentId);
+  const activeParentId = newParentAvailable ? newParentId : null;
+  if (newParentId !== null && !newParentAvailable) setNewParentId(null);
   const titleInput = useRef<HTMLInputElement>(null);
   const tableShellRef = useRef<HTMLDivElement>(null);
   const tableScrollRef = useRef<HTMLDivElement>(null);
@@ -1562,15 +1566,15 @@ export function TaskTable({
 
   const handleCreate = async (event: SyntheticEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
-    const parentAlreadySummary = newParentId !== null && tasks.some((task) => task.parentId === newParentId);
-    if (newParentId !== null && dependencyTaskIds.has(newParentId) && !parentAlreadySummary) {
-      setDependencyParentId(newParentId);
+    const parentAlreadySummary = activeParentId !== null && tasks.some((task) => task.parentId === activeParentId);
+    if (activeParentId !== null && dependencyTaskIds.has(activeParentId) && !parentAlreadySummary) {
+      setDependencyParentId(activeParentId);
       return;
     }
-    const created = await onCreate({ title: newTitle, parentId: newParentId });
+    const created = await onCreate({ title: newTitle, parentId: activeParentId });
     if (created !== null) {
       setNewTitle("");
-      if (newParentId !== null) setExpandedTaskIds((current) => new Set([...current, newParentId]));
+      if (activeParentId !== null) setExpandedTaskIds((current) => new Set([...current, activeParentId]));
       titleInput.current?.focus();
     }
   };
@@ -1637,8 +1641,8 @@ export function TaskTable({
           </div>
         )}
         <form className="quick-task-form" onSubmit={(event) => { void handleCreate(event); }}>
-          <label className="sr-only" htmlFor="quick-task-title">{t("table.newTaskLabel")}</label><input id="quick-task-title" ref={titleInput} required placeholder={newParentId === null ? t("table.newTask") : t("table.newSubtask")} value={newTitle} disabled={disabled} onChange={(event) => { setNewTitle(event.target.value); }} />
-          <label className="sr-only" htmlFor="quick-task-parent">{t("table.parentTask")}</label><select id="quick-task-parent" value={newParentId ?? ""} disabled={disabled} onChange={(event) => { setNewParentId(event.target.value || null); }}><option value="">{t("table.noParentTask")}</option>{tasks.filter((task) => canTaskHaveChild(tasks, task.id)).map((task) => <option value={task.id} key={task.id}>{taskOutlineLabel(task, outlineNumbers)}{dependencyTaskIds.has(task.id) ? " — dependências serão revisadas" : ""}</option>)}</select>
+          <label className="sr-only" htmlFor="quick-task-title">{t("table.newTaskLabel")}</label><input id="quick-task-title" ref={titleInput} required placeholder={activeParentId === null ? t("table.newTask") : t("table.newSubtask")} value={newTitle} disabled={disabled} onChange={(event) => { setNewTitle(event.target.value); }} />
+          <label className="sr-only" htmlFor="quick-task-parent">{t("table.parentTask")}</label><select id="quick-task-parent" value={activeParentId ?? ""} disabled={disabled} onChange={(event) => { setNewParentId(event.target.value || null); }}><option value="">{t("table.noParentTask")}</option>{tasks.filter((task) => canTaskHaveChild(tasks, task.id)).map((task) => <option value={task.id} key={task.id}>{taskOutlineLabel(task, outlineNumbers)}{dependencyTaskIds.has(task.id) ? " — dependências serão revisadas" : ""}</option>)}</select>
           <button className="primary-button" type="submit" disabled={disabled}>{t("table.add")}</button>
         </form>
       </div>
