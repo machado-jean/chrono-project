@@ -380,8 +380,9 @@ trocar a fonte do download nem desativar a verificação. Copiar o resultado par
      partir da versão anterior;
    - `InstallerUrl` versionada da tag `vX.Y.Z` e `InstallerSha256` do
      instalador padrão já assinado;
-   - `ReleaseNotes` e `ReleaseNotesUrl` nos dois locales, `PrivacyUrl` e
-     `Icons` com a URL da marca de 256 px na tag e o `IconSha256`;
+   - `ReleaseNotes` e `ReleaseNotesUrl` nos dois locales e `PrivacyUrl`; não
+     incluir `Icons`, reservado a editores verificados (recusado na 0.4.0);
+   - `ReleaseDate` com a data prevista da publicação;
    - executar `winget validate --manifest` no diretório da versão.
    O teste com `winget install --manifest` só é possível depois da publicação,
    porque a URL do instalador ainda não existe.

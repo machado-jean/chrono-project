@@ -11,6 +11,8 @@ O escopo ainda não publicado está em
 
 ## Versões publicadas
 
+- [0.4.1](docs/releases/v0.4.1.md) — guia de primeiros passos, criação de
+  tarefas mais clara, fechar ao clicar fora e filtros recolhíveis.
 - [0.4.0](docs/releases/v0.4.0.md) — modo escuro, idioma pelo sistema,
   verificação de atualizações opcional e contraste revisado.
 - [0.3.0](docs/releases/v0.3.0.md) — interface bilíngue, catálogo interno de

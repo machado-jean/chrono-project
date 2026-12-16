@@ -15,7 +15,10 @@ FS scheduling, calendars, Table/Kanban/Gantt projections, duplication/templates,
 selective portability/backup, signed updater flow, PDF reports, baseline/deadline
 controls, critical-path analysis, bilingual interface, and internal Brazilian
 holiday catalogue. Version v0.4.0 (dark mode, system language, optional update
-check, reviewed contrast; [notes](releases/v0.4.0.en.md)) was published on 16 December 2026. The next cycle starts with the
+check, reviewed contrast; [notes](releases/v0.4.0.en.md)) was published on
+16 December 2026, and v0.4.1 (getting started guide, clearer task creation,
+collapsible filters; [notes](releases/v0.4.1.en.md)) is being published. The
+next cycle starts with the
 prioritised [post-v0.3.0 improvement plan](post-v0.3.0-improvement-plan.en.md):
 UX based on real workflows, WinGet currency after external review, and
 evidence-based performance work. The `ChronoProject.ChronoProject` package was

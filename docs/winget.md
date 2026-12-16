@@ -174,6 +174,13 @@ então `winget show --id ChronoProject.ChronoProject` exibe a versão 0.4.0.
 Manifests futuros não devem incluir `Icons` enquanto o editor não for
 verificado.
 
+Os manifests 0.4.1 estão em
+`packaging/winget/manifests/c/ChronoProject/ChronoProject/0.4.1/`, no mesmo
+padrão da 0.4.0 e sem `Icons`, com o `InstallerSha256` do instalador padrão da
+v0.4.1 e `ReleaseDate` 2026-12-16. `winget validate --manifest` aprovou os
+arquivos sem avisos; o envio ao `winget-pkgs` e o teste com
+`winget install --manifest` ocorrem depois da publicação do release.
+
 Toda submissão futura deve manter `PrivacyUrl` em todos os locales:
 `PRIVACY.md` no pt-BR e `PRIVACY.en.md` no en-US.
 
