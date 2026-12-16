@@ -76,6 +76,17 @@ export const SCENES = [
   { name: "22-guide-menus", query: "guide=1", steps: nextGuideStep(6) },
   { name: "23-guide-empty", query: "fixture=empty&guide=1", steps: nextGuideStep(1) },
   { name: "24-kanban-new-task", steps: async (page) => { await page.getByRole("tab", { name: "Kanban" }).click(); } },
+  {
+    // Empty-project state of the Table, with the "Criar primeira tarefa" button.
+    name: "25-empty-project",
+    query: "fixture=empty",
+    steps: async (page) => {
+      await page.getByRole("button", { name: "Criar primeiro projeto" }).click();
+      await page.getByLabel("Nome").fill("Projeto novo");
+      await page.getByRole("button", { name: "Criar", exact: true }).click();
+      await page.getByRole("button", { name: "Criar primeira tarefa" }).waitFor();
+    },
+  },
 ];
 
 export function selectScenes(onlyList = process.env.VISUAL_ONLY ?? "") {

@@ -9,12 +9,19 @@ publicados; a nota histórica correspondente está em
 - Guia de primeiros passos: o cartão passa a ficar em pixels inteiros, com o
   texto sempre nítido; antes, medidas fracionárias podiam deixá-lo levemente
   borrado conforme a posição.
+- Tabela vazia: o botão **Criar primeira tarefa** volta a mostrar o `+` na
+  mesma linha do texto, e a mensagem fica centrada na parte visível da tabela
+  em vez de deslocada para a direita.
+- Cabeçalho do projeto: o texto de exemplo "Adicione uma descrição ao projeto"
+  passa a ter contraste de pelo menos 4,5:1 no tema claro.
 
 ## Qualidade e manutenção
 
 - A comparação visual do `qa:full` deixou de acusar falsas diferenças: a
   posição do cartão do guia é estável e variações de até 64 pixels na
   suavização de cantos (barras do Gantt) são tratadas como ruído.
+- Nova cena visual `25-empty-project` (projeto sem tarefas), que passa também
+  pelas verificações de layout e contraste do CI.
 
 ## Escopo ainda não confirmado
 

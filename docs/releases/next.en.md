@@ -8,12 +8,19 @@ items; the historical note is [v0.4.1.en.md](v0.4.1.en.md).
 - Getting started guide: the card now sits on whole pixels, so its text is
   always sharp; previously fractional measurements could blur it slightly
   depending on its position.
+- Empty Table: the **Create first task** button shows its `+` on the same line
+  as the text again, and the message is centred on the visible part of the
+  table instead of shifted to the right.
+- Project header: the "Add a project description" placeholder now has at least
+  4.5:1 contrast in the light theme.
 
 ## Quality and maintenance
 
 - The `qa:full` visual comparison no longer reports false differences: the
   guide card position is stable and variations of up to 64 pixels in corner
   anti-aliasing (Gantt bars) count as noise.
+- New `25-empty-project` visual scene (project without tasks), also covered by
+  the CI layout and contrast checks.
 
 ## Scope not yet confirmed
 
