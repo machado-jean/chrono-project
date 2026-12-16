@@ -136,6 +136,52 @@ captures. Per-channel tolerance is 6 and can be adjusted with
 `test:e2e:application` journey in `tests/fixtures/memory-workspace-repository.ts`.
 The `?update=available` parameter simulates a new version found by the startup
 check, used by the `15-update-available` and `16-update-available-menu` scenes.
+Scenes live in `tests/visual/scenes.mjs`, shared by the capture and the
+contrast audit; `visual:compare` writes `summary.json` and exits with code 1
+when any scene changes.
+
+### Automated interface checks
+
+On the same harness, two versioned tests give a pass/fail result:
+
+- `npm run qa:layout` (`tests/visual/layout-check.mjs`): at 947×950,
+  1294×800, 1600×1000 and 1920×1000, in the light and dark themes, checks the
+  scroll contracts of [views.en.md](views.en.md) in Table, Kanban and Gantt — no
+  sideways page scroll, header scrolling away until the filters stick, no page
+  scroll past that point, column titles under the filters, each view keeping its
+  own scroll area, Gantt horizontal scrollbar visible and aligned — and that
+  selecting a task does not move the table;
+- `npm run qa:contrast` (`tests/visual/contrast-check.mjs`): goes through every
+  scene in both themes and fails on text below 4.5:1 (3:1 for large text or a
+  disabled control) or on a border that is present but nearly invisible
+  (between 1.02:1 and 1.3:1), as in [ux-accessibility.en.md](ux-accessibility.en.md).
+
+`npm run qa:ui` runs both and also runs in the **Windows quality gate**. JSON
+reports go to `.local/visual/checks/`.
+
+### Full QA before a release
+
+`npm run qa:full` (`scripts/qa-full.mjs`) runs, in sequence and without
+stopping at the first failure, every CI gate (npm audit, documentation index,
+lint, typecheck, tests, application E2E journey, performance, frontend build,
+`cargo fmt`, Clippy and Rust tests with the native E2E), the interface checks
+and the visual regression: it captures every scene in both themes and compares
+them with the reference approved on this computer. It takes about 8 to 12
+minutes; `--skip=rust,performance` and `--only=layout,contrast` narrow the
+groups.
+
+The report goes to `.local/qa/<date>/`: `report.md` with each step's result and
+the end of the log of failed steps, `logs/` with the full output, and
+`visual-review.html` with reference, current capture and difference side by
+side. The result is **APROVADO** (approved, code 0), **REPROVADO** (failed, 1) or
+**REVISAR VISUAL** (review visuals, 2, when only the appearance changed). An
+expected visual change is approved with `npm run visual:approve`, which copies
+the latest run's captures to `.local/visual/approved-light` and
+`approved-dark`; an unexpected change is treated as a regression. The
+reference is local and never versioned, because fonts and Windows scaling change
+pixels between machines. `qa:full` does not replace manual validation in the
+real app: the native window, Windows dialogs, installer and updates remain
+outside the harness.
 
 ## Operating notes and reproducible validation
 

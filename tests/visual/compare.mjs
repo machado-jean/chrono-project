@@ -4,9 +4,10 @@
 //   npm run visual:compare -- <baseline-label> <candidate-label>
 //
 // A pixel counts as different when any channel differs by more than TOLERANCE.
-// Diff images (changed pixels in red over a faded candidate) are written to
-// .local/visual/diff-<baseline>-vs-<candidate>/.
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+// Diff images (changed pixels in red over a faded candidate) and summary.json
+// are written to .local/visual/diff-<baseline>-vs-<candidate>/. The exit code
+// is 1 when any scene differs, is missing or has a different size.
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 import { chromium } from "playwright-core";
@@ -24,17 +25,19 @@ const root = resolve(PROJECT_ROOT, ".local", "visual");
 const baseDir = resolve(root, baseLabel);
 const candidateDir = resolve(root, candidateLabel);
 const diffDir = resolve(root, `diff-${baseLabel}-vs-${candidateLabel}`);
+await rm(diffDir, { recursive: true, force: true });
 await mkdir(diffDir, { recursive: true });
 
 const browser = await chromium.launch({ channel: "msedge" });
 const page = await browser.newPage();
 let changedScenes = 0;
+const scenes = [];
 
 try {
   const files = (await readdir(baseDir)).filter((name) => name.endsWith(".png")).sort();
   for (const file of files) {
     const [a, b] = await Promise.all([readFile(resolve(baseDir, file)), readFile(resolve(candidateDir, file)).catch(() => null)]);
-    if (b === null) { console.log(`? ${file}: ausente no candidato`); changedScenes += 1; continue; }
+    if (b === null) { console.log(`? ${file}: ausente no candidato`); changedScenes += 1; scenes.push({ file, status: "missing" }); continue; }
     const result = await page.evaluate(async ({ a, b, tolerance }) => {
       const load = async (base64) => {
         const image = new Image();
@@ -81,16 +84,26 @@ try {
       return { changed, maxDelta, total: width * height, diff: btoa(binary) };
     }, { a: a.toString("base64"), b: b.toString("base64"), tolerance: TOLERANCE });
 
-    if (result.sizeMismatch) { console.log(`≠ ${file}: dimensões diferentes`); changedScenes += 1; continue; }
+    if (result.sizeMismatch) { console.log(`≠ ${file}: dimensões diferentes`); changedScenes += 1; scenes.push({ file, status: "size" }); continue; }
     const percent = ((result.changed / result.total) * 100).toFixed(3);
     if (result.changed > 0) {
       changedScenes += 1;
       await writeFile(resolve(diffDir, file), Buffer.from(result.diff, "base64"));
     }
+    scenes.push({ file, status: result.changed === 0 ? "same" : "changed", changedPixels: result.changed, percent: Number(percent), maxDelta: result.maxDelta });
     console.log(`${result.changed === 0 ? "=" : "≠"} ${file}: ${result.changed} px (${percent}%), máx. Δ canal ${result.maxDelta}`);
+  }
+  const baseFiles = new Set(files);
+  for (const file of (await readdir(candidateDir)).filter((name) => name.endsWith(".png") && !baseFiles.has(name)).sort()) {
+    console.log(`+ ${file}: nova cena, sem referência`);
+    changedScenes += 1;
+    scenes.push({ file, status: "new" });
   }
 } finally {
   await browser.close();
 }
 
+await writeFile(resolve(diffDir, "summary.json"), `${JSON.stringify({ base: baseLabel, candidate: candidateLabel, tolerance: TOLERANCE, scenes }, null, 2)}\n`);
+
 console.log(changedScenes === 0 ? "Nenhuma diferença acima da tolerância." : `${changedScenes} cena(s) com diferença; ver ${diffDir}`);
+if (changedScenes > 0) process.exitCode = 1;

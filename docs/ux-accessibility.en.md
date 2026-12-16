@@ -96,7 +96,10 @@ dense projects.
 - Since v0.4.0, light and dark themes pass an automated contrast audit on the
   visual-harness reference screens: text at least 4.5:1, disabled items at
   least 3:1, and perceptible thin borders. The **System** theme follows the
-  Windows light/dark mode (ADR 034).
+  Windows light/dark mode (ADR 034). The audit is versioned as
+  `npm run qa:contrast`, covers every harness scene in both themes and runs in
+  the **Windows quality gate**
+  ([environment.en.md](environment.en.md#automated-interface-checks)).
 - Reduced-motion preference is honoured. Brand mark is decorative (`alt=""`);
   name remains in title bar and collapsed-sidebar command has accessible name
   **Show projects**.

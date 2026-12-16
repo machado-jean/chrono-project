@@ -52,6 +52,13 @@ jobs:
       - name: Validate frontend
         run: npm run check
 
+      - name: Check interface layout and contrast
+        # Visual harness in Microsoft Edge (preinstalled on the runner) with a
+        # fictional in-memory workspace: scroll/selection contracts at four
+        # window sizes and WCAG contrast in every scene, light and dark themes.
+        # Pixel comparison stays local because fonts and scaling vary by host.
+        run: npm run qa:ui
+
       - name: Validate performance budgets
         run: npm run test:performance
 

@@ -10,6 +10,10 @@ publicados; a nota histórica correspondente está em
   formulário volta a criar tarefas de primeiro nível. Antes o seletor mostrava
   "Sem tarefa-pai", mas o campo seguia como "Nova subtarefa" e a criação
   falhava por apontar para uma tarefa inexistente.
+- Tabela: em janelas de largura média (cerca de 1120 a 1450 px), selecionar
+  tarefas não faz mais o botão "+ Adicionar tarefa" quebrar em duas linhas nem
+  desloca a tabela em 9 px; os campos da criação rápida encolhem e "Limpar
+  seleção" continua inteiro. Encontrado pelo novo `qa:layout`.
 
 ## Novidades
 
@@ -39,6 +43,15 @@ publicados; a nota histórica correspondente está em
   tamanho dos demais campos.
 - O aviso "dependências serão revisadas" no seletor de tarefa-pai e a contagem
   de tarefas do Kanban agora aparecem traduzidos com o app em inglês.
+
+## Qualidade e manutenção
+
+- Novo `npm run qa:full`: um único comando roda todos os gates do CI, as
+  verificações de layout e contraste e a comparação visual com a referência
+  aprovada, gerando um relatório em `.local/qa/`. Passa a ser obrigatório no
+  runbook antes de gerar uma versão.
+- As verificações de rolagem, seleção e contraste nos temas claro e escuro
+  agora rodam também no **Windows quality gate** (`npm run qa:ui`).
 
 ## Escopo ainda não confirmado
 

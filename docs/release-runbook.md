@@ -246,7 +246,26 @@ senha pode aparecer nesse arquivo.
 
 ## 5. Gates de qualidade
 
-Executar e registrar:
+Antes de gerar qualquer artefato, executar o QA completo descrito em
+[environment.md](environment.md#qa-completo-antes-do-release):
+
+```powershell
+npm ci
+npm run qa:full
+```
+
+Ele leva mais de dois minutos e segue o protocolo da seção 2. O release só
+avança com resultado **APROVADO**. Com **REVISAR VISUAL**, revisar
+`visual-review.html`: se todas as mudanças forem esperadas para a versão,
+executar `npm run visual:approve` e repetir com `npm run qa:full -- --only=visual`;
+qualquer mudança inesperada é regressão e bloqueia o release. Com
+**REPROVADO**, corrigir e repetir. Registrar no relatório final o caminho de
+`.local/qa/<data>/report.md`. O `qa:full` cobre a regressão de rolagem do item
+4.2 nas quatro larguras e nos dois temas; a conferência manual em janela
+reduzida continua para o app real.
+
+O `qa:full` já inclui os comandos abaixo; executá-los isoladamente só para
+reproduzir ou investigar uma falha:
 
 ```powershell
 npm ci

@@ -126,7 +126,10 @@ largura mínima, escalas do Windows e legibilidade com projetos densos.
 - Desde a v0.4.0, os temas claro e escuro passam por auditoria automática de
   contraste nas telas de referência do harness visual: texto com pelo menos
   4,5:1, itens desativados com pelo menos 3:1 e bordas finas perceptíveis. O
-  tema **Sistema** acompanha o modo claro/escuro do Windows (ADR 034).
+  tema **Sistema** acompanha o modo claro/escuro do Windows (ADR 034). A
+  auditoria é versionada como `npm run qa:contrast`, percorre todas as cenas
+  do harness nos dois temas e roda no **Windows quality gate**
+  ([environment.md](environment.md#verificações-automáticas-de-interface)).
 - O símbolo da marca é decorativo (`alt=""`); o nome permanece na barra de
   título integrada e a função de expandir a barra lateral possui nome acessível
   **Mostrar projetos**. A remoção do placeholder `PF` não elimina informação
