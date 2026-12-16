@@ -2553,6 +2553,18 @@ body,
 .task-toolbar .bulk-task-actions button:disabled { color: var(--text-chrono-muted); cursor: default; }
 .task-toolbar .bulk-task-actions button:focus-visible { outline: 2px solid var(--line-chrono-focus); outline-offset: 1px; }
 .task-toolbar p { height: 17px; line-height: 17px; }
+/* Na largura média o resumo da seleção é mais largo que a dica: os campos da
+   criação rápida encolhem antes do botão quebrar linha, e a contagem de
+   editáveis sai quando ainda falta espaço, para a barra manter a altura. */
+.task-toolbar { container: task-toolbar / inline-size; }
+.task-toolbar-heading { flex: 0 0 auto; max-width: 100%; }
+.quick-task-form { flex: 0 1 auto; min-width: 0; }
+.quick-task-form input { flex: 0 1 230px; min-width: 120px; }
+.quick-task-form select { flex: 0 1 180px; min-width: 110px; }
+.quick-task-form button[type="submit"] { flex: none; white-space: nowrap; }
+@container task-toolbar (max-width: 880px) {
+  .task-toolbar .bulk-task-actions .bulk-task-editable { display: none; }
+}
 
 /* Guia de primeiros passos: destaca uma área por vez com um cartão ancorado. */
 .onboarding-backdrop { position: fixed; z-index: 400; inset: 0; background: transparent; }

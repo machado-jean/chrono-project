@@ -39,6 +39,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File scripts\Test-DocumentationIndex.ps
 git diff --check
 ```
 
+Before building any artefact, run the full QA described in [environment](environment.en.md#full-qa-before-a-release): `npm ci` then `npm run qa:full`. It takes more than two minutes and follows the long-step protocol. The release only proceeds with **APROVADO** (approved). With **REVISAR VISUAL** (review visuals), review `visual-review.html`: if every change is expected for the version, run `npm run visual:approve` and repeat with `npm run qa:full -- --only=visual`; any unexpected change is a regression and blocks the release. With **REPROVADO** (failed), fix and repeat. Record the `.local/qa/<date>/report.md` path in the final report. `qa:full` already runs the commands above and the narrow-window scroll regression at four widths and both themes; run them individually only to reproduce a failure, and keep the manual narrow-window check in the real app.
+
 Confirm package/Cargo/Tauri versions agree, `.local` is ignored, and no real database/export/key is staged. Do not blind-edit lockfiles, migrations, or checksums to mask failure; preserve evidence, fix narrowly, then rerun gates.
 
 ## 5. Build and local finalisation

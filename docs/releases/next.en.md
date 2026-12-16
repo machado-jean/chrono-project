@@ -9,6 +9,10 @@ items; the historical note is [v0.4.0.en.md](v0.4.0.en.md).
   the form to top-level tasks. Previously the selector showed "No parent task"
   while the field still read "New subtask" and creation failed because it
   pointed at a task that no longer existed.
+- Table: in medium-width windows (about 1120 to 1450 px), selecting tasks no
+  longer wraps the "+ Add task" button onto two lines or moves the table by
+  9 px; the quick-create fields shrink and "Clear selection" stays whole. Found
+  by the new `qa:layout`.
 
 ## New
 
@@ -37,6 +41,15 @@ items; the historical note is [v0.4.0.en.md](v0.4.0.en.md).
   fields.
 - The "dependencies will be reviewed" note in the parent selector and the
   Kanban task count are now translated when the app is in English.
+
+## Quality and maintenance
+
+- New `npm run qa:full`: one command runs every CI gate, the layout and contrast
+  checks and the visual comparison with the approved reference, writing a
+  report to `.local/qa/`. The runbook now requires it before building a
+  version.
+- The scroll, selection and contrast checks in the light and dark themes now
+  also run in the **Windows quality gate** (`npm run qa:ui`).
 
 ## Scope not yet confirmed
 

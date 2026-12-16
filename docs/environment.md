@@ -234,6 +234,51 @@ idênticas. A tolerância por canal é 6 e pode ser ajustada com
 `test:e2e:application` em `tests/fixtures/memory-workspace-repository.ts`. O
 parâmetro `?update=available` simula uma versão nova na verificação ao abrir,
 usado pelas cenas `15-update-available` e `16-update-available-menu`.
+As cenas ficam em `tests/visual/scenes.mjs`, compartilhadas pela captura e pela
+auditoria de contraste; `visual:compare` grava `summary.json` e termina com
+código 1 quando alguma cena muda.
+
+### Verificações automáticas de interface
+
+Sobre o mesmo harness, dois testes versionados dão resultado de passa/falha:
+
+- `npm run qa:layout` (`tests/visual/layout-check.mjs`): em 947×950,
+  1294×800, 1600×1000 e 1920×1000, nos temas claro e escuro, confirma em
+  Tabela, Kanban e Gantt os contratos de rolagem de [views.md](views.md) — sem
+  rolagem horizontal na página, cabeçalho saindo até os filtros fixos, página
+  sem rolar além disso, títulos de coluna sob os filtros, rolagem própria de
+  cada view, barra horizontal do Gantt visível e alinhada — e que selecionar uma
+  tarefa não desloca a tabela;
+- `npm run qa:contrast` (`tests/visual/contrast-check.mjs`): percorre todas as
+  cenas nos dois temas e falha com texto abaixo de 4,5:1 (3:1 para texto grande
+  ou controle desativado) ou borda presente mas quase invisível (entre 1,02:1 e
+  1,3:1), conforme [ux-accessibility.md](ux-accessibility.md).
+
+`npm run qa:ui` executa os dois e roda também no **Windows quality gate**. Os
+relatórios JSON ficam em `.local/visual/checks/`.
+
+### QA completo antes do release
+
+`npm run qa:full` (`scripts/qa-full.mjs`) executa, em sequência e sem parar na
+primeira falha, todos os gates do CI (auditoria npm, índice de documentação,
+lint, typecheck, testes, jornada E2E de aplicação, desempenho, build do
+frontend, `cargo fmt`, Clippy e testes Rust com o E2E nativo), as verificações
+de interface e a regressão visual: captura todas as cenas nos dois temas e
+compara com a referência aprovada neste computador. Leva cerca de 8 a 12
+minutos; `--skip=rust,performance` e `--only=layout,contrast` restringem os
+grupos.
+
+O relatório fica em `.local/qa/<data>/`: `report.md` com o resultado de cada
+etapa e o fim do log das que falharam, `logs/` com a saída completa e
+`visual-review.html` com referência, captura atual e diferença lado a lado.
+O resultado é **APROVADO** (código 0), **REPROVADO** (1) ou **REVISAR VISUAL** (2,
+quando só a aparência mudou). Mudança visual esperada é aprovada com
+`npm run visual:approve`, que copia as capturas da última execução para
+`.local/visual/approved-light` e `approved-dark`; mudança inesperada é tratada
+como regressão. A referência é local e nunca versionada, porque fontes e escala
+do Windows alteram pixels entre máquinas. O `qa:full` não substitui a validação
+manual no app real: janela nativa, diálogos do Windows, instalador e atualização
+continuam fora do harness.
 
 ## Observações operacionais
 
