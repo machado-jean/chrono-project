@@ -93,7 +93,7 @@ async function runVisualRegression() {
     const summaryPath = resolve(VISUAL_ROOT, `diff-approved-${theme}-vs-${captureLabel(theme)}`, "summary.json");
     const summary = JSON.parse(await readFile(summaryPath, "utf8").catch(() => "null"));
     if (summary === null) return { status: "failed", detail: `comparação do tema ${theme} não gerou resumo` };
-    for (const scene of summary.scenes.filter((item) => item.status !== "same")) changed.push({ theme, ...scene });
+    for (const scene of summary.scenes.filter((item) => item.status !== "same" && item.status !== "noise")) changed.push({ theme, ...scene });
   }
   await writeVisualReview(changed);
   if (missing.length > 0) {

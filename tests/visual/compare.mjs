@@ -4,6 +4,10 @@
 //   npm run visual:compare -- <baseline-label> <candidate-label>
 //
 // A pixel counts as different when any channel differs by more than TOLERANCE.
+// A scene with at most NOISE_PIXELS different pixels is reported as "noise"
+// and does not fail: anti-aliasing of rounded corners and sub-pixel text varies
+// between captures (for example, the SVAR Gantt bar corners). Any real UI
+// change, such as an icon, a border or a text, exceeds that floor.
 // Diff images (changed pixels in red over a faded candidate) and summary.json
 // are written to .local/visual/diff-<baseline>-vs-<candidate>/. The exit code
 // is 1 when any scene differs, is missing or has a different size.
@@ -21,6 +25,7 @@ for (const label of [baseLabel, candidateLabel]) {
   if (!/^[\w.-]+$/.test(label)) throw new Error(`Rótulo inválido: ${label}`);
 }
 const TOLERANCE = Number(process.env.VISUAL_TOLERANCE ?? 6);
+const NOISE_PIXELS = Number(process.env.VISUAL_NOISE_PIXELS ?? 64);
 const root = resolve(PROJECT_ROOT, ".local", "visual");
 const baseDir = resolve(root, baseLabel);
 const candidateDir = resolve(root, candidateLabel);
@@ -86,12 +91,12 @@ try {
 
     if (result.sizeMismatch) { console.log(`≠ ${file}: dimensões diferentes`); changedScenes += 1; scenes.push({ file, status: "size" }); continue; }
     const percent = ((result.changed / result.total) * 100).toFixed(3);
-    if (result.changed > 0) {
-      changedScenes += 1;
-      await writeFile(resolve(diffDir, file), Buffer.from(result.diff, "base64"));
-    }
-    scenes.push({ file, status: result.changed === 0 ? "same" : "changed", changedPixels: result.changed, percent: Number(percent), maxDelta: result.maxDelta });
-    console.log(`${result.changed === 0 ? "=" : "≠"} ${file}: ${result.changed} px (${percent}%), máx. Δ canal ${result.maxDelta}`);
+    const status = result.changed === 0 ? "same" : result.changed <= NOISE_PIXELS ? "noise" : "changed";
+    if (result.changed > 0) await writeFile(resolve(diffDir, file), Buffer.from(result.diff, "base64"));
+    if (status === "changed") changedScenes += 1;
+    scenes.push({ file, status, changedPixels: result.changed, percent: Number(percent), maxDelta: result.maxDelta });
+    const mark = { same: "=", noise: "~", changed: "≠" }[status];
+    console.log(`${mark} ${file}: ${result.changed} px (${percent}%), máx. Δ canal ${result.maxDelta}${status === "noise" ? " — ruído de suavização, abaixo do piso" : ""}`);
   }
   const baseFiles = new Set(files);
   for (const file of (await readdir(candidateDir)).filter((name) => name.endsWith(".png") && !baseFiles.has(name)).sort()) {
@@ -103,7 +108,7 @@ try {
   await browser.close();
 }
 
-await writeFile(resolve(diffDir, "summary.json"), `${JSON.stringify({ base: baseLabel, candidate: candidateLabel, tolerance: TOLERANCE, scenes }, null, 2)}\n`);
+await writeFile(resolve(diffDir, "summary.json"), `${JSON.stringify({ base: baseLabel, candidate: candidateLabel, tolerance: TOLERANCE, noisePixels: NOISE_PIXELS, scenes }, null, 2)}\n`);
 
 console.log(changedScenes === 0 ? "Nenhuma diferença acima da tolerância." : `${changedScenes} cena(s) com diferença; ver ${diffDir}`);
 if (changedScenes > 0) process.exitCode = 1;

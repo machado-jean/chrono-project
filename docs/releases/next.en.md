@@ -3,6 +3,18 @@
 This is the living draft for the version after v0.4.1. Do not reuse published
 items; the historical note is [v0.4.1.en.md](v0.4.1.en.md).
 
+## Fixes
+
+- Getting started guide: the card now sits on whole pixels, so its text is
+  always sharp; previously fractional measurements could blur it slightly
+  depending on its position.
+
+## Quality and maintenance
+
+- The `qa:full` visual comparison no longer reports false differences: the
+  guide card position is stable and variations of up to 64 pixels in corner
+  anti-aliasing (Gantt bars) count as noise.
+
 ## Scope not yet confirmed
 
 - UX improvements prioritised from reproducible friction in real use;

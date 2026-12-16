@@ -4,6 +4,18 @@ Este é o rascunho vivo da próxima versão após a v0.4.1. Não reutilizar iten
 publicados; a nota histórica correspondente está em
 [v0.4.1.md](v0.4.1.md).
 
+## Correções
+
+- Guia de primeiros passos: o cartão passa a ficar em pixels inteiros, com o
+  texto sempre nítido; antes, medidas fracionárias podiam deixá-lo levemente
+  borrado conforme a posição.
+
+## Qualidade e manutenção
+
+- A comparação visual do `qa:full` deixou de acusar falsas diferenças: a
+  posição do cartão do guia é estável e variações de até 64 pixels na
+  suavização de cantos (barras do Gantt) são tratadas como ruído.
+
 ## Escopo ainda não confirmado
 
 - melhorias de UX priorizadas a partir de atritos reproduzíveis em uso real;
