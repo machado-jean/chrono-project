@@ -243,6 +243,8 @@ preencher lacunas históricas sem uma correção factual explícita.
 | [`v0.2.9.md`](releases/v0.2.9.md) | Relatórios PDF críticos, importação estável e atualização coordenada de dependências. |
 | [`v0.3.0.md`](releases/v0.3.0.md) | Localização PT-BR/EN, catálogo interno de feriados e hardening de dependências. |
 | [`v0.3.0.en.md`](releases/v0.3.0.en.md) | English release notes for v0.3.0. |
+| [`v0.4.1.md`](releases/v0.4.1.md) | Guia de primeiros passos, criação de tarefas mais clara, fechar ao clicar fora e filtros recolhíveis. |
+| [`v0.4.1.en.md`](releases/v0.4.1.en.md) | English release notes for v0.4.1. |
 | [`v0.4.0.md`](releases/v0.4.0.md) | Modo escuro, idioma pelo sistema, verificação de atualizações opcional e contraste revisado. |
 | [`v0.4.0.en.md`](releases/v0.4.0.en.md) | English release notes for v0.4.0. |
 

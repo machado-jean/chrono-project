@@ -10,6 +10,8 @@ Unpublished scope is in [`docs/releases/next.md`](docs/releases/next.md).
 
 ## Published versions
 
+- [0.4.1](docs/releases/v0.4.1.en.md) — getting started guide, clearer task
+  creation, close on outside click, and collapsible filters.
 - [0.4.0](docs/releases/v0.4.0.en.md) — dark mode, system language, optional
   update check, and reviewed contrast.
 - [0.3.0](docs/releases/v0.3.0.en.md) — bilingual interface, internal holiday

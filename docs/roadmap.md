@@ -31,14 +31,14 @@ Não usar percentuais subjetivos. O progresso deve ser demonstrado por entregáv
 
 | Item | Estado |
 | --- | --- |
-| Etapa do produto | v0.4.0 publicada em 16/12/2026 (modo escuro, idioma pelo sistema, verificação de atualizações opcional); pacote 0.2.7 publicado no WinGet em 14/12/2026 e 0.4.0 em 16/12/2026 (sem ícone, reservado a editores verificados) |
+| Etapa do produto | v0.4.1 em publicação (guia de primeiros passos, criação de tarefas mais clara, filtros recolhíveis), sobre a v0.4.0 publicada em 16/12/2026; pacote 0.2.7 publicado no WinGet em 14/12/2026 e 0.4.0 em 16/12/2026 (sem ícone, reservado a editores verificados) |
 | Fase ativa | Evolução pós-v0.3.0: UX, distribuição e medição de desempenho |
 | Próxima fase | Inventário de atritos UX com dados reais, sem antecipar redesign amplo |
-| Versão da aplicação | `0.4.0` |
+| Versão da aplicação | `0.4.1` |
 | Versão do schema SQLite | `9` |
-| Último commit de referência | `f298176` — rolagem e layout em janelas estreitas (#61), base do release v0.4.0 |
-| Branch de trabalho | `release/v0.4.0`, integrada à `main` por Pull Request |
-| Checkpoints obrigatórios | release v0.4.0 preparado pelo runbook; próximo incremento seguirá o fluxo de PR e quality gate |
+| Último commit de referência | `db70845` — CI de `main` reaproveita a aprovação do PR (#66), base do release v0.4.1 |
+| Branch de trabalho | `release/v0.4.1`, integrada à `main` por Pull Request |
+| Checkpoints obrigatórios | release v0.4.1 preparado pelo runbook; próximo incremento seguirá o fluxo de PR e quality gate |
 | Funcionalidades de negócio | Core, scheduler, views, reutilização e portabilidade implementados |
 
 ## Visão geral das fases
@@ -70,7 +70,9 @@ escopo, critérios e ordem estão em
 
 A [v0.4.0](releases/v0.4.0.md) entregou desse ciclo o modo escuro, o idioma
 pelo sistema, a verificação de atualizações opcional, a revisão de contraste do
-tema claro e a redução do instalador padrão de 7,1 MB para 5,7 MB.
+tema claro e a redução do instalador padrão de 7,1 MB para 5,7 MB. A
+[v0.4.1](releases/v0.4.1.md) acrescentou o guia de primeiros passos, a criação
+de tarefas mais clara, o fechamento ao clicar fora e os filtros recolhíveis.
 
 ## Fase 0 — Ambiente
 
