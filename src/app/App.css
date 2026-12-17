@@ -298,6 +298,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .project-name-input, .project-description-input { width: 100%; padding: 2px 4px; background: transparent; border: 1px solid transparent; border-radius: 5px; }
 .project-name-input { font-size: 23px; font-weight: 720; letter-spacing: -0.02em; }
 .project-description-input { margin-top: 2px; font-size: 12px; }
+/* The browser default placeholder grey falls below 4.5:1 on the header background. */
+.project-description-input::placeholder { color: var(--text-slate-46); opacity: 1; }
 .project-name-input:hover, .project-description-input:hover, .project-name-input:focus, .project-description-input:focus { background: var(--bg-neutral-98); border-color: var(--line-slate-85); }
 .project-meta { margin: 7px 4px 0; font-size: 11px; }
 .project-header-actions { --project-header-control-height: 34px; display: flex; align-self: stretch; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 10px; }
@@ -389,7 +391,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .dependency-impact-list { display: grid; gap: 8px; max-height: 280px; margin: 4px 0 16px; padding: 0; overflow: auto; list-style: none; }
 .dependency-impact-list li { display: grid; grid-template-columns: minmax(140px, 1fr) auto auto auto; align-items: center; gap: 9px; padding: 9px 10px; border: 1px solid var(--line-slate-86); font-size: 12px; }
 .dependency-impact-list li span { color: var(--text-slate-40); }
-.table-scroll-shell { position: relative; min-width: 0; }
+.table-scroll-shell { position: relative; min-width: 0; container: table-viewport / inline-size; }
 .table-scroll { overflow-x: hidden; overflow-y: auto; border: 1px solid var(--line-neutral-86-3); }
 .table-horizontal-scrollbar { height: 18px; overflow-x: auto; overflow-y: hidden; border: 1px solid var(--line-slate-85); border-top: 0; scrollbar-width: auto; }
 .table-horizontal-scrollbar > div { height: 1px; }
@@ -543,9 +545,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .save-row-button { border: 1px solid var(--line-violet-39); }
 .delete-row-button { background: transparent; border: 1px solid transparent; }
 .empty-table { height: 240px; text-align: center !important; vertical-align: middle !important; }
-.empty-table strong, .empty-table span { display: block; }
-.empty-table strong { color: var(--text-slate-34-2); font-size: 13px; }
-.empty-table span { margin-top: 5px; color: var(--text-slate-46); font-size: 11px; }
+/*
+ * The cell spans every column, wider than the visible table when it scrolls
+ * sideways. The content is centred on the visible width (100cqi of the
+ * .table-scroll-shell container) and stays put while scrolling.
+ * Child combinator: the + sign inside the create button is also a span.
+ */
+.empty-table-content { position: sticky; left: 0; width: 100cqi; max-width: 100%; }
+.empty-table-content > strong, .empty-table-content > span { display: block; }
+.empty-table-content > strong { color: var(--text-slate-34-2); font-size: 13px; }
+.empty-table-content > span { margin-top: 5px; color: var(--text-slate-46); font-size: 11px; }
 
 .project-views { flex-direction: column; }
 .workspace-menu-bar { position: relative; display: flex; }
