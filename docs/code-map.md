@@ -54,7 +54,6 @@ intervalo. A ordem de modularização e as regras estão na
 | `src-tauri/src/portability.rs` | 1.630 | data-portability |
 | `src/state/use-workspace.ts` | 1.818 | state |
 | `src/features/table/TaskTable.tsx` | 1.794 | table |
-| `src-tauri/src/persistence.rs` | 1.040 | persistence |
 | `src/features/gantt/TaskGantt.tsx` | 1.164 | gantt |
 | `src-tauri/src/migration_compatibility.rs` | 670 | persistence |
 | `src-tauri/src/database.rs` | 697 | persistence |
@@ -116,7 +115,7 @@ Contagem de v0.4.1; atualizar quando um arquivo da lista for dividido.
 
 ## persistence
 
-- Módulos: `src-tauri/src/` (`persistence`, `database`, `commands`,
+- Módulos: `src-tauri/src/` (`persistence/` com `records`, `workspace`, `projects`, `tasks`, `baselines`, `reuse` e `gantt_history`, `database`, `commands`,
   `migration_compatibility`, `development_root`, `lib`),
   `src-tauri/migrations/`, `src/repositories/`.
 - Testes: módulos `#[cfg(test)]` de cada arquivo Rust, em `src-tauri/src/<módulo>/tests.rs` para `persistence` e `migration_compatibility` (`npm run test:e2e:native`).
