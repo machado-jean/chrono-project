@@ -1,0 +1,362 @@
+/* @module styles/60-color-system  @area theme  @summary Light Gantt dividers, shared light composition and the consolidated color system. */
+/* Divisórias do Gantt claro com o mesmo mínimo de contraste das demais bordas. */
+.gantt-chart-shell .wx-willow-theme { --wx-gantt-border-color: var(--line-neutral-86-2); --wx-gantt-border: 1px solid var(--line-neutral-86-2); }
+
+/* Rótulo da barra-resumo: escuro sobre o latão claro; o tema escuro inverte o token. */
+.gantt-chart-shell .wx-bar.wx-summary .wx-content { color: var(--text-slate-21-2); }
+
+
+/* Composição clara compartilhada pelas três visualizações. */
+.project-header {
+  border-bottom-color: var(--line-slate-75);
+}
+
+.project-header::before {
+  width: 2px;
+  background: var(--bg-chrono-brass);
+}
+
+.view-command-bar {
+  border-bottom-color: var(--line-slate-82);
+}
+
+.filter-grid {
+  border-color: var(--line-neutral-85);
+  border-top: 1px solid var(--line-slate-79);
+}
+
+.task-table th {
+  color: var(--text-slate-34);
+  border-right-color: var(--line-neutral-86-4);
+  border-bottom: 1px solid var(--line-slate-75);
+  font-family: inherit;
+  font-weight: 720;
+  letter-spacing: 0.04em;
+}
+
+.table-column-help {
+  color: var(--text-slate-44);
+  background: var(--bg-neutral-99);
+  border-color: var(--line-slate-75);
+}
+
+.table-column-resize-handle::after {
+  background: var(--bg-neutral-72);
+}
+
+.table-horizontal-scrollbar {
+  background: var(--bg-neutral-93);
+  scrollbar-color: #7b8c93 #e8ecec;
+}
+
+.task-table td {
+  color: var(--text-slate-30);
+  background: var(--bg-neutral-100);
+  border-right-color: var(--line-neutral-86-2);
+  border-bottom-color: var(--line-neutral-86-2);
+}
+
+.task-table tbody tr:nth-child(even):not(.dirty):not(.schedule-conflict) td {
+  background: var(--bg-neutral-99);
+}
+
+.task-table tbody tr:not(.dirty):not(.schedule-conflict):hover td,
+.task-table tbody tr:nth-child(even):not(.dirty):not(.schedule-conflict):hover td {
+  background: var(--bg-neutral-96);
+}
+
+.kanban-column,
+.gantt-legend,
+.gantt-dependency-focus,
+.gantt-inspector {
+  color: var(--text-slate-34);
+}
+
+/* Sistema cromático consolidado: neutros firmes e acentos funcionais vivos. */
+body,
+.app-shell,
+.workspace-main {
+  color: var(--text-chrono-text);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline-color: var(--line-chrono-focus);
+}
+
+input,
+select,
+textarea {
+  accent-color: var(--text-chrono-cyan);
+}
+
+.window-navigation button:hover:not(:disabled),
+.workspace-menu > summary:hover,
+.workspace-menu[open] > summary,
+.project-sidebar .icon-button:hover,
+.view-rail button:hover {
+  color: var(--text-chrono-cyan-dark);
+}
+
+.project-item.selected,
+.view-rail button.active {
+  color: var(--text-slate-21);
+}
+
+.project-item.selected {
+  box-shadow: inset 3px 0 0 var(--shadow-chrono-cyan);
+}
+
+.project-color,
+.project-item.selected .project-color {
+  background: var(--bg-chrono-cyan);
+}
+
+.project-name-input {
+  color: var(--text-slate-19);
+}
+
+.project-description-input,
+.project-meta,
+.task-toolbar p,
+.kanban-meta,
+.kanban-card-footer,
+.gantt-scroll-hint {
+  color: var(--text-chrono-muted);
+}
+
+.primary-button,
+.save-row-button {
+  color: var(--text-neutral-100);
+  background: var(--bg-chrono-cyan);
+  border-color: var(--line-chrono-cyan-dark);
+}
+
+.primary-button:hover:not(:disabled),
+.save-row-button:hover:not(:disabled) {
+  background: var(--bg-chrono-cyan-dark);
+}
+
+.secondary-button,
+.bulk-task-actions button,
+.task-reuse-actions button,
+.task-more-button,
+.order-buttons button,
+.gantt-history-actions button {
+  color: var(--text-slate-30);
+  background: var(--bg-neutral-100);
+  border-color: var(--line-slate-75);
+}
+
+.secondary-button:hover:not(:disabled),
+.bulk-task-actions button:hover:not(:disabled),
+.task-reuse-actions button:hover:not(:disabled),
+.task-more-button:hover:not(:disabled),
+.task-more-button[aria-expanded="true"],
+.order-buttons button:hover:not(:disabled),
+.gantt-history-actions button:hover:not(:disabled) {
+  color: var(--text-chrono-cyan-dark);
+  background: var(--bg-neutral-94-2);
+  border-color: var(--line-teal-62);
+}
+
+.danger-button,
+.delete-row-button,
+.danger-menu-item,
+.baseline-delete-button {
+  color: var(--text-chrono-danger);
+}
+
+.danger-button:hover:not(:disabled),
+.delete-row-button:hover,
+.danger-menu-item:hover:not(:disabled),
+.baseline-delete-button:hover:not(:disabled) {
+  color: var(--text-orange-31);
+  background: var(--bg-stone-91);
+  border-color: var(--line-red-64);
+}
+
+.workspace-menu-popover,
+.project-context-menu,
+.app-context-menu,
+.gantt-context-menu,
+.baseline-history {
+  color: var(--text-chrono-text);
+  border-color: var(--line-slate-68);
+  box-shadow: 0 10px 26px rgb(28 43 50 / 20%);
+}
+
+.workspace-menu-popover button:hover:not(:disabled),
+.project-context-menu button:hover:not(:disabled),
+.app-context-menu button:hover:not(:disabled),
+.app-context-menu button:focus-visible,
+.gantt-context-menu > button:first-child:hover,
+.gantt-context-predecessor > button:hover {
+  color: var(--text-chrono-cyan-dark);
+  background: var(--bg-slate-91);
+}
+
+.template-dialog,
+.portability-modal,
+.pdf-export-dialog {
+  color: var(--text-chrono-text);
+  border: 1px solid var(--line-slate-68);
+  border-top: 3px solid var(--line-chrono-cyan);
+  border-radius: 6px;
+  box-shadow: 0 22px 55px rgb(20 34 40 / 30%);
+}
+
+.dialog-backdrop,
+.modal-backdrop {
+  background: rgb(18 36 43 / 58%);
+}
+
+.template-dialog h2,
+.portability-modal h2,
+.pdf-export-dialog h2,
+.gantt-inspector h3 {
+  color: var(--text-slate-19);
+}
+
+.template-card,
+.task-details,
+.completion-review-data > div,
+.dependency-impact-list li,
+.import-row,
+.pdf-format-options label,
+.gantt-dependency-focus,
+.gantt-inspector,
+.gantt-inspector dl {
+  color: var(--text-slate-30);
+  background: var(--bg-neutral-96-2);
+  border-color: var(--line-slate-82);
+  border-radius: 4px;
+}
+
+.pdf-format-options label.selected {
+  color: var(--text-blue-30);
+  background: var(--bg-slate-91);
+  border-color: var(--line-chrono-cyan);
+  box-shadow: inset 3px 0 0 var(--shadow-chrono-cyan);
+}
+
+.cell-input:hover,
+.cell-select:hover,
+.cell-input:focus,
+.cell-select:focus,
+.task-details input,
+.task-details select,
+.task-details textarea,
+.template-dialog input,
+.template-dialog textarea,
+.pdf-export-grid input,
+.pdf-export-grid select,
+.gantt-inspector select,
+.gantt-schedule-form input,
+.filter-grid input,
+.filter-grid select {
+  color: var(--text-slate-22-2);
+  background: var(--bg-neutral-100);
+  border-color: var(--line-slate-75);
+}
+
+.cell-input:focus,
+.cell-select:focus,
+.task-details input:focus,
+.task-details select:focus,
+.task-details textarea:focus,
+.template-dialog input:focus,
+.template-dialog textarea:focus,
+.pdf-export-grid input:focus,
+.pdf-export-grid select:focus,
+.gantt-inspector select:focus,
+.gantt-schedule-form input:focus,
+.filter-grid input:focus,
+.filter-grid select:focus {
+  border-color: var(--line-chrono-focus);
+  box-shadow: 0 0 0 2px rgb(0 141 156 / 13%);
+}
+
+.summary-badge,
+.kanban-summary-badge,
+.kanban-tags li {
+  color: var(--text-slate-33);
+  background: var(--bg-neutral-91-2);
+}
+
+.priority {
+  color: var(--text-slate-30);
+  background: var(--bg-neutral-91);
+  border: 1px solid var(--line-slate-82);
+}
+
+.priority-low { color: var(--text-green-34); background: var(--bg-slate-92); border-color: var(--line-teal-72); }
+.priority-high { color: var(--text-amber-36); background: var(--bg-amber-91); border-color: var(--line-amber-70); }
+.priority-critical { color: var(--text-orange-31); background: var(--bg-stone-89); border-color: var(--line-red-64); }
+
+.health-badge {
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.health-no_deadline { color: var(--text-slate-34); background: var(--bg-neutral-91); border-color: var(--line-slate-79); }
+.health-on_track { color: var(--text-green-34); background: var(--bg-slate-92); border-color: var(--line-teal-72); }
+.health-at_risk { color: var(--text-amber-36); background: var(--bg-amber-91-2); border-color: var(--line-amber-70); }
+.health-overdue { color: var(--text-orange-31); background: var(--bg-stone-89); border-color: var(--line-red-62); }
+.health-completed_late { color: var(--text-amber-36); background: var(--bg-amber-91); border-color: var(--line-amber-70); }
+.health-cancelled { color: var(--text-slate-37); background: var(--bg-neutral-91); border-color: var(--line-slate-77); }
+
+.calendar-warning,
+.schedule-conflict-summary,
+.completion-blocked-message,
+.import-warning,
+.baseline-warning {
+  color: var(--text-amber-36);
+  background: var(--bg-amber-91);
+  border-color: var(--line-amber-64);
+  border-radius: 4px;
+}
+
+.task-row.dirty td { background: transparent; }
+.task-row.dirty .selection-cell { box-shadow: inset 3px 0 #cf8b21; }
+.task-row.dirty .task-title-cell { background: var(--bg-neutral-99); }
+.dependency-item.dirty { background: var(--bg-stone-96); border-color: var(--line-amber-71); }
+
+.error-banner,
+.clipboard-error-toast,
+.view-error,
+.update-check-result .update-check-error {
+  color: var(--text-orange-31);
+  background: var(--bg-stone-91);
+  border-color: var(--line-red-62);
+}
+
+.saving-toast {
+  color: var(--text-neutral-100);
+  background: var(--bg-blue-29);
+  border: 1px solid var(--line-teal-46);
+  border-radius: 4px;
+}
+
+.save-state-indicator.dirty { color: var(--text-amber-33); background: var(--bg-amber-86); }
+.save-state-indicator.saving { color: var(--text-blue-30); background: var(--bg-slate-87); }
+.save-state-indicator.error { color: var(--text-orange-31); background: var(--bg-red-82); }
+
+.kanban-column.status-in-progress { border-top-color: var(--line-blue-48); }
+.kanban-column.status-blocked { border-top-color: var(--line-amber-53); }
+.kanban-column.status-completed { border-top-color: var(--line-green-45); }
+.kanban-column.status-cancelled { border-top-color: var(--line-stone-45); }
+
+.kanban-progress span,
+.gantt-legend i {
+  background: var(--bg-chrono-cyan);
+}
+
+.gantt-legend .legend-summary { background: var(--bg-chrono-brass); }
+.gantt-chart-shell .wx-line:hover > .wx-line-draw { stroke: var(--graphic-chrono-cyan); }
+.loading-indicator { border-color: var(--line-slate-82); border-top-color: var(--line-chrono-cyan); }
