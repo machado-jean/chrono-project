@@ -51,11 +51,11 @@ modularization order and rules are in
 | --- | ---: | --- |
 | `tests/unit/app/App.test.tsx` | 2,751 | ui |
 | `src/app/App.css` | 2,607 | theme |
-| `src-tauri/src/portability.rs` | 2,349 | data-portability |
+| `src-tauri/src/portability.rs` | 1,630 | data-portability |
 | `src/state/use-workspace.ts` | 1,818 | state |
-| `src-tauri/src/persistence.rs` | 1,751 | persistence |
+| `src-tauri/src/persistence.rs` | 1,040 | persistence |
 | `src/features/gantt/TaskGantt.tsx` | 1,164 | gantt |
-| `src-tauri/src/migration_compatibility.rs` | 1,011 | persistence |
+| `src-tauri/src/migration_compatibility.rs` | 670 | persistence |
 | `src/i18n/language.tsx` | 805 | i18n |
 | `src-tauri/src/database.rs` | 697 | persistence |
 | `src/app/App.tsx` | 596 | ui |
@@ -119,7 +119,7 @@ Counts from v0.4.1; update when a listed file is split.
 - Modules: `src-tauri/src/` (`persistence`, `database`, `commands`,
   `migration_compatibility`, `development_root`, `lib`),
   `src-tauri/migrations/`, `src/repositories/`.
-- Tests: `#[cfg(test)]` modules of each Rust file (`npm run test:e2e:native`).
+- Tests: `#[cfg(test)]` modules of each Rust file, in `src-tauri/src/<module>/tests.rs` for `persistence` and `migration_compatibility` (`npm run test:e2e:native`).
 - Docs: [`data-model.en.md`](data-model.en.md) · ADR 002, 005, 011, 012, 026.
 - Claude Code rules: `.claude/rules/database.md`, `.claude/rules/rust.md`.
 
@@ -127,7 +127,7 @@ Counts from v0.4.1; update when a listed file is split.
 
 - Modules: `src-tauri/src/portability.rs`, `src/features/import-export/`
   (`PortabilityPanel`, `safe-filename`).
-- Tests: `#[cfg(test)]` module of `portability.rs`, application E2E journey.
+- Tests: `src-tauri/src/portability/tests.rs`, application E2E journey.
 - Docs: [`import-export.en.md`](import-export.en.md) · ADR 015.
 - Claude Code rules: `.claude/rules/import-export.md`.
 
