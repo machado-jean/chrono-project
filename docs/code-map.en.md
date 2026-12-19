@@ -49,14 +49,14 @@ modularization order and rules are in
 
 | File | Lines | Area |
 | --- | ---: | --- |
-| `tests/unit/app/App.test.tsx` | 2.751 | ui |
-| `src/app/App.css` | 2.607 | theme |
-| `src-tauri/src/portability.rs` | 2.349 | data-portability |
-| `src/state/use-workspace.ts` | 1.818 | state |
-| `src/features/table/TaskTable.tsx` | 1.794 | table |
-| `src-tauri/src/persistence.rs` | 1.751 | persistence |
-| `src/features/gantt/TaskGantt.tsx` | 1.164 | gantt |
-| `src-tauri/src/migration_compatibility.rs` | 1.011 | persistence |
+| `tests/unit/app/App.test.tsx` | 2,751 | ui |
+| `src/app/App.css` | 2,607 | theme |
+| `src-tauri/src/portability.rs` | 2,349 | data-portability |
+| `src/state/use-workspace.ts` | 1,818 | state |
+| `src/features/table/TaskTable.tsx` | 1,794 | table |
+| `src-tauri/src/persistence.rs` | 1,751 | persistence |
+| `src/features/gantt/TaskGantt.tsx` | 1,164 | gantt |
+| `src-tauri/src/migration_compatibility.rs` | 1,011 | persistence |
 | `src/i18n/language.tsx` | 805 | i18n |
 | `src-tauri/src/database.rs` | 697 | persistence |
 | `src/app/App.tsx` | 596 | ui |
