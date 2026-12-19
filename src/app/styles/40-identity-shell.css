@@ -1,0 +1,371 @@
+/* @module styles/40-identity-shell  @area theme  @summary First Chrono identity layer: shell, navigation and Table. */
+/* Primeira etapa da identidade visual Chrono: shell, navegação e Tabela. */
+
+.project-sidebar {
+  position: relative;
+  border-right-color: var(--line-slate-5);
+}
+
+.project-sidebar::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  content: "";
+  background: var(--bg-chrono-brass);
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.brand-block {
+  padding-right: 3px;
+  padding-bottom: 14px;
+}
+
+.brand-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.brand-copy small {
+  color: var(--text-slate-45-2);
+  font-size: 8px;
+  font-weight: 720;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.brand-context,
+.sidebar-heading h2 {
+  font-family: "Bahnschrift", "Segoe UI Variable", "Segoe UI", sans-serif;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 34%));
+}
+
+.project-sidebar .icon-button {
+  grid-template-columns: 14px 1fr;
+  align-items: center;
+  gap: 2px;
+}
+
+.project-sidebar .icon-button > span {
+  color: var(--text-chrono-brass-soft);
+  font-size: 18px;
+}
+
+.project-sidebar .icon-button:hover {
+  border-color: transparent;
+}
+
+.create-project-form {
+  background: var(--bg-neutral-93);
+  border-color: var(--line-neutral-85);
+  border-radius: 4px;
+}
+
+.create-project-form label {
+  color: var(--text-slate-42-2);
+}
+
+.create-project-form input,
+.create-project-form textarea {
+  color: var(--text-chrono-text);
+  background: var(--bg-neutral-100);
+  border-color: var(--line-slate-82);
+  border-radius: 3px;
+}
+
+.project-sidebar .icon-button > small {
+  color: var(--text-slate-83);
+  font-size: 7px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sidebar-heading {
+  padding-top: 18px;
+  padding-bottom: 12px;
+}
+
+.sidebar-heading > span {
+  display: grid;
+  gap: 2px;
+}
+
+.sidebar-heading > span > small {
+  color: var(--text-chrono-brass-soft);
+  font-size: 8px;
+  font-weight: 730;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.project-list {
+  position: relative;
+}
+
+.project-list::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24px;
+  width: 1px;
+  content: "";
+  background: var(--bg-slate-33);
+  pointer-events: none;
+}
+
+.project-item {
+  position: relative;
+  border-bottom: 1px solid var(--line-slate-23);
+}
+
+.project-item:hover {
+  border-bottom-color: var(--line-slate-33-2);
+}
+
+.project-item.selected {
+  border-bottom-color: var(--line-slate-40);
+}
+
+.project-item.selected::after {
+  position: absolute;
+  top: 50%;
+  right: -14px;
+  width: 0;
+  height: 0;
+  content: "";
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 8px solid var(--line-chrono-brass);
+  transform: translateY(-50%);
+}
+
+.project-index {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 30px;
+  height: 23px;
+  place-items: center;
+  align-self: center;
+  margin-left: 7px;
+  color: var(--text-neutral-74);
+  background: var(--bg-chrono-ink-900);
+  border: 1px solid var(--line-slate-40);
+  border-radius: 2px;
+  font-family: "Bahnschrift", "Segoe UI Variable", "Segoe UI", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.project-item.selected .project-index {
+  color: var(--text-slate-8);
+  background: var(--bg-chrono-brass-soft);
+  border-color: var(--line-chrono-brass-soft);
+}
+
+.project-context-menu,
+.app-context-menu,
+.workspace-menu-popover {
+  border-top: 2px solid var(--line-chrono-brass);
+  border-radius: 3px;
+}
+
+.project-context-menu button,
+.app-context-menu button,
+.workspace-menu-popover button {
+  border-radius: 2px;
+}
+
+.workspace-menu-bar {
+  gap: 0;
+  padding-right: 18px;
+  padding-left: 18px;
+  border-bottom-color: var(--line-chrono-line-strong);
+}
+
+.workspace-menu-signature {
+  display: grid;
+  width: 119px;
+  align-content: center;
+  gap: 1px;
+  padding: 4px 13px 2px 2px;
+}
+
+.workspace-menu-signature span {
+  color: var(--text-chrono-ink-800);
+  font-family: "Bahnschrift", "Segoe UI Variable", "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 760;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.workspace-menu-signature small {
+  color: var(--text-slate-45-2);
+  font-size: 7px;
+  font-weight: 720;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.workspace-menu-separator {
+  width: 1px;
+  height: 33px;
+  align-self: center;
+  margin-right: 7px;
+  background: var(--bg-chrono-line-strong);
+  box-shadow: 3px 0 0 rgb(201 150 53 / 28%);
+}
+
+.workspace-menu > summary {
+  gap: 8px;
+  border-right: 1px solid var(--line-neutral-86-2);
+}
+
+.workspace-menu > summary::before {
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  color: var(--text-chrono-brass);
+  background: var(--bg-slate-21);
+  clip-path: polygon(25% 0, 75% 0, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0 75%, 0 25%);
+  font-family: "Bahnschrift", "Segoe UI Variable", "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 740;
+}
+
+.portability-menu > summary::before { content: "↕"; }
+.project-actions-menu > summary::before { content: "P"; }
+.calendar-settings > summary::before { content: "◷"; }
+.template-library > summary::before { content: "T"; }
+.help-menu > summary::before { content: "?"; }
+
+.workspace-menu[open] > summary::before {
+  color: var(--text-amber-96);
+  background: var(--bg-chrono-cyan-dark);
+}
+
+.workspace-menu > summary:focus-visible,
+.view-tabs button:focus-visible {
+  outline-color: var(--line-chrono-focus);
+}
+
+.project-header {
+  position: relative;
+  padding-top: 19px;
+  padding-bottom: 16px;
+}
+
+.project-header::before {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 17px;
+  content: "";
+}
+
+.project-name,
+.view-heading h2,
+.task-toolbar h2 {
+  color: var(--text-chrono-text);
+  font-family: "Bahnschrift", "Segoe UI Variable", "Segoe UI", sans-serif;
+  letter-spacing: 0.025em;
+}
+
+.project-header-actions select,
+.secondary-button,
+.danger-button,
+.primary-button,
+.quick-task-form input,
+.quick-task-form select {
+  border-radius: 3px;
+}
+
+.primary-button:hover:not(:disabled) {
+  border-color: var(--line-chrono-cyan-dark);
+}
+
+.view-heading p,
+.task-toolbar p {
+  color: var(--text-chrono-muted);
+}
+
+.view-tabs {
+  gap: 2px;
+  padding: 0;
+  background: transparent;
+  border-bottom: 1px solid var(--line-chrono-line-strong);
+  border-radius: 0;
+}
+
+.view-tabs button {
+  min-width: 84px;
+  padding: 7px 12px 6px;
+  color: var(--text-slate-45-4);
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+}
+
+.view-tabs button:hover {
+  color: var(--text-chrono-cyan-dark);
+  background: var(--bg-neutral-93);
+}
+
+.view-tabs button.active {
+  color: var(--text-chrono-ink-900);
+  background: transparent;
+  border-bottom-color: var(--line-chrono-brass);
+  box-shadow: none;
+}
+
+.filter-grid {
+  border-radius: 3px;
+}
+
+.filter-grid label {
+  color: var(--text-slate-44-2);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.filter-grid input,
+.filter-grid select {
+  border-radius: 2px;
+}
+
+.filter-grid input:focus,
+.filter-grid select:focus {
+  outline-color: rgb(8 127 140 / 14%);
+}
+
+.bulk-task-actions {
+  border-radius: 3px;
+}
+
+.bulk-task-actions button {
+  border-radius: 2px;
+}
+
+.table-scroll,
+.table-horizontal-scrollbar {
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+.task-table tbody tr:hover td {
+  background: var(--bg-neutral-96);
+}
+
+.table-column-resize-handle:hover::after,
+.table-column-resize-handle:focus-visible::after {
+  background: var(--bg-teal-72);
+  opacity: 1;
+}
