@@ -25,6 +25,10 @@ publicados; a nota histórica correspondente está em
 - Configuração versionada do Claude Code (ADR 036): `CLAUDE.md` curto, regras
   por área, subagentes de revisão, testes, consulta e modularização, e mapa do
   código em `docs/code-map.md`. Sem impacto no aplicativo.
+- Arquivos grandes divididos em módulos menores sem mudar comportamento
+  (ADR 037): catálogo de idiomas, `App.css`, tabela de tarefas, `useWorkspace`,
+  portabilidade, persistência e os testes da aplicação, agora um arquivo por
+  área.
 
 ## Escopo ainda não confirmado
 

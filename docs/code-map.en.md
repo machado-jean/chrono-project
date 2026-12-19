@@ -49,16 +49,17 @@ modularization order and rules are in
 
 | File | Lines | Area |
 | --- | ---: | --- |
-| `tests/unit/app/App.test.tsx` | 2,751 | ui |
 | `src/state/use-workspace.ts` | 1,556 | state |
 | `src/features/gantt/TaskGantt.tsx` | 1,164 | gantt |
 | `src-tauri/src/portability/tests.rs` | 720 | data-portability |
 | `src-tauri/src/persistence/tests.rs` | 714 | persistence |
 | `src-tauri/src/database.rs` | 697 | persistence |
 | `src-tauri/src/migration_compatibility.rs` | 670 | persistence |
+| `tests/unit/app/app-scheduling.test.tsx` | 668 | table |
 | `src/app/App.tsx` | 596 | ui |
 | `src/features/table/TaskRow.tsx` | 570 | table |
 | `src/domain/reporting/project-report-pdf.ts` | 525 | reporting |
+| `tests/unit/app/app-gantt.test.tsx` | 506 | gantt |
 | `tests/e2e/chronoproject.e2e.test.ts` | 496 | ci |
 | `src/features/table/TaskTable.tsx` | 495 | table |
 | `src-tauri/src/commands.rs` | 493 | persistence |
@@ -66,6 +67,7 @@ modularization order and rules are in
 | `src/features/table/PredecessorCell.tsx` | 470 | table |
 | `src-tauri/src/portability/validation.rs` | 446 | data-portability |
 | `src/app/styles/50-desktop-frame.css` | 439 | theme |
+| `tests/unit/app/support/app-fixtures.tsx` | 405 | state |
 
 Counts after the December 2026 modularization (ADR 037); update when a listed
 file changes size significantly.
@@ -107,13 +109,13 @@ file changes size significantly.
 
 - Modules: `src/domain/projects/project.ts`, `src/features/projects/`
   (`ProjectSidebar`, `ProjectHeader`, `ProjectActionsMenu`).
-- Tests: `tests/unit/domain/core.test.ts`, `tests/unit/app/App.test.tsx`.
+- Tests: `tests/unit/domain/core.test.ts`, `tests/unit/app/app-shell.test.tsx`.
 - Docs: [`data-model.en.md`](data-model.en.md).
 
 ## state
 
 - Modules: `src/state/use-workspace.ts` (`useWorkspace`, `WorkspaceController`), `src/state/workspace-types.ts` (inputs and `WorkspaceController`), `src/state/workspace-helpers.ts` (pure helpers).
-- Tests: `tests/unit/app/App.test.tsx`, `tests/e2e/chronoproject.application.e2e.test.tsx`,
+- Tests: `tests/unit/app/app-*.test.tsx` (fixtures in `tests/unit/app/support/`), `tests/e2e/chronoproject.application.e2e.test.tsx`,
   `tests/fixtures/memory-workspace-repository.ts`.
 - Docs: [`architecture.en.md`](architecture.en.md).
 - Claude Code rules: `.claude/rules/state.md`.
@@ -161,28 +163,29 @@ file changes size significantly.
 ## table
 
 - Modules: `src/features/table/` (`TaskTable` container, `TaskRow`, `PredecessorCell`, `SafeDateInput`, `TableColumnHeader`, `HealthBadge`, `column-widths`, `table-dates`, `row-autosave`, `task-table-types`, `task-row-types`).
-- Tests: `tests/unit/app/App.test.tsx`, `tests/unit/app/layout-contract.test.ts`.
+- Tests: `tests/unit/app/app-table-editing.test.tsx`, `tests/unit/app/app-scheduling.test.tsx`,
+  `tests/unit/app/layout-contract.test.ts`.
 - Docs: [`views.en.md`](views.en.md).
 - Claude Code rules: `.claude/rules/interface.md`.
 
 ## kanban
 
 - Modules: `src/features/kanban/TaskKanban.tsx`.
-- Tests: `tests/unit/app/App.test.tsx`.
+- Tests: `tests/unit/app/app-status-and-views.test.tsx`.
 - Docs: [`views.en.md`](views.en.md).
 
 ## gantt
 
 - Modules: `src/features/gantt/` (`TaskGantt`, `gantt-adapter`),
   `src/domain/history/gantt-history.ts`.
-- Tests: `tests/unit/domain/gantt-edit.test.ts`, `tests/unit/app/App.test.tsx`.
+- Tests: `tests/unit/domain/gantt-edit.test.ts`, `tests/unit/app/app-gantt.test.tsx`.
 - Docs: [`views.en.md`](views.en.md) · ADR 013, 026.
 
 ## ui
 
 - Modules: `src/app/App.tsx`, `src/main.tsx`, `src/components/`,
   `src/features/onboarding/`.
-- Tests: `tests/unit/app/{App.test.tsx,layout-contract.test.ts}`,
+- Tests: `tests/unit/app/{app-shell.test.tsx,layout-contract.test.ts}`,
   `tests/unit/components/`, `tests/unit/features/onboarding.test.ts`,
   `tests/visual/`.
 - Docs: [`ux-accessibility.en.md`](ux-accessibility.en.md), [`user-guide.en.md`](user-guide.en.md).
@@ -199,7 +202,7 @@ file changes size significantly.
 ## i18n
 
 - Modules: `src/i18n/language.tsx` (provider, `TranslationKey`), `src/i18n/messages/{pt-BR,en}.ts`.
-- Tests: `tests/unit/app/App.test.tsx`, `tests/unit/components/PreferencesMenu.test.tsx`.
+- Tests: `tests/unit/app/app-shell.test.tsx`, `tests/unit/components/PreferencesMenu.test.tsx`.
 - Docs: [`documentation-language-policy.en.md`](documentation-language-policy.en.md) · ADR 007, 032.
 
 ## updates
