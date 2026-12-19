@@ -51,7 +51,7 @@ intervalo. A ordem de modularização e as regras estão na
 | --- | ---: | --- |
 | `tests/unit/app/App.test.tsx` | 2.751 | ui |
 | `src/state/use-workspace.ts` | 1.556 | state |
-| `src/features/gantt/TaskGantt.tsx` | 1.164 | gantt |
+| `src/features/gantt/TaskGantt.tsx` | 954 | gantt |
 | `src-tauri/src/portability/tests.rs` | 720 | data-portability |
 | `src-tauri/src/persistence/tests.rs` | 714 | persistence |
 | `src-tauri/src/database.rs` | 697 | persistence |
@@ -173,7 +173,8 @@ arquivo da lista mudar de tamanho de forma relevante.
 
 ## gantt
 
-- Módulos: `src/features/gantt/` (`TaskGantt`, `gantt-adapter`),
+- Módulos: `src/features/gantt/` (`TaskGantt`, `GanttInspector`, `GanttContextMenu`,
+  `gantt-config`, `gantt-adapter`),
   `src/domain/history/gantt-history.ts`.
 - Testes: `tests/unit/domain/gantt-edit.test.ts`, `tests/unit/app/App.test.tsx`.
 - Docs: [`views.md`](views.md) · ADR 013, 026.

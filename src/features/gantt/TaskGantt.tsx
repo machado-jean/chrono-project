@@ -3,9 +3,7 @@ import {
   Willow,
   WillowDark,
   type IApi,
-  type IColumnConfig,
   type ILink,
-  type IScaleConfig,
   type TMethodsConfig,
 } from "@svar-ui/react-gantt";
 import "@svar-ui/react-gantt/all.css";
@@ -30,16 +28,7 @@ import { applyGanttDateEdit, planGanttFsMove, type GanttDateEditMode } from "../
 import type { TaskDependency } from "../../domain/scheduling/dependency";
 import type { TaskCriticality } from "../../domain/scheduling/critical-path";
 import { measureViewportHeight } from "../views/scroll-layout";
-
-/** Faixa da barra de rolagem horizontal abaixo do gráfico. */
-const GANTT_SCROLLBAR_ROW_HEIGHT = 24;
-/** Largura em que o SVAR Gantt passa a exibir um único painel. */
-const GANTT_COMPACT_WIDTH = 650;
-import {
-  TASK_STATUSES,
-  type Task,
-  type TaskStatus,
-} from "../../domain/tasks/task";
+import { type Task, type TaskStatus } from "../../domain/tasks/task";
 import { useLanguage } from "../../i18n/language";
 import { taskSaveSucceeded, type TaskSaveResult } from "../../domain/tasks/task-save";
 import {
@@ -51,9 +40,20 @@ import {
   calculateGanttDateRange,
   ganttCalendarClass,
 } from "./gantt-adapter";
-
-type GanttScale = "DAY" | "WEEK" | "MONTH";
-const GANTT_CELL_HEIGHT = 48;
+import {
+  GANTT_CELL_HEIGHT,
+  GANTT_COMPACT_WIDTH,
+  GANTT_SCROLLBAR_ROW_HEIGHT,
+  calculateVerticalMaximum,
+  displayDate,
+  ensureFullVerticalScrollRange,
+  ganttColumns,
+  scalesFor,
+  type GanttContextMenuState,
+  type GanttScale,
+} from "./gantt-config";
+import { GanttContextMenu } from "./GanttContextMenu";
+import { GanttInspector } from "./GanttInspector";
 
 interface TaskGanttProps {
   readonly tasks: readonly Task[];
@@ -77,120 +77,6 @@ interface TaskGanttProps {
     readonly lagDays: number;
   }) => Promise<TaskDependency | null>;
   readonly onDeleteDependency: (dependencyId: string) => Promise<boolean>;
-}
-
-interface GanttContextMenuState {
-  readonly x: number;
-  readonly y: number;
-  readonly taskId: string | null;
-  readonly dependencyId: string | null;
-  readonly addPredecessor: boolean;
-}
-
-interface GanttVirtualScrollState {
-  readonly _tasks?: readonly unknown[];
-  readonly _chartHeight?: number;
-  readonly _scales?: { readonly height?: number };
-  readonly cellHeight?: number;
-  readonly scrollTop?: number;
-}
-
-function ensureFullVerticalScrollRange(
-  shell: HTMLElement,
-  api: IApi | null,
-  fallbackTaskCount: number,
-): void {
-  const pseudoRows = shell.querySelector<HTMLElement>(".wx-pseudo-rows");
-  if (pseudoRows === null) return;
-  const state = api?.getState() as GanttVirtualScrollState | undefined;
-  const taskCount = Math.max(state?._tasks?.length ?? 0, fallbackTaskCount);
-  const cellHeight = state?.cellHeight ?? GANTT_CELL_HEIGHT;
-  const scaleHeight = state?._scales?.height ?? 0;
-  const requiredHeight = scaleHeight + taskCount * cellHeight;
-  pseudoRows.style.setProperty("min-height", `${String(requiredHeight)}px`, "important");
-}
-
-function calculateVerticalMaximum(
-  api: IApi | null,
-  fallbackTaskCount: number,
-  fallbackViewportHeight: number,
-): number {
-  const state = api?.getState() as GanttVirtualScrollState | undefined;
-  const taskCount = Math.max(state?._tasks?.length ?? 0, fallbackTaskCount);
-  const cellHeight = state?.cellHeight ?? GANTT_CELL_HEIGHT;
-  const scaleHeight = state?._scales?.height ?? 0;
-  const viewportHeight = fallbackViewportHeight > 0
-    ? fallbackViewportHeight
-    : state?._chartHeight ?? 0;
-  return Math.max(0, scaleHeight + taskCount * cellHeight - viewportHeight);
-}
-
-function ganttColumns(english: boolean): IColumnConfig[] {
-  return [
-  {
-    id: "text",
-    header: english ? "Task" : "Tarefa",
-    width: 270,
-    flexgrow: 1,
-    resize: false,
-    cell: ({ row }) => {
-      const title = String(row.text ?? "");
-      return <span className="gantt-task-title" title={title}>{title}</span>;
-    },
-  },
-  { id: "start", header: english ? "Start" : "Início", width: 105, resize: false },
-  { id: "workDuration", header: english ? "Duration" : "Duração", width: 102, align: "right", resize: false },
-  ];
-}
-
-const MONTH_NAMES = [
-  "jan", "fev", "mar", "abr", "mai", "jun",
-  "jul", "ago", "set", "out", "nov", "dez",
-] as const;
-
-function scalesFor(scale: GanttScale, english: boolean): { readonly scales: IScaleConfig[]; readonly cellWidth: number } {
-  if (scale === "MONTH") {
-    return {
-      cellWidth: 110,
-      scales: [
-        { unit: "year", step: 1, format: (date) => String(date.getFullYear()) },
-        { unit: "month", step: 1, format: (date) => MONTH_NAMES[date.getMonth()] ?? "" },
-      ],
-    };
-  }
-  if (scale === "WEEK") {
-    return {
-      cellWidth: 82,
-      scales: [
-        { unit: "month", step: 1, format: (date) => `${MONTH_NAMES[date.getMonth()] ?? ""} ${String(date.getFullYear())}` },
-        { unit: "week", step: 1, format: (date) => `${english ? "Wk" : "Sem."} ${String(date.getDate()).padStart(2, "0")}` },
-      ],
-    };
-  }
-  return {
-    cellWidth: 42,
-    scales: [
-      { unit: "month", step: 1, format: (date) => `${MONTH_NAMES[date.getMonth()] ?? ""} ${String(date.getFullYear())}` },
-      { unit: "day", step: 1, format: (date) => String(date.getDate()).padStart(2, "0") },
-    ],
-  };
-}
-
-function displayDate(date: string): string {
-  const [year, month, day] = date.split("-");
-  return `${day ?? ""}/${month ?? ""}/${year ?? ""}`;
-}
-
-function describeTaskCriticality(criticality: TaskCriticality, english: boolean): string {
-  const days = criticality.totalSlackDays;
-  const absoluteDays = Math.abs(days);
-  const unit = english ? (absoluteDays === 1 ? "working day" : "working days") : (absoluteDays === 1 ? "dia útil" : "dias úteis");
-  const slack = days < 0
-    ? english ? `${String(absoluteDays)} ${unit} beyond target` : `${String(absoluteDays)} ${unit} além da meta`
-    : english ? `${String(days)} ${unit} of float` : `${String(days)} ${unit} de folga`;
-  if (criticality.isCritical) return `${english ? "Critical" : "Crítica"} · ${slack}`;
-  if (criticality.isNearCritical) return `${english ? "Near critical" : "Quase crítica"} · ${slack}`;
-  return slack;
 }
 
 export function TaskGantt({
@@ -1020,136 +906,40 @@ export function TaskGantt({
           </div>
 
           {contextMenu === null ? null : (
-            <div
-              className="gantt-context-menu"
-              ref={contextMenuRef}
-              role="dialog"
-              aria-label={english ? "Gantt actions" : "Ações do Gantt"}
-              style={{ left: contextMenu.x, top: contextMenu.y }}
-              onPointerDown={(event) => { event.stopPropagation(); }}
-            >
-              {contextMenu.dependencyId === null ? null : (
-                <button type="button" onClick={() => { void deleteContextDependency(); }}>
-                  {english ? "Delete dependency" : "Excluir dependência"}
-                </button>
-              )}
-              {contextTask === null || summaryIds.has(contextTask.id) ? null : (
-                <>
-                  <button type="button" onClick={() => { void toggleContextTaskLock(); }}>
-                    {contextTask.schedulingMode === "MANUAL" ? (english ? "Unlock dates" : "Destravar datas") : (english ? "Lock dates" : "Travar datas")}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => { setContextMenu((current) => current === null ? null : { ...current, addPredecessor: true }); }}
-                  >
-                    {english ? "Add predecessor…" : "Adicionar predecessora…"}
-                  </button>
-                  {contextMenu.addPredecessor ? (
-                    <div className="gantt-context-predecessor">
-                      <label>
-                        <span>{english ? "FS predecessor" : "Predecessora FS"}</span>
-                        <select value={contextPredecessorId} autoFocus onChange={(event) => { setContextPredecessorId(event.target.value); }}>
-                          <option value="">{english ? "Select a task" : "Selecione uma tarefa"}</option>
-                          {predecessorOptions.map((task) => (
-                            <option value={task.id} key={task.id}>{taskOutlineLabel(task, outlineNumbers)}</option>
-                          ))}
-                        </select>
-                      </label>
-                      <button type="button" disabled={contextPredecessorId.length === 0} onClick={() => { void addContextPredecessor(); }}>
-                        {english ? "Create FS" : "Criar FS"}
-                      </button>
-                      {predecessorOptions.length === 0 ? (
-                        <p>{english ? "No eligible previous task." : "Nenhuma tarefa anterior elegível."}</p>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </>
-              )}
-            </div>
+            <GanttContextMenu
+              contextMenu={contextMenu}
+              contextMenuRef={contextMenuRef}
+              english={english}
+              contextTask={contextTask}
+              summaryIds={summaryIds}
+              contextPredecessorId={contextPredecessorId}
+              setContextPredecessorId={setContextPredecessorId}
+              setContextMenu={setContextMenu}
+              predecessorOptions={predecessorOptions}
+              outlineNumbers={outlineNumbers}
+              deleteContextDependency={deleteContextDependency}
+              toggleContextTaskLock={toggleContextTaskLock}
+              addContextPredecessor={addContextPredecessor}
+            />
           )}
 
-          <aside className="gantt-inspector" aria-labelledby="gantt-inspector-title">
-            <h3 id="gantt-inspector-title">{t("gantt.inspector")}</h3>
-            <label>
-              <span>{t("gantt.task")}</span>
-              <select
-                aria-label={english ? "Selected Gantt task" : "Tarefa selecionada no Gantt"}
-                value={selectedTask?.id ?? ""}
-                onChange={(event) => { selectTask(event.target.value || null); }}
-              >
-                <option value="">{t("gantt.selectOnChart")}</option>
-                {tasks.map((task) => <option value={task.id} key={task.id}>{taskOutlineLabel(task, outlineNumbers)}</option>)}
-              </select>
-            </label>
-            {selectedTask === null ? (
-              <p className="gantt-inspector-empty">{t("gantt.selectHint")}</p>
-            ) : (
-              <>
-                <dl>
-                  <div className="gantt-status-row">
-                    <dt>{t("filters.status")}</dt>
-                    <dd>
-                      <select
-                        aria-label={`${english ? "Status of" : "Status de"} ${selectedTask.title}`}
-                        value={selectedTask.status}
-                        disabled={disabled || savingVisualEdit}
-                        onChange={(event) => { void saveStatus(event.target.value as TaskStatus); }}
-                      >
-                        {TASK_STATUSES.map((status) => (
-                          <option value={status} key={status}>{statusLabel(status)}</option>
-                        ))}
-                      </select>
-                    </dd>
-                  </div>
-                  <div><dt>{t("gantt.dates")}</dt><dd>{selectedTask.schedulingMode === "MANUAL" ? (english ? "🔒 Locked" : "🔒 Travadas") : (english ? "🔓 Automatic" : "🔓 Automáticas")}</dd></div>
-                  <div><dt>{t("gantt.progress")}</dt><dd>{String(selectedTask.progress)}%</dd></div>
-                  {selectedTaskCriticality === null ? null : (
-                    <div>
-                      <dt>{english ? "CPM float" : "Folga CPM"}</dt>
-                      <dd>{describeTaskCriticality(selectedTaskCriticality, english)}</dd>
-                    </div>
-                  )}
-                </dl>
-                <form className="gantt-schedule-form" onSubmit={(event) => { void saveSchedule(event); }}>
-                  <label>
-                    <span>{t("gantt.start")}</span>
-                    <input
-                      type="date"
-                      required
-                      value={startDate}
-                      disabled={disabled || isSummary || selectedHasPredecessors}
-                      onChange={(event) => { setStartDate(event.target.value); }}
-                    />
-                  </label>
-                  <label>
-                    <span>{t("gantt.duration")}</span>
-                    <input
-                      type="number"
-                      min={1}
-                      required
-                      value={durationDays}
-                      disabled={disabled || isSummary}
-                      onChange={(event) => { setDurationDays(Number(event.target.value)); }}
-                    />
-                  </label>
-                  {isSummary ? (
-                    <p className="gantt-summary-note">{english ? "Summary task dates are derived from subtasks." : "Datas de tarefas-resumo são derivadas das subtarefas."}</p>
-                  ) : selectedTask.schedulingMode === "MANUAL" ? (
-                    <p className="gantt-summary-note">{english ? "🔒 Locked dates: dragging is disabled. Use exact values here or unlock using the context menu." : "🔒 Datas travadas: o arrasto está bloqueado. Use valores exatos aqui ou destrave pelo menu de contexto."}</p>
-                  ) : selectedHasPredecessors ? (
-                    <p className="gantt-summary-note">{english ? "Start date follows predecessors. Moving the bar automatically adjusts FS lag; duration remains editable." : "A data inicial segue as predecessoras. Mover a barra ajusta automaticamente o lag FS; a duração continua editável."}</p>
-                  ) : (
-                    <button className="primary-button" type="submit" disabled={disabled}>
-                      {t("gantt.saveSchedule")}
-                    </button>
-                  )}
-                  {!isSummary && selectedHasPredecessors ? (
-                    <button className="primary-button" type="submit" disabled={disabled}>{english ? "Save duration" : "Salvar duração"}</button>
-                  ) : null}
-                </form>
-              </>
-            )}
-          </aside>
+          <GanttInspector
+            tasks={tasks}
+            outlineNumbers={outlineNumbers}
+            selectedTask={selectedTask}
+            selectTask={selectTask}
+            selectedTaskCriticality={selectedTaskCriticality}
+            disabled={disabled}
+            savingVisualEdit={savingVisualEdit}
+            isSummary={isSummary}
+            selectedHasPredecessors={selectedHasPredecessors}
+            startDate={startDate}
+            setStartDate={setStartDate}
+            durationDays={durationDays}
+            setDurationDays={setDurationDays}
+            saveStatus={saveStatus}
+            saveSchedule={saveSchedule}
+          />
         </div>
       )}
       {projection.unscheduledCount > 0 ? (

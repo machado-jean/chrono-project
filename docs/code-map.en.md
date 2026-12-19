@@ -51,7 +51,7 @@ modularization order and rules are in
 | --- | ---: | --- |
 | `tests/unit/app/App.test.tsx` | 2,751 | ui |
 | `src/state/use-workspace.ts` | 1,556 | state |
-| `src/features/gantt/TaskGantt.tsx` | 1,164 | gantt |
+| `src/features/gantt/TaskGantt.tsx` | 954 | gantt |
 | `src-tauri/src/portability/tests.rs` | 720 | data-portability |
 | `src-tauri/src/persistence/tests.rs` | 714 | persistence |
 | `src-tauri/src/database.rs` | 697 | persistence |
@@ -173,7 +173,8 @@ file changes size significantly.
 
 ## gantt
 
-- Modules: `src/features/gantt/` (`TaskGantt`, `gantt-adapter`),
+- Modules: `src/features/gantt/` (`TaskGantt`, `GanttInspector`, `GanttContextMenu`,
+  `gantt-config`, `gantt-adapter`),
   `src/domain/history/gantt-history.ts`.
 - Tests: `tests/unit/domain/gantt-edit.test.ts`, `tests/unit/app/App.test.tsx`.
 - Docs: [`views.en.md`](views.en.md) · ADR 013, 026.
