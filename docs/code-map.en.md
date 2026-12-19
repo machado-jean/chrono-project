@@ -50,18 +50,25 @@ modularization order and rules are in
 | File | Lines | Area |
 | --- | ---: | --- |
 | `tests/unit/app/App.test.tsx` | 2,751 | ui |
-| `src-tauri/src/portability.rs` | 1,630 | data-portability |
 | `src/state/use-workspace.ts` | 1,556 | state |
 | `src/features/gantt/TaskGantt.tsx` | 1,164 | gantt |
-| `src-tauri/src/migration_compatibility.rs` | 670 | persistence |
+| `src-tauri/src/portability/tests.rs` | 720 | data-portability |
+| `src-tauri/src/persistence/tests.rs` | 714 | persistence |
 | `src-tauri/src/database.rs` | 697 | persistence |
+| `src-tauri/src/migration_compatibility.rs` | 670 | persistence |
 | `src/app/App.tsx` | 596 | ui |
+| `src/features/table/TaskRow.tsx` | 570 | table |
 | `src/domain/reporting/project-report-pdf.ts` | 525 | reporting |
 | `tests/e2e/chronoproject.e2e.test.ts` | 496 | ci |
+| `src/features/table/TaskTable.tsx` | 495 | table |
 | `src-tauri/src/commands.rs` | 493 | persistence |
 | `tests/unit/domain/scheduling.test.ts` | 473 | scheduler |
+| `src/features/table/PredecessorCell.tsx` | 470 | table |
+| `src-tauri/src/portability/validation.rs` | 446 | data-portability |
+| `src/app/styles/50-desktop-frame.css` | 439 | theme |
 
-Counts from v0.4.1; update when a listed file is split.
+Counts after the December 2026 modularization (ADR 037); update when a listed
+file changes size significantly.
 
 ## scheduler
 
@@ -122,7 +129,7 @@ Counts from v0.4.1; update when a listed file is split.
 
 ## data-portability
 
-- Modules: `src-tauri/src/portability.rs`, `src/features/import-export/`
+- Modules: `src-tauri/src/portability/` (`mod.rs` public API and limits, `types`, `export`, `import`, `backup`, `validation`, `remap`, `io`), `src/features/import-export/`
   (`PortabilityPanel`, `safe-filename`).
 - Tests: `src-tauri/src/portability/tests.rs`, application E2E journey.
 - Docs: [`import-export.en.md`](import-export.en.md) · ADR 015.
