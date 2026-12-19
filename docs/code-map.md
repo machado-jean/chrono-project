@@ -51,7 +51,6 @@ intervalo. A ordem de modularização e as regras estão na
 | --- | ---: | --- |
 | `tests/unit/app/App.test.tsx` | 2.751 | ui |
 | `src/app/App.css` | 2.607 | theme |
-| `src-tauri/src/portability.rs` | 1.630 | data-portability |
 | `src/state/use-workspace.ts` | 1.818 | state |
 | `src/features/table/TaskTable.tsx` | 1.794 | table |
 | `src-tauri/src/persistence.rs` | 1.040 | persistence |
@@ -126,7 +125,7 @@ Contagem de v0.4.1; atualizar quando um arquivo da lista for dividido.
 
 ## data-portability
 
-- Módulos: `src-tauri/src/portability.rs`, `src/features/import-export/`
+- Módulos: `src-tauri/src/portability/` (`mod.rs` com a API pública e os limites, `types`, `export`, `import`, `backup`, `validation`, `remap`, `io`), `src/features/import-export/`
   (`PortabilityPanel`, `safe-filename`).
 - Testes: `src-tauri/src/portability/tests.rs`, jornada E2E de aplicação.
 - Docs: [`import-export.md`](import-export.md) · ADR 015.

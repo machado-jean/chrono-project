@@ -51,7 +51,6 @@ modularization order and rules are in
 | --- | ---: | --- |
 | `tests/unit/app/App.test.tsx` | 2,751 | ui |
 | `src/app/App.css` | 2,607 | theme |
-| `src-tauri/src/portability.rs` | 1,630 | data-portability |
 | `src/state/use-workspace.ts` | 1,818 | state |
 | `src/features/table/TaskTable.tsx` | 1,794 | table |
 | `src-tauri/src/persistence.rs` | 1,040 | persistence |
@@ -126,7 +125,7 @@ Counts from v0.4.1; update when a listed file is split.
 
 ## data-portability
 
-- Modules: `src-tauri/src/portability.rs`, `src/features/import-export/`
+- Modules: `src-tauri/src/portability/` (`mod.rs` public API and limits, `types`, `export`, `import`, `backup`, `validation`, `remap`, `io`), `src/features/import-export/`
   (`PortabilityPanel`, `safe-filename`).
 - Tests: `src-tauri/src/portability/tests.rs`, application E2E journey.
 - Docs: [`import-export.en.md`](import-export.en.md) · ADR 015.
