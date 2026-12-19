@@ -1,0 +1,362 @@
+/* @module styles/30-views-and-dialogs  @area theme  @summary Responsive filters, Gantt, Kanban, portability, PDF and import dialogs. */
+/* A grade de filtros se ajusta à largura real da área, não só à da janela,
+   para nunca ultrapassar a borda e criar rolagem horizontal na página. */
+.task-filters { container-type: inline-size; container-name: task-filters; }
+@container task-filters (max-width: 1160px) {
+  .filter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container task-filters (max-width: 760px) {
+  .filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.filter-grid input, .filter-grid select { min-width: 0; width: 100%; min-height: 31px; padding: 5px 7px; border: 1px solid var(--line-slate-86); }
+.filter-grid input:focus, .filter-grid select:focus { background: var(--bg-neutral-100); outline: 2px solid rgb(37 99 235 / 10%); }
+
+.view-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 12px; }
+.view-heading h2 { margin: 0; font-size: 15px; }
+.view-heading p { margin: 4px 0 0; font-size: 11px; }
+.view-heading > span { color: var(--text-slate-46-4); font-size: 10px; }
+.view-empty { display: grid; min-height: 280px; place-content: center; justify-items: center; padding: 30px; text-align: center; background: var(--bg-neutral-100); border: 1px solid var(--line-neutral-86-3); border-radius: 9px; }
+.view-empty strong { color: var(--text-slate-34-2); font-size: 13px; }
+.view-empty span { margin-top: 6px; color: var(--text-slate-46-2); font-size: 11px; }
+.view-loading { display: grid; min-height: 320px; place-items: center; color: var(--text-slate-46-6); font-size: 11px; }
+.view-error { display: grid; gap: 8px; justify-items: start; padding: 20px; border: 1px solid var(--line-red-83); border-radius: 9px; }
+.view-error button { margin-top: 4px; }
+
+.kanban-section, .gantt-section { padding: 20px 26px 28px; }
+.kanban-board { display: grid; grid-template-columns: repeat(5, minmax(215px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+.kanban-column { display: flex; min-height: 420px; flex-direction: column; border: 1px solid var(--line-neutral-86-3); border-top: 3px solid var(--line-slate-66); }
+.kanban-column.drop-target { background: var(--bg-slate-95); border-color: var(--line-blue-59); box-shadow: inset 0 0 0 2px rgb(37 99 235 / 14%); }
+.kanban-column > header { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 8px; }
+.kanban-column > header h3 { margin: 0; color: var(--text-slate-35); }
+.kanban-column > header span { display: grid; min-width: 21px; height: 21px; place-items: center; font-weight: 750; }
+.kanban-cards { display: flex; flex: 1; flex-direction: column; gap: 7px; padding: 0 7px 8px; }
+.kanban-column-empty { padding: 22px 8px; margin: 0; text-align: center; border: 1px dashed var(--line-slate-85); border-radius: 7px; }
+.kanban-card { padding: 10px; border: 1px solid var(--line-neutral-86-3); }
+.kanban-card.dragging { opacity: 0.5; }
+.kanban-drag-handle { display: inline-grid; flex: 0 0 25px; width: 25px; min-height: 25px; padding: 0; place-items: center; color: var(--text-slate-46-6); background: transparent; border: 1px solid transparent; border-radius: 5px; cursor: grab; touch-action: none; user-select: none; }
+.kanban-drag-handle:hover { color: var(--text-violet-46); background: var(--bg-slate-95); border-color: var(--line-slate-85-2); }
+.kanban-drag-handle:active { cursor: grabbing; }
+.kanban-drag-handle:disabled { cursor: not-allowed; opacity: 0.55; }
+.kanban-error { margin: 0 0 10px; }
+.kanban-path { display: block; overflow: hidden; margin-bottom: 4px; color: var(--text-slate-46); text-overflow: ellipsis; white-space: nowrap; }
+.kanban-card-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 7px; }
+.kanban-card-title > div { display: flex; min-width: 0; align-items: baseline; gap: 4px; }
+.kanban-outline-number { flex: 0 0 auto; color: var(--text-slate-46-5); font-size: 10px; font-weight: 780; font-variant-numeric: tabular-nums; }
+.kanban-card-title strong { min-width: 0; color: var(--text-slate-27); line-height: 1.35; overflow-wrap: break-word; }
+.kanban-meta, .kanban-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; }
+.priority { padding: 2px 5px; border-radius: 8px; font-weight: 700; }
+.kanban-progress { height: 4px; margin-top: 9px; overflow: hidden; background: var(--bg-neutral-94); border-radius: 3px; }
+.kanban-progress span { display: block; height: 100%; border-radius: inherit; }
+.kanban-card-footer { justify-content: flex-start; margin-top: 5px; }
+.kanban-card-footer span + span::before { margin-right: 6px; content: "·"; }
+.kanban-tags { display: flex; flex-wrap: wrap; gap: 3px; padding: 0; margin: 7px 0 0; list-style: none; }
+.kanban-tags li { padding: 2px 5px; }
+.kanban-move { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px; padding-top: 8px; margin-top: 8px; border-top: 1px solid var(--line-neutral-86); color: var(--text-slate-46-4); font-weight: 650; }
+.kanban-move select { min-width: 0; width: 100%; padding: 4px; background: var(--bg-neutral-98); border: 1px solid var(--line-slate-86); border-radius: 5px; }
+
+.gantt-heading { align-items: center; gap: 16px; min-height: 42px; }
+.gantt-heading > div:first-child { min-width: 0; }
+.gantt-heading-note { margin: 3px 0 0; color: var(--text-slate-46-4); font-size: 9px; }
+.gantt-header-controls { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
+.gantt-header-controls > button,
+.gantt-toolbar-button { height: 30px; min-height: 30px; padding: 5px 9px; border: 1px solid var(--line-slate-85); border-radius: 5px; color: var(--text-slate-35); background: var(--bg-neutral-100); font-size: 9px; font-weight: 700; line-height: 1; }
+.gantt-toolbar-status { margin: 3px 0 6px; color: var(--text-slate-46-6); font-size: 9px; }
+.gantt-options-panel { margin: 4px 0 8px; }
+.gantt-compact-legend { min-height: 30px; align-self: stretch; gap: 7px; padding: 0; margin: 0; color: var(--text-slate-46-5); background: transparent; border: 0; border-radius: 0; font-size: 8px; white-space: nowrap; }
+.gantt-compact-legend i { width: 10px; height: 6px; }
+.gantt-compact-legend .legend-link { height: 2px; }
+
+.gantt-context-menu {
+  position: fixed;
+  z-index: 300;
+  display: grid;
+  gap: 0.45rem;
+  width: min(290px, calc(100vw - 24px));
+  padding: 0.55rem;
+  border: 1px solid var(--line-slate-85);
+  border-radius: 0.55rem;
+}
+
+.gantt-context-menu > button,
+.gantt-context-predecessor > button {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line-slate-85);
+  border-radius: 0.4rem;
+  background: var(--bg-neutral-98);
+  text-align: left;
+}
+
+.gantt-context-menu > button:first-child:hover,
+.gantt-context-menu > button:first-child:focus-visible,
+.gantt-context-predecessor > button:hover,
+.gantt-context-predecessor > button:focus-visible {
+  background: var(--bg-slate-95);
+}
+
+.gantt-context-predecessor {
+  display: grid;
+  gap: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--line-neutral-86-3);
+}
+
+.gantt-context-predecessor label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.gantt-context-predecessor select {
+  width: 100%;
+  padding: 0.45rem;
+  border: 1px solid var(--line-slate-66);
+  border-radius: 0.4rem;
+  background: var(--bg-neutral-100);
+}
+.gantt-scale-control { display: flex; height: 30px; align-items: center; gap: 7px; color: var(--text-slate-46-5); font-weight: 700; }
+.gantt-scale-control select { height: 30px; min-height: 30px; padding: 5px 9px; background: var(--bg-neutral-100); border: 1px solid var(--line-slate-85); border-radius: 6px; }
+.gantt-legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 8px 10px; margin-bottom: 8px; border: 1px solid var(--line-neutral-86-3); }
+.gantt-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.gantt-legend i { display: inline-block; width: 15px; height: 8px; border-radius: 2px; }
+.gantt-legend .legend-weekend { background: var(--bg-neutral-95); border: 1px solid var(--line-slate-86); }
+.gantt-legend .legend-holiday { background: var(--bg-stone-95); border: 1px solid var(--line-amber-81); }
+.gantt-legend .legend-link { height: 2px; background: var(--bg-slate-62); border-radius: 0; }
+.gantt-scroll-hint { margin: -2px 2px 8px; font-size: 9px; }
+.gantt-dependency-focus { display: flex; align-items: center; gap: 12px; padding: 8px 10px; margin-bottom: 8px; border: 1px solid var(--line-neutral-86-3); }
+.gantt-dependency-focus label { display: flex; min-width: min(560px, 55%); align-items: center; gap: 8px; font-weight: 700; }
+.gantt-dependency-focus label > span { flex: 0 0 auto; }
+.gantt-dependency-focus select { min-width: 0; width: 100%; min-height: 30px; padding: 5px 8px; color: var(--text-slate-27); background: var(--bg-neutral-100); border: 1px solid var(--line-slate-85); border-radius: 6px; }
+.gantt-dependency-focus p { margin: 0; line-height: 1.4; }
+.gantt-layout { --gantt-chart-height: 590px; display: grid; min-height: calc(var(--gantt-chart-height) + 24px); grid-template-rows: var(--gantt-chart-height) 24px; grid-template-columns: minmax(0, 1fr) 16px 250px; overflow: hidden; border: 1px solid var(--line-neutral-86-3); transition: min-height 180ms ease, grid-template-rows 180ms ease; }
+.gantt-chart-shell { position: relative; min-width: 0; height: var(--gantt-chart-height); grid-row: 1; grid-column: 1; overflow: hidden; transition: height 180ms ease; }
+.gantt-renderer { height: 100%; min-height: 0; overflow: hidden; }
+.gantt-renderer > .wx-willow-theme,
+.gantt-renderer > .wx-willow-theme > .wx-willow-theme,
+.gantt-chart-shell .wx-gantt { box-sizing: border-box; height: 100% !important; min-height: 0; max-height: 100%; }
+.gantt-chart-shell .wx-gantt { overflow-y: scroll !important; scrollbar-width: none; font-family: Inter, "Segoe UI", sans-serif; }
+.gantt-chart-shell .wx-gantt::-webkit-scrollbar { display: none; }
+.gantt-chart-shell .wx-chart { overflow-x: auto !important; scrollbar-width: none; }
+.gantt-chart-shell .wx-chart::-webkit-scrollbar { display: none; }
+.gantt-horizontal-scrollbar { position: relative; z-index: 20; height: 18px; align-self: center; grid-row: 2; grid-column: 1; margin: 0 18px 0 462px; overflow-x: auto; overflow-y: hidden; background: var(--bg-neutral-95); border: 1px solid var(--line-slate-85); border-radius: 7px; box-shadow: 0 -1px 4px rgb(31 41 51 / 8%); cursor: ew-resize; scrollbar-color: #8291a3 #e6ebf1; scrollbar-width: auto; }
+.gantt-horizontal-scrollbar > div { height: 1px; }
+.gantt-horizontal-scrollbar:focus-visible { outline: 2px solid var(--line-violet-46); outline-offset: 1px; }
+.gantt-vertical-scroll { position: relative; z-index: 20; width: 4px; min-height: 0; grid-row: 1; grid-column: 2; align-self: stretch; justify-self: center; margin: 8px 0; padding: 0; background: var(--bg-slate-89); border-radius: 999px; cursor: ns-resize; touch-action: none; }
+.gantt-vertical-scroll-input { position: absolute; z-index: 2; top: 0; right: -6px; bottom: 0; left: -6px; width: auto; height: 100%; padding: 0; margin: 0; opacity: .001; cursor: ns-resize; writing-mode: vertical-lr; direction: ltr; }
+.gantt-vertical-scroll-thumb { position: absolute; left: -4px; width: 12px; height: 28px; background: var(--bg-slate-48); border: 2px solid var(--line-neutral-98); border-radius: 999px; box-shadow: 0 1px 2px rgb(15 23 42 / 22%); pointer-events: none; }
+.gantt-vertical-scroll:hover .gantt-vertical-scroll-thumb { background: var(--bg-slate-36); }
+.gantt-vertical-scroll:disabled { opacity: .35; cursor: default; }
+.gantt-task-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gantt-chart-shell .wx-bar:not(.wx-milestone) { height: 34px !important; line-height: 34px !important; margin-top: 3px !important; }
+.gantt-chart-shell .chronoproject-gantt-weekend { color: var(--text-slate-46); background: var(--bg-neutral-95); }
+.gantt-chart-shell .chronoproject-gantt-holiday { color: var(--text-amber-46-2); background: var(--bg-stone-95); }
+.gantt-chart-shell .wx-line-hitbox { cursor: pointer; }
+.gantt-chart-shell .wx-line:hover > .wx-line-draw { stroke-width: 3px; }
+.gantt-chart-shell.dependency-focus-active .wx-line:not(.wx-line-selected) { opacity: .32; }
+.gantt-chart-shell.dependency-focus-active .wx-line:not(.wx-line-selected):hover { opacity: 1; }
+.gantt-chart-shell.dependency-focus-active .wx-line-selected { opacity: 1; }
+.gantt-chart-shell .wx-bar .wx-link { display: none; }
+.gantt-inspector { grid-row: 1 / span 2; grid-column: 3; padding: 15px; border-left: 1px solid var(--line-neutral-86-3); }
+.gantt-inspector h3 { margin: 0 0 13px; font-size: 12px; }
+.gantt-inspector > label, .gantt-schedule-form label { display: grid; gap: 4px; color: var(--text-slate-46-5); font-weight: 680; }
+.gantt-inspector select, .gantt-schedule-form input { min-width: 0; width: 100%; min-height: 32px; padding: 6px 7px; border: 1px solid var(--line-slate-85); border-radius: 6px; }
+.gantt-inspector dl { display: grid; gap: 6px; padding: 10px; margin: 12px 0; border: 1px solid var(--line-neutral-86-3); }
+.gantt-inspector dl div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gantt-inspector dt { color: var(--text-slate-45); }
+.gantt-inspector dd { margin: 0; color: var(--text-slate-27-2); font-weight: 700; }
+.gantt-inspector .gantt-status-row dd { min-width: 116px; }
+.gantt-inspector .gantt-status-row select { min-height: 28px; padding: 4px 6px; }
+
+@media (max-width: 900px) {
+  .gantt-heading { align-items: flex-start; flex-direction: column; }
+  .gantt-header-controls { justify-content: flex-start; }
+}
+
+/* O cabeçalho do projeto pode sair de cena; filtros passam a ser a âncora
+   persistente antes da área rolável de cada visualização. */
+.project-workspace { --project-header-scroll-space: 128px; height: calc(100% + var(--project-header-scroll-space)); min-height: 100%; overflow: visible; }
+.view-workspace { display: flex; flex-direction: column; }
+.view-workspace > [role="tabpanel"] { display: flex; min-height: 0; flex: 1; flex-direction: column; }
+.task-filters { position: sticky; z-index: 16; top: 0; padding-bottom: 8px; box-shadow: 0 5px 8px rgb(31 41 51 / 7%); }
+.task-section,
+.kanban-section,
+.gantt-section { min-height: 0; container-type: inline-size; container-name: gantt-section; }
+
+/* O painel Inspecionar tarefa desce para baixo do gráfico quando a seção do
+   Gantt fica estreita (barra lateral aberta, escala do Windows ou janela
+   reduzida), para a linha do tempo não perder espaço. */
+@container gantt-section (max-width: 1040px) {
+  .gantt-layout { grid-template-columns: minmax(0, 1fr) 16px; grid-template-rows: var(--gantt-chart-height) 24px auto; }
+  .gantt-chart-shell { border-right: 0; border-bottom: 1px solid var(--line-neutral-86-3); }
+  .gantt-inspector { display: grid; grid-row: 3; grid-column: 1 / span 2; grid-template-columns: minmax(180px, 1fr) minmax(260px, 2fr); gap: 12px; border-top: 1px solid var(--line-neutral-86-3); border-left: 0; }
+  .gantt-inspector h3 { grid-column: span 2; }
+}
+.table-scroll-shell { display: grid; height: calc(var(--table-viewport-height, 590px) + 18px); min-height: 0; grid-template-rows: var(--table-viewport-height, 590px) 18px; transition: height 180ms ease, grid-template-rows 180ms ease; }
+.table-scroll { position: relative; min-height: 0; grid-row: 1; }
+.table-horizontal-scrollbar { position: relative; z-index: 18; bottom: auto; grid-row: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gantt-layout,
+  .gantt-chart-shell,
+  .table-scroll-shell { transition: none; }
+}
+.kanban-section { display: flex; flex: 1; flex-direction: column; }
+/* Cada coluna rola as próprias tarefas; o quadro rola apenas na horizontal. */
+.kanban-board { min-height: 200px; flex: 1; overflow-x: auto; overflow-y: hidden; align-items: stretch; }
+.kanban-column { min-height: 0; }
+.kanban-cards { min-height: 0; overflow-y: auto; }
+.kanban-column > header { position: sticky; z-index: 2; top: 0; background: inherit; }
+.gantt-inspector-empty, .gantt-summary-note, .gantt-unscheduled-note { color: var(--text-slate-45); line-height: 1.45; }
+.gantt-schedule-form { display: grid; gap: 9px; }
+.gantt-schedule-form .primary-button { margin-top: 2px; }
+.gantt-summary-note { padding: 8px; margin: 0; color: var(--text-slate-43); background: var(--bg-neutral-94); border-radius: 6px; }
+.field-error { margin: 0; color: var(--text-orange-39); line-height: 1.4; }
+.gantt-unscheduled-note { margin: 8px 2px 0; }
+
+.center-state { display: grid; min-height: 100vh; place-content: center; justify-items: center; padding: 40px; text-align: center; }
+.center-state h1 { margin: 18px 0 6px; color: var(--text-slate-21-2); font-size: 21px; }
+.center-state p { max-width: 430px; margin: 0; color: var(--text-slate-46-4); font-size: 13px; line-height: 1.55; }
+.empty-illustration { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 12px 18px rgb(15 54 104 / 20%)); }
+.loading-indicator { width: 30px; height: 30px; border: 3px solid var(--line-slate-86); border-radius: 50%; animation: spin 0.8s linear infinite; }
+.error-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line-red-83); font-size: 12px; }
+.error-banner button { color: inherit; background: transparent; border: 0; font-weight: 700; }
+.saving-toast { position: fixed; right: 20px; bottom: 18px; padding: 9px 13px; box-shadow: 0 8px 22px rgb(15 23 32 / 20%); font-size: 11px; }
+
+.portability-bar { position: relative; z-index: 12; display: flex; min-height: 44px; align-items: center; gap: 12px; padding: 7px 18px; background: var(--bg-neutral-98); border-bottom: 1px solid var(--line-neutral-86-3); }
+.portability-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.portability-actions strong { margin-right: 4px; color: var(--text-slate-40); font-size: 10px; text-transform: uppercase; }
+.portability-actions button { min-height: 28px; padding: 4px 8px; color: var(--text-blue-40); background: var(--bg-neutral-100); border: 1px solid var(--line-slate-86-2); border-radius: 5px; font-size: 9px; font-weight: 680; }
+.portability-actions button:hover:not(:disabled) { color: var(--text-blue-39); border-color: var(--line-blue-71); }
+.portability-more { position: relative; color: var(--text-slate-46-4); font-size: 9px; }
+.portability-more summary { padding: 5px 7px; cursor: pointer; user-select: none; }
+.portability-more[open] > button { position: absolute; z-index: 15; top: calc(100% + 5px); right: 0; width: 210px; padding: 8px 10px; text-align: left; box-shadow: 0 8px 22px rgb(15 23 42 / 15%); }
+.portability-status, .portability-message, .portability-error { overflow: hidden; margin: 0 0 0 auto; text-overflow: ellipsis; white-space: nowrap; }
+.portability-status, .portability-message { color: var(--text-slate-46-6); }
+.portability-message { max-width: 40%; }
+.portability-error { color: var(--text-orange-39); }
+.modal-backdrop { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 30px; }
+.portability-modal { width: min(720px, 92vw); max-height: 82vh; overflow: auto; padding: 20px; }
+.portability-modal.compact { width: min(540px, 92vw); }
+.portability-modal > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.portability-modal h2 { margin: 0; font-size: 17px; }
+.portability-modal header p { margin: 5px 0 0; color: var(--text-slate-46-4); }
+.portability-modal header > button { padding: 0 5px; color: var(--text-slate-46-5); background: transparent; border: 0; font-size: 22px; }
+.import-list { display: grid; gap: 7px; margin-top: 18px; }
+.import-list h3 { margin: 10px 0 2px; color: var(--text-slate-42); text-transform: uppercase; }
+.import-list > p { margin: 2px 0; color: var(--text-slate-46-2); }
+.import-row { display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: center; gap: 16px; padding: 10px 12px; border: 1px solid var(--line-neutral-86-3); }
+.import-row span { display: grid; gap: 3px; }
+.import-row strong { color: var(--text-slate-27); }
+.import-row small { color: var(--text-slate-45); }
+.import-row select { min-height: 31px; padding: 5px 7px; background: var(--bg-neutral-100); border: 1px solid var(--line-slate-85); border-radius: 5px; }
+.import-checkbox { grid-template-columns: minmax(0, 1fr) auto; }
+.import-checkbox input { width: 17px; height: 17px; }
+.import-warning { padding: 9px 11px; margin: 15px 0 0; border: 1px solid var(--line-amber-81); line-height: 1.45; }
+.portability-modal footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.portability-modal:focus, .template-dialog:focus { outline: none; }
+.pdf-export-dialog { width: min(720px, 92vw); max-height: 86vh; overflow: auto; padding: 20px; }
+.pdf-export-dialog > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.pdf-export-dialog h2 { margin: 0; font-size: 17px; }
+.pdf-export-dialog header p { margin: 5px 0 0; color: var(--text-slate-46-4); font-size: 11px; }
+.pdf-export-dialog header > button { padding: 0 5px; color: var(--text-slate-46-5); background: transparent; border: 0; font-size: 22px; }
+.pdf-format-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0; margin: 18px 0 14px; border: 0; }
+.pdf-format-options legend { grid-column: 1 / -1; margin-bottom: 7px; color: var(--text-slate-40); font-size: 11px; font-weight: 700; }
+.pdf-format-options label { display: flex; min-width: 0; gap: 8px; padding: 11px; border: 1px solid var(--line-neutral-86-3); cursor: pointer; }
+.pdf-format-options input { margin-top: 2px; }
+.pdf-format-options span { display: grid; gap: 4px; }
+.pdf-format-options strong { font-size: 12px; }
+.pdf-format-options small { color: var(--text-slate-46-4); font-size: 10px; line-height: 1.4; }
+.pdf-export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pdf-export-grid label { display: grid; gap: 5px; color: var(--text-slate-43); font-size: 11px; font-weight: 650; }
+.pdf-export-grid input, .pdf-export-grid select { width: 100%; min-height: 34px; padding: 6px 8px; border: 1px solid var(--line-slate-86); border-radius: 6px; font-size: 12px; }
+.pdf-export-message { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: inline-flex; align-items: center; gap: 3px; max-width: min(360px, calc(100vw - 40px)); min-width: 0; padding: 10px 12px; color: var(--text-slate-27); background: var(--bg-neutral-98); border: 1px solid var(--line-slate-79); border-left: 3px solid var(--line-blue-52); border-radius: 5px; box-shadow: 0 4px 14px rgb(22 34 53 / 14%); font-size: 12px; line-height: 1.2; white-space: nowrap; }
+.pdf-export-message > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pdf-export-dialog footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.pdf-export-dialog footer button { min-height: 34px; padding: 7px 12px; }
+.pdf-export-dialog:focus { outline: none; }
+.shortcuts-menu-button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 30px; margin-top: 4px; padding: 5px 6px 5px 8px; color: var(--text-blue-39); background: var(--bg-neutral-98-2); border: 1px solid var(--line-slate-85-2); border-radius: 6px; font-size: 12px; font-weight: 680; text-align: left; }
+.shortcuts-menu-button:hover:not(:disabled) { background: var(--bg-slate-95); }
+.shortcuts-menu-button kbd { min-width: 0; padding: 1px 6px; border-bottom-width: 1px; font-size: 10px; font-weight: 600; }
+kbd { display: inline-block; min-width: 22px; padding: 2px 6px; color: var(--text-slate-35); background: var(--bg-neutral-98); border: 1px solid var(--line-slate-85); border-bottom-width: 2px; border-radius: 5px; font: 600 10px/1.35 ui-monospace, "Cascadia Mono", Consolas, monospace; text-align: center; white-space: nowrap; }
+.shortcut-list { display: grid; gap: 0; margin: 16px 0 4px; }
+.shortcut-list > div { display: grid; grid-template-columns: minmax(130px, 0.75fr) 1.6fr; align-items: center; gap: 16px; min-height: 43px; padding: 7px 4px; border-bottom: 1px solid var(--line-neutral-86-3); }
+.shortcut-list dt, .shortcut-list dd { margin: 0; }
+.shortcut-list dd { color: var(--text-slate-40); font-size: 12px; }
+
+/* A interface permanece densa, mas textos operacionais não dependem de tipos minúsculos. */
+.workspace-menu > summary,
+.portability-menu .portability-actions > button,
+.portability-menu .portability-more > summary,
+.project-actions-popover button,
+.help-menu-popover p,
+.update-check > button,
+.update-check-result > button { font-size: 12px; }
+.help-menu-popover strong { font-size: 13px; }
+.help-menu-popover small,
+.workspace-menu .menu-panel-heading small,
+.shared-source-note,
+.filter-result { color: var(--text-slate-46-6); font-size: 11px; }
+.filter-grid label,
+.task-details label,
+.template-dialog label,
+.calendar-exception-form label { color: var(--text-slate-43); font-size: 11px; }
+.filter-grid input,
+.filter-grid select,
+.task-details input,
+.task-details select,
+.task-details textarea,
+.template-dialog input,
+.template-dialog textarea { font-size: 12px; }
+.task-table th { font-size: 11px; }
+.summary-badge,
+.template-count { font-size: 10px; }
+.inline-link,
+.task-reuse-actions span,
+.muted-text,
+.calendar-warning,
+.conflict-message,
+.summary-dependency-label,
+.dependency-item,
+.dependency-add select,
+.dependency-add input,
+.dependency-add button,
+.task-reuse-actions button,
+.save-row-button,
+.delete-row-button { font-size: 11px; }
+.kanban-column > header h3,
+.kanban-card-title strong { font-size: 12px; }
+.kanban-column > header span,
+.kanban-path,
+.kanban-summary-badge,
+.kanban-meta,
+.kanban-card-footer,
+.kanban-tags li,
+.kanban-move,
+.kanban-move select { font-size: 11px; }
+.kanban-column-empty { color: var(--text-slate-46-6); font-size: 11px; }
+.gantt-scale-control,
+.gantt-legend,
+.gantt-dependency-focus,
+.gantt-inspector > label,
+.gantt-schedule-form label,
+.gantt-inspector dt,
+.gantt-inspector dd,
+.gantt-inspector-empty,
+.gantt-summary-note,
+.gantt-unscheduled-note,
+.field-error { font-size: 11px; }
+.gantt-scale-control select,
+.gantt-dependency-focus select,
+.gantt-inspector select,
+.gantt-schedule-form input { font-size: 12px; }
+.portability-status,
+.portability-message,
+.portability-error,
+.portability-modal header p,
+.import-list h3,
+.import-list > p,
+.import-row small,
+.import-warning { font-size: 11px; }
+.import-row strong,
+.import-row select { font-size: 12px; }

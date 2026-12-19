@@ -50,7 +50,6 @@ modularization order and rules are in
 | File | Lines | Area |
 | --- | ---: | --- |
 | `tests/unit/app/App.test.tsx` | 2,751 | ui |
-| `src/app/App.css` | 2,607 | theme |
 | `src-tauri/src/portability.rs` | 1,630 | data-portability |
 | `src/state/use-workspace.ts` | 1,818 | state |
 | `src/features/table/TaskTable.tsx` | 1,794 | table |
@@ -185,7 +184,7 @@ Counts from v0.4.1; update when a listed file is split.
 
 ## theme
 
-- Modules: `src/app/App.css`, `src/app/theme-dark.css`,
+- Modules: `src/app/App.css` (entry that imports `src/app/styles/NN-*.css` in cascade order; chronological layers, do not reorder), `src/app/theme-dark.css`,
   `src/app/applied-theme.ts`, `src/app/theme-preference.ts`.
 - Tests: `tests/unit/app/theme-preference.test.ts`, `npm run qa:ui`,
   `npm run visual:compare`.
