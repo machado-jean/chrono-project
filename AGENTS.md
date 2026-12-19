@@ -632,6 +632,9 @@ feat/templates
 feat/import-export
 fix/...
 test/...
+refactor/...
+docs/...
+chore/...
 ```
 
 Evitar branches permanentes desnecessárias como `develop` na V1.
@@ -2084,6 +2087,13 @@ Essa é a conduta padrão do projeto para economizar tokens, processamento e
 consultas desnecessárias. Ela não se aplica quando uma espera ativa for
 explicitamente solicitada pelo usuário.
 
+Agentes que executam comandos em segundo plano e recebem aviso automático de
+término, como o Claude Code (`run_in_background`), podem substituir os passos
+2 a 4 por essa espera: iniciar a etapa em segundo plano, encerrar o turno sem
+polling nem consultas repetidas e validar o resultado uma única vez quando o
+aviso chegar. A espera não consome tokens. Prompts interativos e segredos
+continuam com o usuário. Ver ADR 036.
+
 ---
 
 # 68. BUILDS DE AUDITORIA E LIMITE DE CACHE
@@ -2162,6 +2172,12 @@ acompanhados pelo Codex até o fim. Se uma execução ultrapassar 120 segundos,
 deixar de apresentar progresso ou entrar em espera interativa, retomar o
 protocolo obrigatório de espera longa. Uma espera confirmada em `Password:`
 deve ser comunicada imediatamente, sem aguardar o limite de dois minutos.
+
+Para agentes com aviso automático de término de comandos em segundo plano
+(seção 67), a sessão persistente pode ser um comando em segundo plano do próprio
+agente; os passos 2, 3 e 7 deixam de ser obrigatórios, e os passos 5, 6 e 8
+continuam valendo: encerrar o turno, não fazer polling e consultar o resultado
+uma única vez quando o aviso chegar.
 
 ## 69.2 Frases de autorização
 

@@ -21,6 +21,9 @@ items; the historical note is [v0.4.1.en.md](v0.4.1.en.md).
   anti-aliasing (Gantt bars) count as noise.
 - New `25-empty-project` visual scene (project without tasks), also covered by
   the CI layout and contrast checks.
+- Versioned Claude Code configuration (ADR 036): short `CLAUDE.md`, area
+  rules, review, test, specification, and modularization subagents, and a code
+  map in `docs/code-map.en.md`. No application impact.
 
 ## Scope not yet confirmed
 

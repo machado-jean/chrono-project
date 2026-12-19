@@ -22,7 +22,9 @@ consigam operar o projeto sem depender de uma tradução informal.
 A exigência alcança guias, documentação técnica e operacional, ADRs, políticas
 de comunidade, a nota do release corrente, changelog e instruções de contribuição. A
 licença MIT canônica não é traduzida: ela permanece como o texto jurídico
-original.
+original. A configuração do Claude Code (`CLAUDE.md` e `.claude/`) é instrução
+de ferramenta interna e fica só em PT-BR, conforme a ADR 036; ela continua
+catalogada no índice.
 
 Notas de release históricas permanecem somente em PT-BR como registros
 imutáveis. A partir de v0.3.0, cada release novo recebe seu par English durante

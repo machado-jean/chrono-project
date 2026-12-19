@@ -22,7 +22,9 @@ the project without relying on informal translation.
 The requirement covers guides, technical and operational documentation, ADRs,
 community policies, the current release note, the changelog, and contribution
 instructions. The canonical MIT license is not translated: it remains the
-original legal text.
+original legal text. The Claude Code configuration (`CLAUDE.md` and `.claude/`)
+is internal tool instruction and stays PT-BR only, under ADR 036; it remains
+catalogued in the index.
 
 Historical release notes remain PT-BR-only immutable records. Starting with
 v0.3.0, every new release receives its English counterpart during its own
