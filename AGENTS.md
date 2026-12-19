@@ -1,6 +1,6 @@
 # AGENTS.md — Chrono Project
 
-> Este arquivo é a especificação principal do projeto e a instrução operacional permanente para agentes Codex.
+> Este arquivo é a especificação principal do projeto e a instrução operacional permanente para o agente Claude Code.
 > Ele deve funcionar como o único arquivo inicial necessário para preparar o ambiente, criar a estrutura do repositório e desenvolver o Chrono Project.
 
 ---
@@ -30,7 +30,7 @@ C:\Users\jeanm\Github\chrono-project\
 └── AGENTS.md
 ```
 
-O agente Codex deve assumir que todo o restante do ambiente e da estrutura do projeto ainda precisa ser validado, instalado ou criado.
+O agente deve assumir que todo o restante do ambiente e da estrutura do projeto ainda precisa ser validado, instalado ou criado.
 
 Não assumir que Node.js, Rust, Visual Studio Build Tools, WebView2, Git, Tauri CLI ou qualquer outra dependência já estejam corretamente configurados.
 
@@ -301,9 +301,9 @@ Não instalar automaticamente “a versão mais nova” se ela não for a mais c
 
 ---
 
-# 7. ESCOPO DE TRABALHO DO CODEX
+# 7. ESCOPO DE TRABALHO DO AGENTE
 
-O Codex deve trabalhar dentro de:
+O agente deve trabalhar dentro de:
 
 ```text
 C:\Users\jeanm\Github\chrono-project
@@ -566,7 +566,7 @@ Se uma fixture SQLite ou `.chronoproject` precisar ser versionada, criar exceç�
 
 ## 12.1 Estado inicial do repositório
 
-Antes do primeiro trabalho do Codex, o fluxo recomendado é:
+Antes do primeiro trabalho do agente, o fluxo recomendado é:
 
 ```text
 1. criar C:\Users\jeanm\Github\chrono-project
@@ -575,7 +575,7 @@ Antes do primeiro trabalho do Codex, o fluxo recomendado é:
 4. criar/conectar o repositório remoto GitHub
 5. fazer o primeiro commit contendo somente AGENTS.md
 6. fazer push desse commit para main
-7. somente então abrir a raiz chrono-project no Codex
+7. somente então abrir a raiz chrono-project no Claude Code
 ```
 
 Primeiro commit recomendado:
@@ -588,7 +588,7 @@ Esse commit representa o estado zero recuperável do projeto.
 
 ## 12.2 Responsabilidade sobre operações remotas
 
-O Codex NÃO deve, sem autorização explícita do usuário:
+O agente NÃO deve, sem autorização explícita do usuário:
 
 - criar repositório remoto;
 - alterar configuração do remoto;
@@ -814,7 +814,7 @@ Rust
 Cargo
 Git
 Visual Studio / Build Tools
-Codex
+Claude Code
 SQLite
 ```
 
@@ -1811,7 +1811,7 @@ O MVP deve permitir:
 
 ---
 
-# 55. INSTRUÇÕES OPERACIONAIS DO CODEX
+# 55. INSTRUÇÕES OPERACIONAIS DO AGENTE
 
 Antes de cada mudança não trivial:
 
@@ -1923,7 +1923,7 @@ Não implementar sem aprovação:
 
 # 62. CHECKPOINTS OBRIGATÓRIOS
 
-O Codex deve validar cada etapa antes de avançar.
+O agente deve validar cada etapa antes de avançar.
 
 ## Checkpoint A — ambiente
 
@@ -2029,7 +2029,7 @@ e os comandos básicos devem funcionar.
 
 ---
 
-# 65. PRIMEIRA ENTREGA DO CODEX
+# 65. PRIMEIRA ENTREGA DO AGENTE
 
 A primeira entrega não deve tentar implementar Chrono Project completo.
 
@@ -2065,7 +2065,7 @@ correção
 > quantidade de features
 ```
 
-O Codex deve evitar implementar funcionalidades em excesso.
+O agente deve evitar implementar funcionalidades em excesso.
 
 A meta é construir uma ferramenta pequena, confiável e excelente para o fluxo de planejamento definido neste documento.
 
@@ -2074,25 +2074,20 @@ A meta é construir uma ferramenta pequena, confiável e excelente para o fluxo 
 # 67. ESPERAS LONGAS E ECONOMIA DE RECURSOS
 
 Quando uma etapa depender de processamento demorado ou externo, como CI,
-builds, empacotamento, publicação ou serviços de terceiros, o Codex deve:
+builds, empacotamento, publicação ou serviços de terceiros, o agente deve:
 
-1. iniciar a etapa e fornecer ao usuário o link ou meio de acompanhar o status;
-2. interromper consultas repetitivas e qualquer acompanhamento contínuo;
-3. pedir ao usuário que verifique a conclusão da etapa;
-4. pausar o trabalho até que o usuário confirme que a etapa terminou;
-5. após a confirmação, fazer apenas uma consulta final para validar o resultado;
-6. continuar automaticamente apenas se a etapa tiver sido concluída com sucesso.
+1. iniciar a etapa como comando em segundo plano (`run_in_background`) e
+   fornecer ao usuário o link ou meio de acompanhar o status;
+2. encerrar o turno sem polling, loops de `sleep` nem consultas repetidas;
+3. aguardar o aviso automático de término do comando, que não consome tokens;
+4. validar o resultado uma única vez quando o aviso chegar;
+5. continuar automaticamente apenas se a etapa tiver sido concluída com sucesso.
 
-Essa é a conduta padrão do projeto para economizar tokens, processamento e
-consultas desnecessárias. Ela não se aplica quando uma espera ativa for
-explicitamente solicitada pelo usuário.
-
-Agentes que executam comandos em segundo plano e recebem aviso automático de
-término, como o Claude Code (`run_in_background`), podem substituir os passos
-2 a 4 por essa espera: iniciar a etapa em segundo plano, encerrar o turno sem
-polling nem consultas repetidas e validar o resultado uma única vez quando o
-aviso chegar. A espera não consome tokens. Prompts interativos e segredos
-continuam com o usuário. Ver ADR 036.
+Para o CI, usar `gh run watch <id> --exit-status` em segundo plano. Prompts
+interativos, como a senha da chave do updater, e segredos continuam com o
+usuário. Essa é a conduta padrão do projeto para economizar tokens e consultas
+desnecessárias; ela não se aplica quando uma espera ativa for explicitamente
+solicitada pelo usuário. Ver ADR 036.
 
 ---
 
@@ -2124,7 +2119,7 @@ continuam com o usuário. Ver ADR 036.
 # 69. RUNBOOK OBRIGATÓRIO DE RELEASE
 
 Quando o usuário pedir para gerar, preparar ou publicar um novo release, o
-Codex deve ler e seguir integralmente:
+agente deve ler e seguir integralmente:
 
 ```text
 docs/release-runbook.md
@@ -2145,39 +2140,27 @@ Esse runbook é obrigatório e define:
   sem CI duplicado para a tag;
 - relatório final do release.
 
-## 69.1 Regra de pausa acima de dois minutos
+## 69.1 Etapas acima de dois minutos
 
-Para toda etapa com duração prevista superior a dois minutos, o Codex deve:
+Toda etapa com duração prevista superior a dois minutos segue a seção 67: o
+agente deve:
 
-1. iniciar a etapa em sessão persistente;
-2. informar o ID da sessão;
-3. fornecer um comando para o usuário acompanhar o status;
-4. explicar o sinal esperado de sucesso e prompts interativos possíveis;
-5. encerrar o turno imediatamente;
-6. não fazer polling nem continuar raciocínio ou outras etapas;
-7. aguardar o usuário confirmar que pode continuar;
-8. consultar o resultado uma única vez e só então avançar.
+1. iniciar a etapa como comando em segundo plano;
+2. explicar ao usuário o sinal esperado de sucesso e prompts interativos
+   possíveis;
+3. encerrar o turno imediatamente, sem polling nem outras etapas dependentes;
+4. consultar o resultado uma única vez quando o aviso de término chegar e só
+   então avançar.
 
 Essa regra também vale para testes extensos, Cargo, Tauri, instaladores,
 downloads, assinatura, CI e publicação. Senhas e chaves nunca devem ser pedidas
 ou exibidas no chat.
 
-O comando de acompanhamento preferencial é o loop de 30 segundos documentado
-em `docs/release-runbook.md`. Ele deve mostrar somente processos relacionados,
-encerrar quando nenhum for encontrado e exibir que o processo terminou e precisa
-de validação do agente.
-
-Gates e builds com histórico recente inferior a dois minutos podem ser
-acompanhados pelo Codex até o fim. Se uma execução ultrapassar 120 segundos,
-deixar de apresentar progresso ou entrar em espera interativa, retomar o
-protocolo obrigatório de espera longa. Uma espera confirmada em `Password:`
-deve ser comunicada imediatamente, sem aguardar o limite de dois minutos.
-
-Para agentes com aviso automático de término de comandos em segundo plano
-(seção 67), a sessão persistente pode ser um comando em segundo plano do próprio
-agente; os passos 2, 3 e 7 deixam de ser obrigatórios, e os passos 5, 6 e 8
-continuam valendo: encerrar o turno, não fazer polling e consultar o resultado
-uma única vez quando o aviso chegar.
+Gates e builds com histórico recente inferior a dois minutos podem rodar em
+primeiro plano até o fim. Se uma execução ultrapassar 120 segundos, deixar de
+apresentar progresso ou entrar em espera interativa, retomar o protocolo da
+seção 67. Uma espera confirmada em `Password:` deve ser comunicada
+imediatamente ao usuário, que digita a senha no próprio terminal.
 
 ## 69.2 Frases de autorização
 
@@ -2190,7 +2173,7 @@ uma única vez quando o aviso chegar.
 
 ## 69.3 Handoff obrigatório ao usuário
 
-Em todo release, sem exceção, antes das etapas finais o Codex deve atualizar e
+Em todo release, sem exceção, antes das etapas finais o agente deve atualizar e
 verificar:
 
 - toda documentação interna do repositório, percorrendo integralmente o índice
@@ -2213,7 +2196,7 @@ As etapas remotas finais são executadas obrigatoriamente pelo usuário:
    fast-forward e confirmar árvore limpa e sincronizada com `origin/main`;
 5. publicar o release com o `PUBLISH_RELEASE.ps1` preparado e validado.
 
-O Codex deve parar antes dessas ações, fornecer instruções exatas e aguardar a
+O agente deve parar antes dessas ações, fornecer instruções exatas e aguardar a
 confirmação do usuário. Não deve executar commit, push, merge ou publicação no
 lugar do usuário. Depois do merge, pode verificar `origin/main` e o CI; após a
 publicação feita pelo usuário, deve confirmar que a tag aponta para o mesmo

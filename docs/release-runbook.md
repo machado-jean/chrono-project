@@ -17,23 +17,31 @@ complementa `AGENTS.md` e `docs/release-process.md`.
 
 ## 2. Protocolo obrigatório para etapas demoradas
 
-Toda etapa com duração prevista superior a dois minutos deve seguir este fluxo:
+O agente do projeto é o Claude Code, que recebe aviso automático quando um
+comando em segundo plano termina. A espera não consome tokens (ADR 036). Toda
+etapa com duração prevista superior a dois minutos deve seguir este fluxo:
 
 1. explicar qual comando será iniciado e qual artefato ele produzirá;
-2. iniciar o comando em sessão persistente, com retorno rápido;
-3. informar ao usuário:
-   - ID da sessão;
-   - comando independente para acompanhar o status;
-   - sinal esperado de sucesso;
-   - possível prompt interativo, como `Password:`;
-4. encerrar o turno e não consultar a sessão repetidamente;
-5. aguardar o usuário dizer **pode continuar**, **terminou** ou equivalente;
-6. consultar a sessão uma única vez;
-7. validar o artefato antes de avançar;
-8. em caso de falha, explicar a causa, corrigir somente o necessário e repetir
+2. iniciar o comando em segundo plano (`run_in_background`);
+3. informar ao usuário o sinal esperado de sucesso e qualquer prompt
+   interativo possível, como `Password:`;
+4. encerrar o turno, sem polling, loops de `sleep` nem consultas repetidas;
+5. quando o aviso de término chegar, ler a saída do comando uma única vez;
+6. validar o artefato antes de avançar;
+7. em caso de falha, explicar a causa, corrigir somente o necessário e repetir
    o mesmo protocolo.
 
-Comando geral de acompanhamento no Windows:
+Para o CI, usar `gh run watch <id> --exit-status` em segundo plano e ler o
+resultado uma vez no fim.
+
+Um comando em segundo plano não recebe entrada do teclado. Para a chave local do
+updater sabidamente sem passphrase, definir `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`
+como string vazia no processo do build. Se a chave tiver passphrase, a etapa de
+assinatura roda no terminal do próprio usuário: o agente fornece o comando e
+aguarda a confirmação.
+
+O monitor abaixo é opcional e serve para o usuário acompanhar os processos no
+Windows; o agente não depende dele.
 
 ```powershell
 while ($true) {
@@ -56,7 +64,7 @@ while ($true) {
     )
 
     if ($releaseProcesses.Count -eq 0) {
-        Write-Host 'PROCESSO FINALIZADO — avise o agente para validar o resultado.' -ForegroundColor Green
+        Write-Host 'PROCESSO FINALIZADO — o agente será avisado e validará o resultado.' -ForegroundColor Green
         break
     }
 
@@ -74,7 +82,7 @@ while ($true) {
 
     if ($hasTauriHost -and -not $hasBuildWorker) {
         Write-Host ''
-        Write-Host 'POSSÍVEL ESPERA INTERATIVA (Password:) — avise o agente para consultar a sessão.' -ForegroundColor Cyan
+        Write-Host 'POSSÍVEL ESPERA INTERATIVA (Password:) — avise o agente.' -ForegroundColor Cyan
     }
 
     Write-Host ''
@@ -91,49 +99,32 @@ SmartScreen.
 
 Quando nenhum processo for encontrado, o loop limpa a listagem, exibe a mensagem
 final e encerra sozinho. Essa mensagem significa apenas que o processo deixou de
-executar; sucesso, falha ou prompt de assinatura ainda devem ser confirmados pelo
-agente numa única consulta à sessão. O monitor é executado pelo usuário e não
-autoriza polling do agente.
+executar; sucesso, falha ou prompt de assinatura são confirmados pelo agente
+numa única leitura da saída do comando.
 
-O monitor não consegue ler o texto do terminal persistente. Durante um build
-Tauri, se o host continuar ativo mas não houver `cargo`, `rustc` ou `makensis`,
-ele exibe **POSSÍVEL ESPERA INTERATIVA (Password:)**. A mensagem é uma heurística,
-não uma confirmação: o usuário deve avisar o agente, que consultará a sessão uma
-única vez e enviará Enter somente quando a chave sem passphrase estiver
-confirmada.
+O monitor não consegue ler o texto do terminal. Durante um build Tauri, se o
+host continuar ativo mas não houver `cargo`, `rustc` ou `makensis`, ele exibe
+**POSSÍVEL ESPERA INTERATIVA (Password:)**. A mensagem é uma heurística, não uma
+confirmação: o agente lê a saída do comando uma única vez e, se a espera for
+confirmada, interrompe a etapa e a repete com a variável de senha vazia ou no
+terminal do usuário.
 
-Senhas e chaves nunca devem ser enviadas no chat. Se o assinador solicitar
-`Password:` e a chave local for sabidamente sem passphrase, enviar apenas Enter.
-Caso contrário, abrir o terminal para entrada direta do usuário.
+Senhas e chaves nunca devem ser enviadas no chat.
 
 ### Decisão baseada no histórico de duração
 
 Registrar no release corrente as durações informadas pelas próprias ferramentas.
 Antes de cada comando, usar a mediana recente daquele mesmo gate como referência:
 
-- mediana abaixo de 90 segundos: executar normalmente, com retorno inicial curto;
-- mediana entre 90 e 120 segundos: iniciar em sessão persistente e acompanhar
-  enquanto houver progresso, interrompendo o turno se permanecer ativa ao
-  completar dois minutos;
-- mediana acima de 120 segundos, ou etapa sem histórico confiável: iniciar em
-  sessão persistente e acompanhar normalmente até completar dois minutos;
-  pausar somente se continuar ativa após esse limite ou se houver espera
-  interativa confirmada;
-- instaladores padrão/offline com cache aquecido podem ser acompanhados até o
-  limite de dois minutos; uma espera confirmada em `Password:` deve ser
-  comunicada imediatamente. Publicação remota continua sendo executada pelo
-  usuário, conforme a seção 11.
+- mediana abaixo de 90 segundos: executar normalmente, em primeiro plano;
+- mediana de 90 segundos ou mais, ou etapa sem histórico confiável: iniciar em
+  segundo plano e encerrar o turno até o aviso de término;
+- uma espera confirmada em `Password:` deve ser comunicada imediatamente.
+  Publicação remota continua sendo executada pelo usuário, conforme a seção 11.
 
-O gate `npm run test:e2e` pode ser acompanhado pelo agente até o término quando
-o cache estiver aquecido e o histórico recente permanecer abaixo de dois
-minutos. Se ultrapassar 120 segundos, ficar sem progresso aparente ou voltar a
-durações de vários minutos, aplicar imediatamente o protocolo de sessão
-persistente e entregar o monitor ao usuário.
-
-Uma execução rápida não elimina a regra principal: se houver expectativa razoável
-de ultrapassar dois minutos, o agente deve pausar. O histórico serve para evitar
-pausas desnecessárias em gates comprovadamente curtos, não para acompanhar uma
-sessão longa por polling.
+O gate `npm run test:e2e` pode rodar em primeiro plano quando o cache estiver
+aquecido e o histórico recente permanecer abaixo de dois minutos. Se voltar a
+durações de vários minutos, passar a iniciá-lo em segundo plano.
 
 As próximas execuções devem registrar também o tempo total de parede do comando,
 do início ao código de saída, além dos tempos internos exibidos por Cargo, Vite
@@ -157,13 +148,12 @@ nunca substitui o limite máximo de dois minutos.
 | `npm audit --audit-level=low` | 2 s | registrar separadamente vulnerabilidades sem correção segura. |
 | Cargo fmt | 1 s | executar normalmente. |
 | Cargo check/test/Clippy com cache aquecido | até 15 s | executar normalmente; primeiro build de worktree pode ultrapassar dois minutos. |
-| Executável sem bundle | 60 s | iniciar em sessão persistente e fazer uma verificação ao terminar. |
-| Instalador padrão | 80 s | iniciar em sessão persistente; checar também a assinatura. |
-| Instalador offline | acima de 120 s | iniciar em sessão persistente; acompanhar por até dois minutos e só então pausar se ainda estiver ativo. |
+| Executável sem bundle | 60 s | iniciar em segundo plano e fazer uma verificação ao terminar. |
+| Instalador padrão | 80 s | iniciar em segundo plano; checar também a assinatura. |
+| Instalador offline | acima de 120 s | iniciar em segundo plano e encerrar o turno até o aviso de término. |
 
-Depois de iniciar uma etapa, evitar consultas repetidas: a primeira verificação
-deve ocorrer quando o comando terminar, quando o usuário avisar uma espera
-interativa ou quando se aproximar de dois minutos. Toda verificação de término
+Depois de iniciar uma etapa, não fazer consultas repetidas: a única verificação
+ocorre quando o aviso de término chegar. Toda verificação de término
 deve confirmar os dois lados abaixo antes de marcar o item como aprovado:
 
 1. **Processo:** não há `cargo`, `rustc`, `makensis` ou host `cmd`/`node` ligado
@@ -173,15 +163,15 @@ deve confirmar os dois lados abaixo antes de marcar o item como aprovado:
    SHA-256 e copiar o resultado para o staging.
 
 Se o host `cmd`/`node` permanecer ativo sem `cargo`, `rustc` ou `makensis`, não
-tratar como término: inspecionar a sessão, pois isso normalmente indica espera
+tratar como término: ler a saída do comando, pois isso normalmente indica espera
 interativa de assinatura. Para uma chave conhecida sem passphrase, usar
 `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` como string vazia no processo do build em
 vez de depender de um Enter encaminhado por pipe.
 
-Pausar o turno do agente não reduz CPU, memória ou I/O consumidos pelo comando
-já iniciado. A pausa existe para não manter o agente consultando repetidamente
-uma etapa longa; decisões de otimização de recursos devem ser baseadas em cache,
-paralelismo e medições do build, não na pausa conversacional.
+Encerrar o turno do agente não reduz CPU, memória ou I/O consumidos pelo comando
+já iniciado. A espera em segundo plano existe para não manter o agente
+consultando uma etapa longa; decisões de otimização de recursos devem ser
+baseadas em cache, paralelismo e medições do build.
 
 ## 3. Artefatos obrigatórios
 

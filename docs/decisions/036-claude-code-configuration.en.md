@@ -4,6 +4,11 @@
 
 Proposed on 2026-12-19 and accepted on the same date by the maintainer.
 
+Updated on 2026-12-19: the maintainer now uses only Claude Code in the project.
+`AGENTS.md` no longer mentions Codex, and §67, §69.1 and
+`docs/release-runbook.md` describe only the background wait; the manual pause
+with user confirmation was removed.
+
 ## Context
 
 Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`. In that mode

@@ -32,7 +32,7 @@ After authorised release publication, resolve tag commit; verify successful `mai
 
 Maintain environment, architecture, data model, scheduling, import/export, installation, troubleshooting, user guide, UX/accessibility, views, release process/runbook, roadmap, and ADRs. Important decisions need ADRs. Maintain documentation index. Every applicable PT-BR document needs `.en.md`; historical release notes stay immutable PT-BR unless factual repair. Before release run standard index, `-RequireEnglishPairs`, and `git diff --check`.
 
-End users need no Node/npm/React/TypeScript/Vite/Rust/Cargo/Git/Build Tools/Codex/SQLite. Ship installable Windows application. WebView2 renders local Tauri/React assets and does not make product web-hosted. Provide standard and suitable offline installation strategies; updating/reinstalling never silently erases user database.
+End users need no Node/npm/React/TypeScript/Vite/Rust/Cargo/Git/Build Tools/Claude Code/SQLite. Ship installable Windows application. WebView2 renders local Tauri/React assets and does not make product web-hosted. Provide standard and suitable offline installation strategies; updating/reinstalling never silently erases user database.
 
 ## Product and domain
 
@@ -64,6 +64,6 @@ Completed phases cover environment, foundation, core, scheduling, views, reuse, 
 
 When changing scheduler/database/import-export/dependencies, read related docs/ADRs, make scoped safe changes, update tests/docs/release notes, and run full relevant gates. Never edit published migrations; create new migration and test fresh/upgrade paths. Checkpoints are environment, scaffold, quality, persistence, distribution.
 
-Follow `docs/release-runbook.md`: audit full documentation index, complete bilingual notes before commit, thematic PR/CI/squash, rebuild exact main commit, verify signatures/hashes, publish only with user authority, and post-release verify CI/tag. For long processes (CI, builds, packaging, publication), start the step, give the user a way to follow it, stop polling, and resume after confirmation with a single final check (§67/§69.1). Agents with automatic completion notices for background commands, such as Claude Code, may run the step in the background and end the turn instead, validating once when the notice arrives; waiting consumes no tokens (ADR 036). For documented key prompt, send empty-passphrase Enter only after monitoring proves compilation ended.
+Follow `docs/release-runbook.md`: audit full documentation index, complete bilingual notes before commit, thematic PR/CI/squash, rebuild exact main commit, verify signatures/hashes, publish only with user authority, and post-release verify CI/tag. For long processes (CI, builds, packaging, publication), the agent (Claude Code) starts the step as a background command, gives the user a way to follow it, ends the turn without polling, and validates once when the completion notice arrives; waiting consumes no tokens (§67/§69.1, ADR 036). Interactive prompts and secrets stay with the user. For documented key prompt, send empty-passphrase Enter only after monitoring proves compilation ended.
 
 Final philosophy: local-first, trustworthy, testable, maintainable, productive planning software: plan → relate → recalculate → visualise → reuse → transport.
