@@ -53,7 +53,6 @@ intervalo. A ordem de modularização e as regras estão na
 | `src/app/App.css` | 2.607 | theme |
 | `src-tauri/src/portability.rs` | 2.349 | data-portability |
 | `src/state/use-workspace.ts` | 1.818 | state |
-| `src/features/table/TaskTable.tsx` | 1.794 | table |
 | `src-tauri/src/persistence.rs` | 1.751 | persistence |
 | `src/features/gantt/TaskGantt.tsx` | 1.164 | gantt |
 | `src-tauri/src/migration_compatibility.rs` | 1.011 | persistence |
@@ -157,7 +156,7 @@ Contagem de v0.4.1; atualizar quando um arquivo da lista for dividido.
 
 ## table
 
-- Módulos: `src/features/table/TaskTable.tsx`.
+- Módulos: `src/features/table/` (contêiner `TaskTable`, `TaskRow`, `PredecessorCell`, `SafeDateInput`, `TableColumnHeader`, `HealthBadge`, `column-widths`, `table-dates`, `row-autosave`, `task-table-types`, `task-row-types`).
 - Testes: `tests/unit/app/App.test.tsx`, `tests/unit/app/layout-contract.test.ts`.
 - Docs: [`views.md`](views.md).
 - Regras Claude Code: `.claude/rules/interface.md`.

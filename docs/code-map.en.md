@@ -53,7 +53,6 @@ modularization order and rules are in
 | `src/app/App.css` | 2,607 | theme |
 | `src-tauri/src/portability.rs` | 2,349 | data-portability |
 | `src/state/use-workspace.ts` | 1,818 | state |
-| `src/features/table/TaskTable.tsx` | 1,794 | table |
 | `src-tauri/src/persistence.rs` | 1,751 | persistence |
 | `src/features/gantt/TaskGantt.tsx` | 1,164 | gantt |
 | `src-tauri/src/migration_compatibility.rs` | 1,011 | persistence |
@@ -157,7 +156,7 @@ Counts from v0.4.1; update when a listed file is split.
 
 ## table
 
-- Modules: `src/features/table/TaskTable.tsx`.
+- Modules: `src/features/table/` (`TaskTable` container, `TaskRow`, `PredecessorCell`, `SafeDateInput`, `TableColumnHeader`, `HealthBadge`, `column-widths`, `table-dates`, `row-autosave`, `task-table-types`, `task-row-types`).
 - Tests: `tests/unit/app/App.test.tsx`, `tests/unit/app/layout-contract.test.ts`.
 - Docs: [`views.en.md`](views.en.md).
 - Claude Code rules: `.claude/rules/interface.md`.
