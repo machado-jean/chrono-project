@@ -50,7 +50,6 @@ intervalo. A ordem de modularização e as regras estão na
 | Arquivo | Linhas | Área |
 | --- | ---: | --- |
 | `tests/unit/app/App.test.tsx` | 2.751 | ui |
-| `src/app/App.css` | 2.607 | theme |
 | `src-tauri/src/portability.rs` | 1.630 | data-portability |
 | `src/state/use-workspace.ts` | 1.818 | state |
 | `src/features/table/TaskTable.tsx` | 1.794 | table |
@@ -186,7 +185,7 @@ Contagem de v0.4.1; atualizar quando um arquivo da lista for dividido.
 
 ## theme
 
-- Módulos: `src/app/App.css`, `src/app/theme-dark.css`,
+- Módulos: `src/app/App.css` (entrada que importa `src/app/styles/NN-*.css` na ordem da cascata; camadas cronológicas, não reordenar), `src/app/theme-dark.css`,
   `src/app/applied-theme.ts`, `src/app/theme-preference.ts`.
 - Testes: `tests/unit/app/theme-preference.test.ts`, `npm run qa:ui`,
   `npm run visual:compare`.
