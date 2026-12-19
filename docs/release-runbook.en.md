@@ -8,7 +8,7 @@ The agent may inspect, implement, test, build local candidates, stage, and verif
 
 ## 2. Long-running-step protocol
 
-Observe processes until terminal state; normal-duration expectations are not timeouts. Do not leave the user without an update longer than two minutes. Before calling a build stalled, inspect process tree, command line, and newest output. `Password:` for local updater key is interactive: only after Cargo, rustc, and makensis work has ended may Enter be sent, because documented local release key has no passphrase. Never guess or enter a secret.
+The project agent is Claude Code, which is notified when a background command ends; waiting consumes no tokens (ADR 036). For any step expected to exceed two minutes (or with a recent median of 90 s or more): explain the command and artefact, start it in the background (`run_in_background`), tell the user the expected success signal and any interactive prompt, end the turn without polling or `sleep` loops, read the output once when the completion notice arrives, and validate the artefact before continuing. For CI, run `gh run watch <id> --exit-status` in the background. A background command cannot take keyboard input: for the documented local updater key without passphrase, set `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` to an empty string in the build process; if the key has a passphrase, the signing step runs in the user's own terminal. The PowerShell process monitor is optional, for the user only. Never guess, request, or enter a secret in chat.
 
 Ordinary JS/Rust gates usually take less than two minutes; standard installer often nears a minute; offline installer can exceed two minutes due to NSIS/WebView2 cache and interactive signing. These are references, not stop conditions.
 

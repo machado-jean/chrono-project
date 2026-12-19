@@ -4,6 +4,11 @@
 
 Proposto em 2026-12-19 e aceito na mesma data pelo mantenedor.
 
+Atualizado em 2026-12-19: o mantenedor passou a usar só o Claude Code no
+projeto. O `AGENTS.md` deixou de citar o Codex, e o §67, o §69.1 e o
+`docs/release-runbook.md` descrevem apenas a espera em segundo plano; a pausa
+manual com confirmação do usuário foi removida.
+
 ## Contexto
 
 O Claude Code lê o `AGENTS.md` só quando não existe `CLAUDE.md`. Nesse modo, o
