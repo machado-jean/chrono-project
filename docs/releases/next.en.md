@@ -24,6 +24,9 @@ items; the historical note is [v0.4.1.en.md](v0.4.1.en.md).
 - Versioned Claude Code configuration (ADR 036): short `CLAUDE.md`, area
   rules, review, test, specification, and modularization subagents, and a code
   map in `docs/code-map.en.md`. No application impact.
+- Large files split into smaller modules without behaviour changes (ADR 037):
+  language catalog, `App.css`, task table, `useWorkspace`, portability,
+  persistence, and the application tests, now one file per area.
 
 ## Scope not yet confirmed
 

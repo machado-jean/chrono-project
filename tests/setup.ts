@@ -8,7 +8,7 @@ expect.extend(matchers);
 
 // The GitHub Windows runner is two to three times slower than a developer
 // machine; the 1 s default made waitFor-based UI tests fail intermittently in CI
-// (App.test.tsx took 1135 ms there and under 500 ms locally). Passing waits still
+// (the App tests took 1135 ms there and under 500 ms locally). Passing waits still
 // resolve as soon as their condition holds.
 configure({ asyncUtilTimeout: 3_000 });
 
