@@ -52,7 +52,7 @@ intervalo. A ordem de modularização e as regras estão na
 | `tests/unit/app/App.test.tsx` | 2.751 | ui |
 | `src/app/App.css` | 2.607 | theme |
 | `src-tauri/src/portability.rs` | 2.349 | data-portability |
-| `src/state/use-workspace.ts` | 1.818 | state |
+| `src/state/use-workspace.ts` | 1.556 | state |
 | `src/features/table/TaskTable.tsx` | 1.794 | table |
 | `src-tauri/src/persistence.rs` | 1.751 | persistence |
 | `src/features/gantt/TaskGantt.tsx` | 1.164 | gantt |
@@ -109,7 +109,7 @@ Contagem de v0.4.1; atualizar quando um arquivo da lista for dividido.
 
 ## state
 
-- Módulos: `src/state/use-workspace.ts` (`useWorkspace`, `WorkspaceController`).
+- Módulos: `src/state/use-workspace.ts` (`useWorkspace`, `WorkspaceController`), `src/state/workspace-types.ts` (entradas e `WorkspaceController`), `src/state/workspace-helpers.ts` (funções puras).
 - Testes: `tests/unit/app/App.test.tsx`, `tests/e2e/chronoproject.application.e2e.test.tsx`,
   `tests/fixtures/memory-workspace-repository.ts`.
 - Docs: [`architecture.md`](architecture.md).
