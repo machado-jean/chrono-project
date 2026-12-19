@@ -55,7 +55,6 @@ modularization order and rules are in
 | `src/features/table/TaskTable.tsx` | 1,794 | table |
 | `src/features/gantt/TaskGantt.tsx` | 1,164 | gantt |
 | `src-tauri/src/migration_compatibility.rs` | 670 | persistence |
-| `src/i18n/language.tsx` | 805 | i18n |
 | `src-tauri/src/database.rs` | 697 | persistence |
 | `src/app/App.tsx` | 596 | ui |
 | `src/domain/reporting/project-report-pdf.ts` | 525 | reporting |
@@ -193,7 +192,7 @@ Counts from v0.4.1; update when a listed file is split.
 
 ## i18n
 
-- Modules: `src/i18n/language.tsx`.
+- Modules: `src/i18n/language.tsx` (provider, `TranslationKey`), `src/i18n/messages/{pt-BR,en}.ts`.
 - Tests: `tests/unit/app/App.test.tsx`, `tests/unit/components/PreferencesMenu.test.tsx`.
 - Docs: [`documentation-language-policy.en.md`](documentation-language-policy.en.md) · ADR 007, 032.
 
