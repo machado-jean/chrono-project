@@ -49,16 +49,17 @@ intervalo. A ordem de modularização e as regras estão na
 
 | Arquivo | Linhas | Área |
 | --- | ---: | --- |
-| `tests/unit/app/App.test.tsx` | 2.751 | ui |
 | `src/state/use-workspace.ts` | 1.556 | state |
 | `src/features/gantt/TaskGantt.tsx` | 954 | gantt |
 | `src-tauri/src/portability/tests.rs` | 720 | data-portability |
 | `src-tauri/src/persistence/tests.rs` | 714 | persistence |
 | `src-tauri/src/database.rs` | 697 | persistence |
 | `src-tauri/src/migration_compatibility.rs` | 670 | persistence |
+| `tests/unit/app/app-scheduling.test.tsx` | 668 | table |
 | `src/app/App.tsx` | 596 | ui |
 | `src/features/table/TaskRow.tsx` | 570 | table |
 | `src/domain/reporting/project-report-pdf.ts` | 525 | reporting |
+| `tests/unit/app/app-gantt.test.tsx` | 506 | gantt |
 | `tests/e2e/chronoproject.e2e.test.ts` | 496 | ci |
 | `src/features/table/TaskTable.tsx` | 495 | table |
 | `src-tauri/src/commands.rs` | 493 | persistence |
@@ -66,6 +67,7 @@ intervalo. A ordem de modularização e as regras estão na
 | `src/features/table/PredecessorCell.tsx` | 470 | table |
 | `src-tauri/src/portability/validation.rs` | 446 | data-portability |
 | `src/app/styles/50-desktop-frame.css` | 439 | theme |
+| `tests/unit/app/support/app-fixtures.tsx` | 405 | state |
 
 Contagem após a modularização de dez/2026 (ADR 037); atualizar quando um
 arquivo da lista mudar de tamanho de forma relevante.
@@ -107,13 +109,13 @@ arquivo da lista mudar de tamanho de forma relevante.
 
 - Módulos: `src/domain/projects/project.ts`, `src/features/projects/`
   (`ProjectSidebar`, `ProjectHeader`, `ProjectActionsMenu`).
-- Testes: `tests/unit/domain/core.test.ts`, `tests/unit/app/App.test.tsx`.
+- Testes: `tests/unit/domain/core.test.ts`, `tests/unit/app/app-shell.test.tsx`.
 - Docs: [`data-model.md`](data-model.md).
 
 ## state
 
 - Módulos: `src/state/use-workspace.ts` (`useWorkspace`, `WorkspaceController`), `src/state/workspace-types.ts` (entradas e `WorkspaceController`), `src/state/workspace-helpers.ts` (funções puras).
-- Testes: `tests/unit/app/App.test.tsx`, `tests/e2e/chronoproject.application.e2e.test.tsx`,
+- Testes: `tests/unit/app/app-*.test.tsx` (fixtures em `tests/unit/app/support/`), `tests/e2e/chronoproject.application.e2e.test.tsx`,
   `tests/fixtures/memory-workspace-repository.ts`.
 - Docs: [`architecture.md`](architecture.md).
 - Regras Claude Code: `.claude/rules/state.md`.
@@ -161,14 +163,15 @@ arquivo da lista mudar de tamanho de forma relevante.
 ## table
 
 - Módulos: `src/features/table/` (contêiner `TaskTable`, `TaskRow`, `PredecessorCell`, `SafeDateInput`, `TableColumnHeader`, `HealthBadge`, `column-widths`, `table-dates`, `row-autosave`, `task-table-types`, `task-row-types`).
-- Testes: `tests/unit/app/App.test.tsx`, `tests/unit/app/layout-contract.test.ts`.
+- Testes: `tests/unit/app/app-table-editing.test.tsx`, `tests/unit/app/app-scheduling.test.tsx`,
+  `tests/unit/app/layout-contract.test.ts`.
 - Docs: [`views.md`](views.md).
 - Regras Claude Code: `.claude/rules/interface.md`.
 
 ## kanban
 
 - Módulos: `src/features/kanban/TaskKanban.tsx`.
-- Testes: `tests/unit/app/App.test.tsx`.
+- Testes: `tests/unit/app/app-status-and-views.test.tsx`.
 - Docs: [`views.md`](views.md).
 
 ## gantt
@@ -176,14 +179,14 @@ arquivo da lista mudar de tamanho de forma relevante.
 - Módulos: `src/features/gantt/` (`TaskGantt`, `GanttInspector`, `GanttContextMenu`,
   `gantt-config`, `gantt-adapter`),
   `src/domain/history/gantt-history.ts`.
-- Testes: `tests/unit/domain/gantt-edit.test.ts`, `tests/unit/app/App.test.tsx`.
+- Testes: `tests/unit/domain/gantt-edit.test.ts`, `tests/unit/app/app-gantt.test.tsx`.
 - Docs: [`views.md`](views.md) · ADR 013, 026.
 
 ## ui
 
 - Módulos: `src/app/App.tsx`, `src/main.tsx`, `src/components/`,
   `src/features/onboarding/`.
-- Testes: `tests/unit/app/{App.test.tsx,layout-contract.test.ts}`,
+- Testes: `tests/unit/app/{app-shell.test.tsx,layout-contract.test.ts}`,
   `tests/unit/components/`, `tests/unit/features/onboarding.test.ts`,
   `tests/visual/`.
 - Docs: [`ux-accessibility.md`](ux-accessibility.md), [`user-guide.md`](user-guide.md).
@@ -200,7 +203,7 @@ arquivo da lista mudar de tamanho de forma relevante.
 ## i18n
 
 - Módulos: `src/i18n/language.tsx` (provider, `TranslationKey`), `src/i18n/messages/{pt-BR,en}.ts`.
-- Testes: `tests/unit/app/App.test.tsx`, `tests/unit/components/PreferencesMenu.test.tsx`.
+- Testes: `tests/unit/app/app-shell.test.tsx`, `tests/unit/components/PreferencesMenu.test.tsx`.
 - Docs: [`documentation-language-policy.md`](documentation-language-policy.md) · ADR 007, 032.
 
 ## updates
