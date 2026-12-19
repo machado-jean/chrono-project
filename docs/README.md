@@ -50,6 +50,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-DocumentationIndex.ps
 | [`docs/README.en.md`](README.en.md) | English documentation index and release-coverage entry point. | In the same change as its PT-BR counterpart. |
 | [`docs/documentation-language-policy.md`](documentation-language-policy.md) | Convenção e gate de paridade PT-BR/English da documentação. | Toda criação ou atualização documental. |
 | [`docs/documentation-language-policy.en.md`](documentation-language-policy.en.md) | English version of the documentation language policy. | In the same change as its PT-BR counterpart. |
+| [`docs/documentation-guidelines.md`](documentation-guidelines.md) | Diretrizes de escrita: tipos de documento, limites de tamanho, largura de 80 colunas, estilo e instruções para agentes. | Mudança nas convenções de documentação ou nas recomendações da Anthropic para instruções de agentes. |
+| [`docs/documentation-guidelines.en.md`](documentation-guidelines.en.md) | English documentation guidelines. | In the same change as its PT-BR counterpart. |
 | [`AGENTS.md`](../AGENTS.md) | Especificação principal de produto, arquitetura e operação dos agentes. | Toda mudança permanente de requisito, processo, segurança ou release. |
 | [`AGENTS.en.md`](../AGENTS.en.md) | English product, architecture, and agent-operation specification. | In the same change as its PT-BR counterpart. |
 | [`README.md`](../README.md) | Apresentação pública principal em PT-BR, instalação e estado do produto. | Todo release ou mudança pública de recurso, compatibilidade ou distribuição. |
@@ -73,6 +75,7 @@ canônico e qualquer mudança permanente nele exige revisar esta seção.
 | [`.claude/rules/state.md`](../.claude/rules/state.md) | Regras de orquestração em `src/state`. | Mudança na fronteira entre estado, domínio e repositório. |
 | [`.claude/rules/interface.md`](../.claude/rules/interface.md) | Regras de interface, acessibilidade, idioma e CSS. | Mudança nos §45–§46 do `AGENTS.md` ou nas ADRs 032 e 034. |
 | [`.claude/rules/rust.md`](../.claude/rules/rust.md) | Comandos e convenções Rust iguais ao CI. | Mudança no job Rust do CI ou na toolchain. |
+| [`.claude/rules/documentation.md`](../.claude/rules/documentation.md) | Resumo das diretrizes de documentação carregado ao abrir arquivos `.md` e `.txt`. | Mudança em `docs/documentation-guidelines.md`. |
 | [`.claude/agents/revisor-codigo.md`](../.claude/agents/revisor-codigo.md) | Subagente de revisão somente leitura, protegido por `.claude/hooks/readonly-git.mjs`. | Mudança nos critérios de revisão ou no hook. |
 | [`.claude/agents/executor-testes.md`](../.claude/agents/executor-testes.md) | Subagente que executa os gates e resume falhas e totais. | Mudança em `qa:full`, nos scripts npm ou no CI. |
 | [`.claude/agents/consultor-spec.md`](../.claude/agents/consultor-spec.md) | Subagente de consulta à especificação por seção. | Reorganização do `AGENTS.md` ou do catálogo de `docs/`. |
