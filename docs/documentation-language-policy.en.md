@@ -51,3 +51,6 @@ information.
 File names, commands, configuration keys, identifiers, product names, and code
 blocks must not be translated. Text shown in the interface must match the
 translation actually delivered by the application.
+
+Size, formatting, and style follow the
+[documentation guidelines](documentation-guidelines.en.md).

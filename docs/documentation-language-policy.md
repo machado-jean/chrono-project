@@ -52,3 +52,6 @@ informação ausente.
 Nomes de arquivos, comandos, chaves de configuração, identificadores, nomes de
 produtos e blocos de código não devem ser traduzidos. Textos exibidos na
 interface devem corresponder à tradução efetivamente entregue pelo aplicativo.
+
+Tamanho, formatação e estilo seguem as
+[diretrizes de documentação](documentation-guidelines.md).

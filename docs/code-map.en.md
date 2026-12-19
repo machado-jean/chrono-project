@@ -235,4 +235,5 @@ file changes size significantly.
 
 - Files: `CLAUDE.md`, `.claude/rules/`, `.claude/agents/`,
   `.claude/hooks/readonly-git.mjs`, `.claude/settings.json`.
-- Docs: [`../CLAUDE.md`](../CLAUDE.md) · ADR 036, 037.
+- Docs: [`../CLAUDE.md`](../CLAUDE.md),
+  [`documentation-guidelines.en.md`](documentation-guidelines.en.md) · ADR 036, 037.
