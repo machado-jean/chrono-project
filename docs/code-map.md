@@ -50,17 +50,25 @@ intervalo. A ordem de modularização e as regras estão na
 | Arquivo | Linhas | Área |
 | --- | ---: | --- |
 | `tests/unit/app/App.test.tsx` | 2.751 | ui |
-| `src/state/use-workspace.ts` | 1.818 | state |
+| `src/state/use-workspace.ts` | 1.556 | state |
 | `src/features/gantt/TaskGantt.tsx` | 1.164 | gantt |
-| `src-tauri/src/migration_compatibility.rs` | 670 | persistence |
+| `src-tauri/src/portability/tests.rs` | 720 | data-portability |
+| `src-tauri/src/persistence/tests.rs` | 714 | persistence |
 | `src-tauri/src/database.rs` | 697 | persistence |
+| `src-tauri/src/migration_compatibility.rs` | 670 | persistence |
 | `src/app/App.tsx` | 596 | ui |
+| `src/features/table/TaskRow.tsx` | 570 | table |
 | `src/domain/reporting/project-report-pdf.ts` | 525 | reporting |
 | `tests/e2e/chronoproject.e2e.test.ts` | 496 | ci |
+| `src/features/table/TaskTable.tsx` | 495 | table |
 | `src-tauri/src/commands.rs` | 493 | persistence |
 | `tests/unit/domain/scheduling.test.ts` | 473 | scheduler |
+| `src/features/table/PredecessorCell.tsx` | 470 | table |
+| `src-tauri/src/portability/validation.rs` | 446 | data-portability |
+| `src/app/styles/50-desktop-frame.css` | 439 | theme |
 
-Contagem de v0.4.1; atualizar quando um arquivo da lista for dividido.
+Contagem após a modularização de dez/2026 (ADR 037); atualizar quando um
+arquivo da lista mudar de tamanho de forma relevante.
 
 ## scheduler
 
@@ -104,7 +112,7 @@ Contagem de v0.4.1; atualizar quando um arquivo da lista for dividido.
 
 ## state
 
-- Módulos: `src/state/use-workspace.ts` (`useWorkspace`, `WorkspaceController`).
+- Módulos: `src/state/use-workspace.ts` (`useWorkspace`, `WorkspaceController`), `src/state/workspace-types.ts` (entradas e `WorkspaceController`), `src/state/workspace-helpers.ts` (funções puras).
 - Testes: `tests/unit/app/App.test.tsx`, `tests/e2e/chronoproject.application.e2e.test.tsx`,
   `tests/fixtures/memory-workspace-repository.ts`.
 - Docs: [`architecture.md`](architecture.md).
