@@ -57,6 +57,29 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-DocumentationIndex.ps
 | [`CHANGELOG.md`](../CHANGELOG.md) | Histórico compacto das versões públicas, com ligação para as notas completas. | Todo release público. |
 | [`CHANGELOG.en.md`](../CHANGELOG.en.md) | English changelog. | In the same change as its PT-BR counterpart. |
 
+## Claude Code e mapa do código
+
+Configuração versionada do Claude Code (ADR 036). Esses arquivos ficam só em
+PT-BR por serem configuração de ferramenta interna; o `AGENTS.md` continua
+canônico e qualquer mudança permanente nele exige revisar esta seção.
+
+| Documento | Para que serve | Revisar quando |
+| --- | --- | --- |
+| [`CLAUDE.md`](../CLAUDE.md) | Resumo operacional carregado em toda sessão do Claude Code: stack, arquitetura, Definition of Done, Git e esperas longas. | Mudança permanente no `AGENTS.md`, nos gates do CI ou no fluxo de Git. |
+| [`.claude/rules/scheduler.md`](../.claude/rules/scheduler.md) | Regras de scheduler, calendário e planejamento carregadas ao abrir esses módulos. | Mudança nos §23–§29, §51 ou §57 do `AGENTS.md`. |
+| [`.claude/rules/database.md`](../.claude/rules/database.md) | Regras de migrations, transações e persistência nativa. | Mudança nos §42 ou §58 do `AGENTS.md` ou na ADR 011. |
+| [`.claude/rules/import-export.md`](../.claude/rules/import-export.md) | Regras de validação, staging e ida e volta da portabilidade. | Mudança nos §38–§43 ou §59 do `AGENTS.md`. |
+| [`.claude/rules/reuse.md`](../.claude/rules/reuse.md) | Regras de duplicação e templates. | Mudança nos §34–§36 do `AGENTS.md`. |
+| [`.claude/rules/state.md`](../.claude/rules/state.md) | Regras de orquestração em `src/state`. | Mudança na fronteira entre estado, domínio e repositório. |
+| [`.claude/rules/interface.md`](../.claude/rules/interface.md) | Regras de interface, acessibilidade, idioma e CSS. | Mudança nos §45–§46 do `AGENTS.md` ou nas ADRs 032 e 034. |
+| [`.claude/rules/rust.md`](../.claude/rules/rust.md) | Comandos e convenções Rust iguais ao CI. | Mudança no job Rust do CI ou na toolchain. |
+| [`.claude/agents/revisor-codigo.md`](../.claude/agents/revisor-codigo.md) | Subagente de revisão somente leitura, protegido por `.claude/hooks/readonly-git.mjs`. | Mudança nos critérios de revisão ou no hook. |
+| [`.claude/agents/executor-testes.md`](../.claude/agents/executor-testes.md) | Subagente que executa os gates e resume falhas e totais. | Mudança em `qa:full`, nos scripts npm ou no CI. |
+| [`.claude/agents/consultor-spec.md`](../.claude/agents/consultor-spec.md) | Subagente de consulta à especificação por seção. | Reorganização do `AGENTS.md` ou do catálogo de `docs/`. |
+| [`.claude/agents/modularizador.md`](../.claude/agents/modularizador.md) | Subagente dos refactors mecânicos de modularização. | Mudança na ADR 037. |
+| [`docs/code-map.md`](code-map.md) | Mapa do código por área: módulos, testes, documentos, ADRs, regras e arquivos grandes. | Criação, divisão, movimentação ou remoção de módulo. |
+| [`docs/code-map.en.md`](code-map.en.md) | English code map by area. | In the same change as its PT-BR counterpart. |
+
 ## Comunidade, licença e GitHub
 
 | Documento | Para que serve | Revisar quando |
@@ -108,6 +131,10 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-DocumentationIndex.ps
 | [`docs/decisions/034-dark-theme.en.md`](decisions/034-dark-theme.en.md) | English version of the dark-theme decision. | In the same change as its PT-BR counterpart. |
 | [`docs/decisions/035-ci-tree-identity.md`](decisions/035-ci-tree-identity.md) | Reaproveitamento no `main` do CI do Pull Request quando a árvore é idêntica. | Mudança no workflow `CI`, na proteção de branch ou nas exigências do publicador. |
 | [`docs/decisions/035-ci-tree-identity.en.md`](decisions/035-ci-tree-identity.en.md) | English version of the CI tree-identity decision. | In the same change as its PT-BR counterpart. |
+| [`docs/decisions/036-claude-code-configuration.md`](decisions/036-claude-code-configuration.md) | Configuração versionada do Claude Code, permissões, subagentes e espera em segundo plano. | Mudança em `CLAUDE.md`, `.claude/` ou nos §67 e §69.1 do `AGENTS.md`. |
+| [`docs/decisions/036-claude-code-configuration.en.md`](decisions/036-claude-code-configuration.en.md) | English version of the Claude Code configuration decision. | In the same change as its PT-BR counterpart. |
+| [`docs/decisions/037-large-file-modularization.md`](decisions/037-large-file-modularization.md) | Limite de ~400 linhas, fachada e ordem da modularização de arquivos grandes. | Cada Pull Request de modularização ou mudança na ordem. |
+| [`docs/decisions/037-large-file-modularization.en.md`](decisions/037-large-file-modularization.en.md) | English version of the large-file modularization decision. | In the same change as its PT-BR counterpart. |
 | [`docs/branding.md`](branding.md) | Marca, ativos, composição do símbolo e uso na interface. | Mudança de logo, ícone, cores ou integração visual. |
 | [`docs/branding.en.md`](branding.en.md) | English visual-identity, mark, and interface-system guide. | In the same change as its PT-BR counterpart. |
 | [`docs/environment.md`](environment.md) | Toolchain reproduzível, versões e histórico técnico do ambiente. | Toda atualização de Node, npm, Rust, Tauri ou dependência principal. |
@@ -218,6 +245,8 @@ o histórico.
 | [`033-internal-brazilian-holiday-catalog.md`](decisions/033-internal-brazilian-holiday-catalog.md) | Catálogo brasileiro interno de feriados. |
 | [`034-dark-theme.md`](decisions/034-dark-theme.md) | Tema escuro e preferência de aparência. |
 | [`035-ci-tree-identity.md`](decisions/035-ci-tree-identity.md) | Reaproveitamento do CI do PR no `main`. |
+| [`036-claude-code-configuration.md`](decisions/036-claude-code-configuration.md) | Configuração versionada do Claude Code. |
+| [`037-large-file-modularization.md`](decisions/037-large-file-modularization.md) | Modularização de arquivos grandes. |
 
 ## Notas históricas de release
 

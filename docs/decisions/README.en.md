@@ -51,5 +51,7 @@ record its replacement or create a new ADR without erasing history.
 | [033](033-internal-brazilian-holiday-catalog.en.md) | Internal Brazilian holiday catalog | Accepted |
 | [034](034-dark-theme.en.md) | Dark theme and appearance preference | Accepted |
 | [035](035-ci-tree-identity.en.md) | Reuse the PR CI on `main` when the content is identical | Accepted |
+| [036](036-claude-code-configuration.en.md) | Versioned Claude Code configuration | Accepted |
+| [037](037-large-file-modularization.en.md) | Large-file modularization | Accepted; progressive implementation |
 
-The next available number is **035**.
+The next available number is **038**.

@@ -52,5 +52,7 @@ histórico.
 | [033](033-internal-brazilian-holiday-catalog.md) | Catálogo brasileiro interno de feriados | Aceito |
 | [034](034-dark-theme.md) | Tema escuro e preferência de aparência | Aceito |
 | [035](035-ci-tree-identity.md) | Reaproveitar no `main` o CI do PR com conteúdo idêntico | Aceito |
+| [036](036-claude-code-configuration.md) | Configuração versionada do Claude Code | Aceito |
+| [037](037-large-file-modularization.md) | Modularização de arquivos grandes | Aceito; implementação progressiva |
 
-O próximo número disponível é **035**.
+O próximo número disponível é **038**.

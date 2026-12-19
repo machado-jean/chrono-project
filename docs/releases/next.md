@@ -22,6 +22,9 @@ publicados; a nota histórica correspondente está em
   suavização de cantos (barras do Gantt) são tratadas como ruído.
 - Nova cena visual `25-empty-project` (projeto sem tarefas), que passa também
   pelas verificações de layout e contraste do CI.
+- Configuração versionada do Claude Code (ADR 036): `CLAUDE.md` curto, regras
+  por área, subagentes de revisão, testes, consulta e modularização, e mapa do
+  código em `docs/code-map.md`. Sem impacto no aplicativo.
 
 ## Escopo ainda não confirmado
 

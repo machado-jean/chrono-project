@@ -42,12 +42,14 @@ second requires English pairs for all applicable PT-BR documents. See
 | [MIT licence](../LICENSE) | Canonical authored-code terms. | Explicit maintainer decision plus ADR only. |
 | [Third-party notices](../THIRD_PARTY_NOTICES.md) / [English](../THIRD_PARTY_NOTICES.en.md) | Distributed dependency attribution and licence notices. | Dependency or redistributed asset change. |
 | [GitHub governance](github-governance.md) / [English](github-governance.en.md) | Public organisation, `main` protection, labels, and Dependabot. | GitHub configuration/policy change. |
+| [Claude Code instructions](../CLAUDE.md) and `.claude/` (rules, agents, hook, settings) | PT-BR-only Claude Code configuration (ADR 036); `AGENTS.md` remains canonical. | Permanent `AGENTS.md`, CI gate, or Git-flow change. |
 
 ## Product and architecture
 
 | Document | Purpose | Review trigger |
 | --- | --- | --- |
 | [Architecture](architecture.md) / [English](architecture.en.md) | Layer boundaries, persistence, scheduler, and presentation. | Structural subsystem/boundary change. |
+| [Code map](code-map.md) / [English](code-map.en.md) | Code by area: modules, tests, docs, ADRs, rules, and large files. | Module creation, split, move, or removal. |
 | [User guide](user-guide.md) / [English](user-guide.en.md) | Main user workflows. | Public interaction, behaviour, or shortcut change. |
 | [Data model](data-model.md) / [English](data-model.en.md) | SQLite schema, entities, invariants, migrations. | Migration/integrity/persistence change. |
 | [Scheduling](scheduling.md) / English counterpart | Calendars, FS, propagation, transactions, critical path. | Scheduler, dependency, calendar, or fixture change. |
