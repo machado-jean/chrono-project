@@ -29,6 +29,9 @@ items; the historical note is [v0.4.1.en.md](v0.4.1.en.md).
 - Large files split into smaller modules without behaviour changes (ADR 037):
   language catalog, `App.css`, task table, `useWorkspace`, portability,
   persistence, and the application tests, now one file per area.
+- Documentation guidelines (`docs/documentation-guidelines.en.md`): document
+  types, size limits, 80-column width, and rules for agent instructions, based
+  on Anthropic guidance.
 
 ## Scope not yet confirmed
 

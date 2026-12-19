@@ -31,6 +31,9 @@ publicados; a nota histórica correspondente está em
   (ADR 037): catálogo de idiomas, `App.css`, tabela de tarefas, `useWorkspace`,
   portabilidade, persistência e os testes da aplicação, agora um arquivo por
   área.
+- Diretrizes de documentação (`docs/documentation-guidelines.md`): tipos de
+  documento, limites de tamanho, largura de 80 colunas e regras para
+  instruções de agentes, com base nas recomendações da Anthropic.
 
 ## Escopo ainda não confirmado
 

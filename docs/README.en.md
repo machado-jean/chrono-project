@@ -34,6 +34,7 @@ second requires English pairs for all applicable PT-BR documents. See
 | [PT-BR README](../README.md) / [English README](../README.en.md) | Public presentation, installation, and product state. | Public feature, compatibility, distribution, or release change. |
 | [PT-BR changelog](../CHANGELOG.md) / [English changelog](../CHANGELOG.en.md) | Compact public version history. | Every public release. |
 | [Language policy](documentation-language-policy.md) / [English](documentation-language-policy.en.md) | Required PT-BR/English pair convention and gate. | Any documentation creation/update. |
+| [Documentation guidelines](documentation-guidelines.md) / [English](documentation-guidelines.en.md) | Document types, size limits, 80-column width, style, and agent instructions. | Change to documentation conventions or to Anthropic's guidance on agent instructions. |
 | [Contribution guide](../.github/CONTRIBUTING.md) / [English](../.github/CONTRIBUTING.en.md) | Contribution, branch, verification, and PR flow. | CI, protection, tooling, or contribution-process change. |
 | [Code of conduct](../.github/CODE_OF_CONDUCT.md) / [English](../.github/CODE_OF_CONDUCT.en.md) | Community conduct and moderation. | Governance/contact change. |
 | [Security](../.github/SECURITY.md) / [English](../.github/SECURITY.en.md) | Supported versions and private vulnerability reporting. | Support, risk, updater, import, or security-channel change. |
