@@ -22,6 +22,7 @@ Resumo do `AGENTS.md` §45, §45.1 e §46; ver `docs/ux-accessibility.md`,
   painel SaaS, excesso de cartões, pills ou gradientes decorativos.
 - Não renomear classes CSS, chaves de i18n nem chaves `chrono-project.*` do
   `localStorage` sem migração explícita.
-- CSS: a ordem da cascata em `App.css` é semântica; validar nos dois temas com
+- CSS: a ordem de `src/app/styles/NN-*.css` (importados por `App.css`) é
+  semântica; não reordenar nem mover regras entre camadas. Validar nos dois temas com
   `npm run qa:full -- --only=layout,contrast,visual`.
 - Fluxo alterado: `npm run test:e2e:application`.

@@ -1,0 +1,206 @@
+/* @module styles/70-unification  @area theme  @summary Final frame unification and role aliases of the --chrono-* tokens. */
+/* Unificação final: uma moldura, uma superfície de conteúdo e cor semântica. */
+:root {
+  --chrono-frame: #f4f6f5;
+  --chrono-content: #fafbfa;
+  --chrono-panel: #ffffff;
+  --chrono-divider: #d2d8da;
+}
+
+/* Aliases por função dos tokens --chrono-* (v0.4.0): no tema claro apontam para o
+   token original; o tema escuro redefine cada função separadamente. */
+:root {
+  --bg-chrono-brass: var(--chrono-brass);
+  --bg-chrono-brass-soft: var(--chrono-brass-soft);
+  --bg-chrono-content: var(--chrono-content);
+  --bg-chrono-cyan: var(--chrono-cyan);
+  --bg-chrono-cyan-dark: var(--chrono-cyan-dark);
+  --bg-chrono-frame: var(--chrono-frame);
+  --bg-chrono-ink-900: var(--chrono-ink-900);
+  --bg-chrono-line-strong: var(--chrono-line-strong);
+  --bg-chrono-near-critical-soft: var(--chrono-near-critical-soft);
+  --bg-chrono-panel: var(--chrono-panel);
+  --graphic-chrono-cyan: var(--chrono-cyan);
+  --line-chrono-brass: var(--chrono-brass);
+  --line-chrono-brass-soft: var(--chrono-brass-soft);
+  --line-chrono-cyan: var(--chrono-cyan);
+  --line-chrono-cyan-dark: var(--chrono-cyan-dark);
+  --line-chrono-divider: var(--chrono-divider);
+  --line-chrono-focus: var(--chrono-focus);
+  --line-chrono-line-strong: var(--chrono-line-strong);
+  --line-chrono-near-critical: var(--chrono-near-critical);
+  --shadow-chrono-brass: var(--chrono-brass);
+  --shadow-chrono-cyan: var(--chrono-cyan);
+  --text-chrono-brass: var(--chrono-brass);
+  --text-chrono-brass-soft: var(--chrono-brass-soft);
+  --text-chrono-cyan: var(--chrono-cyan);
+  --text-chrono-cyan-dark: var(--chrono-cyan-dark);
+  --text-chrono-danger: var(--chrono-danger);
+  --text-chrono-ink-800: var(--chrono-ink-800);
+  --text-chrono-ink-900: var(--chrono-ink-900);
+  --text-chrono-muted: var(--chrono-muted);
+  --text-chrono-text: var(--chrono-text);
+}
+
+
+body,
+.app-shell,
+.workspace-main,
+.workspace-menu-bar,
+.project-sidebar,
+.view-rail,
+.project-header,
+.view-command-bar,
+.task-filters,
+.task-section,
+.kanban-section,
+.gantt-section {
+  background: var(--bg-chrono-frame);
+}
+
+.workspace-menu-bar,
+.project-sidebar,
+.view-rail,
+.project-header,
+.view-command-bar {
+  border-color: var(--line-chrono-divider);
+}
+
+.project-header::before {
+  display: none;
+}
+
+.project-header {
+  padding-left: 26px;
+}
+
+.project-header-actions {
+  flex-wrap: wrap;
+}
+
+.project-header-tools {
+  flex-wrap: wrap;
+}
+
+.view-command-bar {
+  min-height: 0;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  border-bottom: 0;
+}
+
+.filter-grid {
+  background: var(--bg-chrono-panel);
+  border: 1px solid var(--line-chrono-divider);
+}
+
+.table-scroll,
+.kanban-card,
+.gantt-layout,
+.template-dialog,
+.portability-modal,
+.pdf-export-dialog,
+.workspace-menu-popover,
+.project-context-menu,
+.app-context-menu,
+.gantt-context-menu,
+.baseline-history {
+  background: var(--bg-chrono-panel);
+}
+
+.table-scroll,
+.table-horizontal-scrollbar,
+.kanban-column,
+.kanban-card,
+.gantt-layout,
+.gantt-legend,
+.gantt-dependency-focus,
+.gantt-inspector,
+.task-details,
+.template-card,
+.completion-review-data > div,
+.dependency-impact-list li,
+.import-row {
+  border-color: var(--line-chrono-divider);
+}
+
+.kanban-column,
+.gantt-legend,
+.gantt-dependency-focus,
+.gantt-inspector,
+.task-details,
+.template-card,
+.completion-review-data > div,
+.dependency-impact-list li,
+.import-row {
+  background: var(--bg-chrono-content);
+}
+
+.task-table th {
+  background: var(--bg-neutral-93);
+  border-color: var(--line-neutral-85);
+}
+
+.task-table th:first-child {
+  box-shadow: none;
+}
+
+.project-item.selected,
+.view-rail button.active {
+  background: var(--bg-slate-91);
+}
+
+.workspace-menu > summary:hover,
+.workspace-menu[open] > summary,
+.window-navigation button:hover:not(:disabled),
+.project-sidebar .icon-button:hover,
+.view-rail button:hover {
+  background: var(--bg-neutral-93);
+}
+
+.brand-block,
+.archive-toggle {
+  border-color: var(--line-chrono-divider);
+}
+
+.bulk-task-actions {
+  background: transparent;
+  border-color: var(--line-chrono-divider);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1120px) {
+  .app-shell { grid-template-columns: 48px 218px minmax(0, 1fr); }
+  .app-shell.sidebar-collapsed { grid-template-columns: 48px 0 minmax(0, 1fr); }
+  .project-header, .task-toolbar { align-items: stretch; flex-direction: column; }
+  .project-header-actions { width: 100%; align-self: auto; flex-wrap: wrap; }
+  .calendar-exception-form { grid-template-columns: 1fr 1fr; }
+  .filter-grid { grid-template-columns: repeat(3, minmax(130px, 1fr)); }
+  .gantt-layout { grid-template-columns: minmax(0, 1fr) 16px; grid-template-rows: var(--gantt-chart-height) 24px auto; }
+  .gantt-chart-shell { border-right: 0; border-bottom: 1px solid var(--line-neutral-86-3); }
+  .gantt-inspector { display: grid; grid-row: 3; grid-column: 1 / span 2; grid-template-columns: minmax(180px, 1fr) minmax(260px, 2fr); gap: 12px; border-top: 1px solid var(--line-neutral-86-3); border-left: 0; }
+  .gantt-inspector h3 { grid-column: span 2; }
+  .gantt-dependency-focus { align-items: stretch; flex-direction: column; }
+  .gantt-dependency-focus label { min-width: 0; }
+  .view-command-bar { align-items: stretch; flex-direction: column; gap: 12px; }
+  .view-command-actions { justify-content: flex-start; flex-wrap: wrap; }
+}
+
+@media (max-width: 760px) {
+  .workspace-menu-signature,
+  .workspace-menu-separator { display: none; }
+  .workspace-menu-bar { padding-right: 8px; padding-left: 8px; }
+  .workspace-menu > summary { min-width: 0; gap: 5px; padding: 0 7px; }
+  .workspace-menu > summary::before { width: 20px; height: 20px; font-size: 10px; }
+  .view-navigation { align-items: stretch; flex-direction: column; gap: 9px; }
+  .view-heading { min-width: 0; }
+  .view-tabs { width: 100%; }
+  .view-tabs button { min-width: 0; flex: 1; }
+  .view-command-actions { align-items: flex-start; flex-wrap: wrap; }
+  .pdf-format-options { grid-template-columns: 1fr; }
+  .pdf-export-grid { grid-template-columns: 1fr; }
+  .filter-grid { grid-template-columns: 1fr 1fr; }
+  .gantt-inspector { display: block; }
+  .gantt-inspector h3 { grid-column: auto; }
+}
