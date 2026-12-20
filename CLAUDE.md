@@ -39,9 +39,18 @@ seção por área) antes de varrer pastas.
 
 ## Ciclo de trabalho (PDCA)
 
-Mudanças não triviais (mais de um arquivo, regra de negócio, schema, fluxo ou
-interface) seguem o ciclo abaixo, com a sessão principal como orquestradora.
-Correções pontuais e ajustes de texto podem ir direto ao Do e ao Check.
+Toda tarefa começa com uma linha de classificação, como "Dificuldade 3: mexe
+no scheduler", que o usuário pode corrigir antes do Plan:
+
+| Nível | Critério | Ciclo e modelos |
+| --- | --- | --- |
+| 1 · Simples | Um arquivo, texto, documentação ou correção pontual | Direto ao Do; Check só com `executor-testes` |
+| 2 · Normal | Vários arquivos numa área, sem regra de negócio | PDCA completo, modelos padrão |
+| 3 · Complexo | Scheduler, schema ou migration, portabilidade, segurança, mais de uma área ou `[BLOQUEANTE]` repetido | PDCA completo; recomendar `/model` mais forte ou `opusplan` |
+
+A sessão principal orquestra o ciclo. O modelo `opusplan` usa Opus no modo de
+plano e Sonnet na execução. Dois erros do mesmo tipo no mesmo agente, em
+tarefas parecidas, indicam subir o `model:` dele um nível.
 
 1. **Plan:** investigar em modo somente leitura (modo de plano ou subagente
    `Plan`) e apresentar plano com arquivos, impactos e critérios de aceite.

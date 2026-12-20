@@ -14,7 +14,9 @@ changes (Plan with user approval, Do in the main session, Check with
 `executor-testes` and `revisor-codigo` in parallel, Act). The reviewer tags
 items as `[BLOQUEANTE]` (blocking) or `[SUGESTÃO]` (suggestion), and the test
 runner checks the diff against the plan. No new subagents were added, because
-Plan and Do would lose the main session's context.
+Plan and Do would lose the main session's context. Each task starts with one of
+three difficulty levels, which sets how much of the cycle runs and which model
+is recommended (a stronger `/model` or `opusplan` at level 3).
 
 ## Context
 
