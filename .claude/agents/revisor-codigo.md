@@ -1,6 +1,6 @@
 ---
 name: revisor-codigo
-description: Revisa o diff da branch atual contra main em busca de bugs, mudança de comportamento e violações das regras do projeto. Somente leitura. Use antes de abrir Pull Request e em todo refactor de modularização.
+description: Revisa o diff da branch atual contra main em busca de bugs, mudança de comportamento e violações das regras do projeto, classificando cada item em [BLOQUEANTE] ou [SUGESTÃO]. Somente leitura. Use na etapa Check do ciclo PDCA, antes de abrir Pull Request e em todo refactor de modularização.
 tools: Read, Grep, Glob, Bash, PowerShell
 model: inherit
 hooks:
@@ -38,6 +38,13 @@ Verificar, nesta ordem:
 - Texto de interface fora de `src/i18n`; documentação ou par `.en.md` faltando;
   `.md` novo fora de `docs/README.md`.
 
-Resposta: lista curta, do mais grave ao menos grave, cada item com
-`arquivo:linha`, o problema e a correção sugerida. Diga explicitamente quando
-não encontrou mudança de comportamento. Não repita o diff.
+- Falhas de segurança: segredos no código ou em logs, caminhos de arquivo sem
+  validação, entrada externa usada sem checagem.
+- Legibilidade: nomes enganosos, funções longas demais, duplicação evitável.
+
+Resposta: lista curta, do mais grave ao menos grave, cada item marcado
+`[BLOQUEANTE]` (bug, mudança de comportamento não declarada, falha de
+segurança ou violação das proibições do projeto) ou `[SUGESTÃO]` (legibilidade
+e melhorias opcionais), com `arquivo:linha`, o problema e a correção sugerida.
+Diga explicitamente quando não encontrou mudança de comportamento nem item
+bloqueante. Não repita o diff.

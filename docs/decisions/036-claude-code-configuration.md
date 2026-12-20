@@ -9,6 +9,13 @@ projeto. O `AGENTS.md` deixou de citar o Codex, e o §67, o §69.1 e o
 `docs/release-runbook.md` descrevem apenas a espera em segundo plano; a pausa
 manual com confirmação do usuário foi removida.
 
+Atualizado em 2026-12-20: o `CLAUDE.md` define o ciclo PDCA para mudanças não
+triviais (Plan com aprovação do usuário, Do na sessão principal, Check com
+`executor-testes` e `revisor-codigo` em paralelo, Act). O revisor classifica
+itens em `[BLOQUEANTE]` ou `[SUGESTÃO]`, e o executor confere o diff contra o
+plano. Não foram criados subagentes novos, porque Plan e Do perderiam o
+contexto da sessão principal.
+
 ## Contexto
 
 O Claude Code lê o `AGENTS.md` só quando não existe `CLAUDE.md`. Nesse modo, o

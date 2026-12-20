@@ -9,6 +9,13 @@ Updated on 2026-12-19: the maintainer now uses only Claude Code in the project.
 `docs/release-runbook.md` describe only the background wait; the manual pause
 with user confirmation was removed.
 
+Updated on 2026-12-20: `CLAUDE.md` defines a PDCA cycle for non-trivial
+changes (Plan with user approval, Do in the main session, Check with
+`executor-testes` and `revisor-codigo` in parallel, Act). The reviewer tags
+items as `[BLOQUEANTE]` (blocking) or `[SUGESTÃO]` (suggestion), and the test
+runner checks the diff against the plan. No new subagents were added, because
+Plan and Do would lose the main session's context.
+
 ## Context
 
 Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`. In that mode

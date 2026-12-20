@@ -37,6 +37,25 @@ seção por área) antes de varrer pastas.
 - Delegar a execução dos gates ao subagente `executor-testes` e a revisão do
   diff ao `revisor-codigo`; eles devolvem só o resumo.
 
+## Ciclo de trabalho (PDCA)
+
+Mudanças não triviais (mais de um arquivo, regra de negócio, schema, fluxo ou
+interface) seguem o ciclo abaixo, com a sessão principal como orquestradora.
+Correções pontuais e ajustes de texto podem ir direto ao Do e ao Check.
+
+1. **Plan:** investigar em modo somente leitura (modo de plano ou subagente
+   `Plan`) e apresentar plano com arquivos, impactos e critérios de aceite.
+   Aguardar a aprovação do usuário antes de editar.
+2. **Do:** a sessão principal implementa só o que foi aprovado. Mudança de
+   escopo volta ao Plan.
+3. **Check:** acionar em paralelo o `executor-testes` (gates e conferência do
+   diff contra o plano) e o `revisor-codigo` (bugs, segurança, legibilidade).
+   Falha de gate ou item `[BLOQUEANTE]` volta ao Do; `[SUGESTÃO]` fica a
+   critério do usuário.
+4. **Act:** quando o Check revelar uma falha que pode se repetir, propor o
+   ajuste em `.claude/rules/`, documentação ou testes, sem inflar o
+   `CLAUDE.md`.
+
 ## Comandos e Definition of Done
 
 `npm run qa:full` reproduz o **Windows quality gate** do CI e aceita
