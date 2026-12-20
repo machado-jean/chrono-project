@@ -61,9 +61,15 @@ tarefas parecidas, indicam subir o `model:` dele um nível.
    diff contra o plano) e o `revisor-codigo` (bugs, segurança, legibilidade).
    Falha de gate ou item `[BLOQUEANTE]` volta ao Do; `[SUGESTÃO]` fica a
    critério do usuário.
-4. **Act:** quando o Check revelar uma falha que pode se repetir, propor o
-   ajuste em `.claude/rules/`, documentação ou testes, sem inflar o
-   `CLAUDE.md`.
+4. **Act:** registrar cada falha do Check numa linha de
+   `.local/agent-failures.md` (data, agente, categoria, causa raiz). Achar a
+   causa com os 5 Porquês, sem parar no sintoma. A cada dez registros, as duas
+   categorias mais frequentes (Pareto) viram regra em `.claude/rules/`, teste
+   ou hook, sem inflar o `CLAUDE.md`.
+
+Hook à prova de erro: depois de cada Edit ou Write em `.ts`/`.tsx` de `src/`
+ou `tests/`, `.claude/hooks/lint-edited.mjs` roda o ESLint só nesse arquivo e
+devolve os erros na hora.
 
 ## Comandos e Definition of Done
 

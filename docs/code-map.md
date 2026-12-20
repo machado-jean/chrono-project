@@ -234,6 +234,7 @@ arquivo da lista mudar de tamanho de forma relevante.
 ## claude-code
 
 - Arquivos: `CLAUDE.md`, `.claude/rules/`, `.claude/agents/`,
-  `.claude/hooks/readonly-git.mjs`, `.claude/settings.json`.
+  `.claude/hooks/` (`readonly-git.mjs`, `lint-edited.mjs`),
+  `.claude/settings.json`.
 - Docs: [`../CLAUDE.md`](../CLAUDE.md),
   [`documentation-guidelines.md`](documentation-guidelines.md) · ADR 036, 037.

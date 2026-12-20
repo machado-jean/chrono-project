@@ -16,7 +16,10 @@ itens em `[BLOQUEANTE]` ou `[SUGESTÃO]`, e o executor confere o diff contra o
 plano. Não foram criados subagentes novos, porque Plan e Do perderiam o
 contexto da sessão principal. Cada tarefa começa classificada em três níveis
 de dificuldade, que definem a profundidade do ciclo e a recomendação de modelo
-(`/model` mais forte ou `opusplan` no nível 3).
+(`/model` mais forte ou `opusplan` no nível 3). O Act registra falhas em
+`.local/agent-failures.md`, acha a causa com os 5 Porquês e prioriza por
+Pareto. O hook `.claude/hooks/lint-edited.mjs` roda o ESLint no arquivo
+TypeScript recém-editado (PostToolUse de Edit e Write).
 
 ## Contexto
 

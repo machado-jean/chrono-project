@@ -16,7 +16,10 @@ items as `[BLOQUEANTE]` (blocking) or `[SUGESTÃO]` (suggestion), and the test
 runner checks the diff against the plan. No new subagents were added, because
 Plan and Do would lose the main session's context. Each task starts with one of
 three difficulty levels, which sets how much of the cycle runs and which model
-is recommended (a stronger `/model` or `opusplan` at level 3).
+is recommended (a stronger `/model` or `opusplan` at level 3). Act logs failures
+in `.local/agent-failures.md`, finds the root cause with the 5 Whys and
+prioritises by Pareto. The `.claude/hooks/lint-edited.mjs` hook runs ESLint on
+the TypeScript file just edited (PostToolUse on Edit and Write).
 
 ## Context
 
