@@ -9,6 +9,18 @@ Updated on 2026-12-19: the maintainer now uses only Claude Code in the project.
 `docs/release-runbook.md` describe only the background wait; the manual pause
 with user confirmation was removed.
 
+Updated on 2026-12-20: `CLAUDE.md` defines a PDCA cycle for non-trivial
+changes (Plan with user approval, Do in the main session, Check with
+`executor-testes` and `revisor-codigo` in parallel, Act). The reviewer tags
+items as `[BLOQUEANTE]` (blocking) or `[SUGESTÃO]` (suggestion), and the test
+runner checks the diff against the plan. No new subagents were added, because
+Plan and Do would lose the main session's context. Each task starts with one of
+three difficulty levels, which sets how much of the cycle runs and which model
+is recommended (a stronger `/model` or `opusplan` at level 3). Act logs failures
+in `.local/agent-failures.md`, finds the root cause with the 5 Whys and
+prioritises by Pareto. The `.claude/hooks/lint-edited.mjs` hook runs ESLint on
+the TypeScript file just edited (PostToolUse on Edit and Write).
+
 ## Context
 
 Claude Code reads `AGENTS.md` only when there is no `CLAUDE.md`. In that mode

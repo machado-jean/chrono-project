@@ -9,6 +9,18 @@ projeto. O `AGENTS.md` deixou de citar o Codex, e o §67, o §69.1 e o
 `docs/release-runbook.md` descrevem apenas a espera em segundo plano; a pausa
 manual com confirmação do usuário foi removida.
 
+Atualizado em 2026-12-20: o `CLAUDE.md` define o ciclo PDCA para mudanças não
+triviais (Plan com aprovação do usuário, Do na sessão principal, Check com
+`executor-testes` e `revisor-codigo` em paralelo, Act). O revisor classifica
+itens em `[BLOQUEANTE]` ou `[SUGESTÃO]`, e o executor confere o diff contra o
+plano. Não foram criados subagentes novos, porque Plan e Do perderiam o
+contexto da sessão principal. Cada tarefa começa classificada em três níveis
+de dificuldade, que definem a profundidade do ciclo e a recomendação de modelo
+(`/model` mais forte ou `opusplan` no nível 3). O Act registra falhas em
+`.local/agent-failures.md`, acha a causa com os 5 Porquês e prioriza por
+Pareto. O hook `.claude/hooks/lint-edited.mjs` roda o ESLint no arquivo
+TypeScript recém-editado (PostToolUse de Edit e Write).
+
 ## Contexto
 
 O Claude Code lê o `AGENTS.md` só quando não existe `CLAUDE.md`. Nesse modo, o

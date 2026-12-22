@@ -234,6 +234,7 @@ file changes size significantly.
 ## claude-code
 
 - Files: `CLAUDE.md`, `.claude/rules/`, `.claude/agents/`,
-  `.claude/hooks/readonly-git.mjs`, `.claude/settings.json`.
+  `.claude/hooks/` (`readonly-git.mjs`, `lint-edited.mjs`),
+  `.claude/settings.json`.
 - Docs: [`../CLAUDE.md`](../CLAUDE.md),
   [`documentation-guidelines.en.md`](documentation-guidelines.en.md) · ADR 036, 037.

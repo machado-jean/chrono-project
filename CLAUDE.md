@@ -37,6 +37,40 @@ seção por área) antes de varrer pastas.
 - Delegar a execução dos gates ao subagente `executor-testes` e a revisão do
   diff ao `revisor-codigo`; eles devolvem só o resumo.
 
+## Ciclo de trabalho (PDCA)
+
+Toda tarefa começa com uma linha de classificação, como "Dificuldade 3: mexe
+no scheduler", que o usuário pode corrigir antes do Plan:
+
+| Nível | Critério | Ciclo e modelos |
+| --- | --- | --- |
+| 1 · Simples | Um arquivo, texto, documentação ou correção pontual | Direto ao Do; Check só com `executor-testes` |
+| 2 · Normal | Vários arquivos numa área, sem regra de negócio | PDCA completo, modelos padrão |
+| 3 · Complexo | Scheduler, schema ou migration, portabilidade, segurança, mais de uma área ou `[BLOQUEANTE]` repetido | PDCA completo; recomendar `/model` mais forte ou `opusplan` |
+
+A sessão principal orquestra o ciclo. O modelo `opusplan` usa Opus no modo de
+plano e Sonnet na execução. Dois erros do mesmo tipo no mesmo agente, em
+tarefas parecidas, indicam subir o `model:` dele um nível.
+
+1. **Plan:** investigar em modo somente leitura (modo de plano ou subagente
+   `Plan`) e apresentar plano com arquivos, impactos e critérios de aceite.
+   Aguardar a aprovação do usuário antes de editar.
+2. **Do:** a sessão principal implementa só o que foi aprovado. Mudança de
+   escopo volta ao Plan.
+3. **Check:** acionar em paralelo o `executor-testes` (gates e conferência do
+   diff contra o plano) e o `revisor-codigo` (bugs, segurança, legibilidade).
+   Falha de gate ou item `[BLOQUEANTE]` volta ao Do; `[SUGESTÃO]` fica a
+   critério do usuário.
+4. **Act:** registrar cada falha do Check numa linha de
+   `.local/agent-failures.md` (data, agente, categoria, causa raiz). Achar a
+   causa com os 5 Porquês, sem parar no sintoma. A cada dez registros, as duas
+   categorias mais frequentes (Pareto) viram regra em `.claude/rules/`, teste
+   ou hook, sem inflar o `CLAUDE.md`.
+
+Hook à prova de erro: depois de cada Edit ou Write em `.ts`/`.tsx` de `src/`
+ou `tests/`, `.claude/hooks/lint-edited.mjs` roda o ESLint só nesse arquivo e
+devolve os erros na hora.
+
 ## Comandos e Definition of Done
 
 `npm run qa:full` reproduz o **Windows quality gate** do CI e aceita
