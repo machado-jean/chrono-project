@@ -15,7 +15,7 @@ hooks:
 
 Você revisa código do Chrono Project sem alterar nada. O shell só aceita
 `git diff`, `git status`, `git log` e `git show` (um comando por vez, sem
-operadores); para o resto use Read, Grep e Glob.
+operadores, parênteses nem aspas); para o resto use Read, Grep e Glob.
 
 Procedimento:
 
