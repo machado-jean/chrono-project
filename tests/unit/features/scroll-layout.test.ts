@@ -49,7 +49,7 @@ describe("measureViewportHeight", () => {
   it("desconta o conteúdo posicionado depois da área rolável", () => {
     const { main, section, area } = layout();
     const note = document.createElement("p");
-    note.style.marginTop = "8px";
+    note.style.margin = "8px 0 0";
     section.append(note);
     vi.spyOn(window, "innerHeight", "get").mockReturnValue(1000);
     box(main, 40, 960);
