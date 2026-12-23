@@ -9,13 +9,13 @@
 import { readFileSync } from "node:fs";
 
 const ALLOWED = /^git\s+(?:--no-pager\s+)?(?:diff|status|log|show)(?:\s|$)/;
-// Shell operators, redirection, substitution and line breaks could chain or
-// smuggle another command; options that write files or run external programs
-// turn an inspection into a side effect.
+// Shell operators, redirection, substitution, grouping, quotes and line breaks
+// could chain or smuggle another command (PowerShell runs what is inside plain
+// parentheses); options that write files or run external programs turn an
+// inspection into a side effect.
 const FORBIDDEN = [
-  /[;&|<>`\r\n]/,
-  /\$\(/,
-  /(?:^|\s)--output(?:=|\s|$)/,
+  /[;&|<>`\r\n(){}$@'"\\]/,
+  /(?:^|\s)--output(?!-indicator)/,
   /(?:^|\s)--ext-diff(?:\s|$)/,
   /(?:^|\s)--textconv(?:\s|$)/,
   /(?:^|\s)-c\s/,
@@ -28,7 +28,7 @@ export function verdict(command) {
     return "revisor-codigo é somente leitura: só git diff, status, log ou show são permitidos.";
   }
   if (FORBIDDEN.some((pattern) => pattern.test(normalized))) {
-    return "revisor-codigo é somente leitura: use um único comando git, sem operadores, redirecionamento, --output, --ext-diff ou -c.";
+    return "revisor-codigo é somente leitura: use um único comando git, sem operadores, parênteses, aspas, redirecionamento, --output, --ext-diff ou -c.";
   }
   return null;
 }
