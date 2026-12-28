@@ -57,7 +57,7 @@
     "dev:seed-advanced-audit": "cargo run --manifest-path src-tauri/Cargo.toml --example seed_advanced_planning_audit -- --apply"
   },
   "dependencies": {
-    "@svar-ui/react-gantt": "2.8.5",
+    "@svar-ui/react-gantt": "2.8.6",
     "@tauri-apps/api": "2.11.1",
     "@tauri-apps/plugin-log": "2.9.0",
     "@tauri-apps/plugin-opener": "2.5.4",
